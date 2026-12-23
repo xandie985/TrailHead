@@ -6,13 +6,13 @@ State of the code on 2026-12-23, version 0.2.0. For the reasoning and measuremen
 
 | Area | State | Checked by |
 |---|---|---|
-| GPX loading, statistics, places, elevation lookup | Works | Tests. Live calls to Overpass and Open-Meteo: NETWORK_STATUS |
+| GPX loading, statistics, places, elevation lookup | Works | Tests. **Live calls to Overpass and Open-Meteo have not succeeded yet**: from the development machine, Overpass dropped every connection and Open-Meteo had no quota left for the shared address |
 | Stage planner, walking-time models | Works | Tests, including brute-force comparison |
 | Navigation: matching, off-route, arrival times, spoken alerts | Works in simulation | Tests and browser test |
 | Navigation with a real phone's GPS | Built, **not tested outdoors** | Browser test with a faked position only |
 | First-aid lookup | Works | Tests and benchmark. **No medical review** |
 | Local language model, speech recognition | Built, optional, **never run with the real models here** | Tests with stand-ins |
-| Offline basemap | BASEMAP_REPORT | |
+| Offline basemap | Works for the example route (2.9 MB); other areas show the route alone or online tiles | Browser tests |
 | Journal and trek report | Works, for the visitor's session only | Tests and browser test |
 | Android and web app | Not started | |
 
@@ -61,7 +61,7 @@ Audit of the first prototype (commit `e1d217e`). The code it describes is in the
 | D8 | One slow AI request blocked everyone and could disable the model for good | Lock with timeout; the model rests after failures and recovers |
 | D9 | A personal email address was sent to outside services | Project URL instead |
 | D10 | Optional AI packages were required to install | Separate `requirements-ai.txt` |
-| D11 | No tests or CI; 28 MB of images | Tests and CI; about 0.4 MB of images |
+| D11 | No tests or CI; 28 MB of images | Tests and CI; about 0.4 MB of images and a 2.9 MB map |
 | D12 | Mixed units and scattered constants | SI units, constants in one place |
 | D13 | Bulk download of OpenStreetMap tiles, against their policy | Removed |
 | D14 | Visitors could read and delete each other's journal and positions | Storage per visitor, tested with two browsers |

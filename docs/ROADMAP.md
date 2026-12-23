@@ -207,7 +207,7 @@ Durations are rough: focused weeks for one developer. Re-estimate after S0 and A
 | **S0 Stabilise and comply** | All defects from the audit ([list](PROJECT_REPORT.md#defects-found-and-fixed)) | Done |
 | | Per-visitor storage, self-hosted Leaflet and fonts, no tile prefetching | Done |
 | | Tests, golden fixtures, CI, licence, corrected README | Done |
-| | Offline basemap for the demo area | BASEMAP_ROW |
+| | Offline basemap for the demo area | Done: `scripts/build_basemap.py` cuts it from a Protomaps build |
 | **S1 Demo the product ideas** | Readiness panel, off-route alerts with speech, segment matching | Done |
 | | GPS filter demo (GPS lab), slope-aware and pace-aware arrival times | Done |
 | | Day-stage planner with water, ways out and dry stretches | Done |

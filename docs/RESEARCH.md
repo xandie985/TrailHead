@@ -19,7 +19,7 @@ Status labels describe the Python showcase in this repository. **Implemented** m
 | Personal pace from own track | [21] [22] | Partly | `core/timing.py`, `core/navigator.py` | One multiplier, not a fitted slope curve |
 | Stage planning by dynamic programming | [24] | Implemented | `core/stages.py` | Last day penalised like the others |
 | Orienteering and trip design models | [25] [26] | Planned | none | No attraction scores or time windows |
-| Vector basemap in one file | [28] [29] | Partly | `ui/static/map.js`, `services/readiness.py` | BASEMAP_STATUS |
+| Vector basemap in one file | [28] [29] | Yes, for the example area | `ui/static/map.js`, `services/readiness.py`, `scripts/build_basemap.py` | 2.9 MB for about 14 km² up to zoom 15 |
 | No prefetch from OSM public tiles | [27] | Implemented | `ui/static/map.js` | Public tiles are only viewed online, with attribution; nothing is downloaded in advance |
 | Local-first data, CRDT sync | [30] [31] | Planned | `storage/session.py` | Per-session memory with JSON export only |
 | Adaptive location sampling | [32]-[34] | Planned | `ui/static/map.js` | Fixed high-accuracy watch, at most one fix per second |
@@ -114,7 +114,7 @@ Off-route alerts add hysteresis: beyond 50 m (widened by poor accuracy) for 15 s
 
 **What we did.** The showcase vendors Leaflet and protomaps-leaflet, so map code needs no CDN, and `services/readiness.py` checks a bundled PMTiles file by checksum and route coverage. Without a covering file the user can ask for public OpenStreetMap tiles online, with attribution and no prefetch. MapLibre is reserved for Track A.
 
-**Limitation.** The showcase is a server-side Gradio app: each GPS fix travels to Python. It demonstrates offline preparation but does not work without a connection to its server. Terrain and place lookups for uploaded routes are online calls. BASEMAP_LIMIT
+**Limitation.** The showcase is a server-side Gradio app: each GPS fix travels to Python. It demonstrates offline preparation but does not work without a connection to its server. Terrain and place lookups for uploaded routes are online calls. The offline map covers only the example route; elsewhere the map shows the route alone unless the visitor asks for online tiles.
 
 ## 7. Battery-aware location
 

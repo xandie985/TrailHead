@@ -5,7 +5,7 @@ import os
 from huggingface_hub import HfApi
 
 # Only what the Space needs at runtime. README.md carries the Space metadata.
-ALLOW = ["app.py", "README.md", "LICENSE", "requirements.txt", "trailhead/**", "docs/images/**"]
+ALLOW = ["app.py", "README.md", "LICENSE", "requirements.txt", "trailhead/**", "docs/**"]
 IGNORE = ["**/__pycache__/**", "*.pyc"]
 
 

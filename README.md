@@ -109,6 +109,10 @@ python -m benchmarks.bench_navigation   # also bench_planning, bench_retrieval
 
 Set the repository variable `HF_SPACE` (`user/space-name`) and the secret `HF_TOKEN` with write access. Every push to `main` then updates the Space. The deploy replaces all files in the Space.
 
+### Rebuild the offline map
+
+`scripts/build_basemap.py` cuts the area around the example routes out of a daily Protomaps build. Add a GPX file to `trailhead/data/routes/` and run it again to cover more.
+
 ## Limits
 
 - **Not a safety device.** It does not call for help, detect falls or warn about weather.
@@ -116,6 +120,8 @@ Set the repository variable `HF_SPACE` (`user/space-name`) and the secret `HF_TO
 - The showcase runs on a server. If you turn on GPS, your positions are sent to that server to be computed. They are kept in memory for your session and not stored. Uploaded files are deleted after about an hour.
 - Uploading a GPX file sends its area to OpenStreetMap's Overpass service to find water and shelter, and its points to Open-Meteo if it has no elevation.
 - It has not been tested on a real hike.
+- The bundled example is a short loop, so the stage planner shows one day. Upload a longer GPX file to see it split a trek.
+- The offline map covers the example route only.
 
 ## Next
 
@@ -127,6 +133,6 @@ Details are in the [roadmap](docs/ROADMAP.md) and [future scope](docs/RESEARCH.m
 
 ## Credits
 
-Places © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Elevation by [Open-Meteo](https://open-meteo.com/), CC BY 4.0, from the Copernicus DEM. Third-party browser code is listed in [VENDORED.md](trailhead/ui/static/VENDORED.md).
+Places © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The bundled offline map is an extract of [Protomaps](https://protomaps.com) made from OpenStreetMap data, under the same licence. Elevation by [Open-Meteo](https://open-meteo.com/), CC BY 4.0, from the Copernicus DEM. Third-party browser code is listed in [VENDORED.md](trailhead/ui/static/VENDORED.md).
 
 Code is under the [MIT licence](LICENSE).
