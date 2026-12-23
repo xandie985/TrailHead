@@ -1,0 +1,103 @@
+{
+  "queries_author_written": true,
+  "test_positives": 64,
+  "test_negatives": 16,
+  "dev_size": 80,
+  "thresholds": {
+    "BM25": [
+      3.5,
+      0.1
+    ],
+    "BM25 + synonyms": [
+      3.5,
+      0.1
+    ],
+    "shipped": [
+      3.5,
+      0.1
+    ]
+  },
+  "test": {
+    "old keyword scorer": {
+      "recall@1": {
+        "value": 0.546875,
+        "ci95_low": 0.421875,
+        "ci95_high": 0.671875
+      },
+      "recall@3": {
+        "value": 0.75,
+        "ci95_low": 0.640625,
+        "ci95_high": 0.84375
+      },
+      "mrr": {
+        "value": 0.640625,
+        "ci95_low": 0.5364583333333334,
+        "ci95_high": 0.7447916666666666
+      },
+      "wrong_top_section": {
+        "value": 0.453125,
+        "ci95_low": 0.328125,
+        "ci95_high": 0.578125
+      },
+      "false_answer_rate": {
+        "value": 0.875,
+        "ci95_low": 0.6875,
+        "ci95_high": 1.0
+      }
+    },
+    "BM25": {
+      "recall@1": {
+        "value": 0.578125,
+        "ci95_low": 0.453125,
+        "ci95_high": 0.703125
+      },
+      "recall@3": {
+        "value": 0.578125,
+        "ci95_low": 0.453125,
+        "ci95_high": 0.703125
+      },
+      "mrr": {
+        "value": 0.578125,
+        "ci95_low": 0.453125,
+        "ci95_high": 0.703125
+      },
+      "wrong_top_section": {
+        "value": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "false_answer_rate": {
+        "value": 0.0625,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1875
+      }
+    },
+    "BM25 + synonyms": {
+      "recall@1": {
+        "value": 0.734375,
+        "ci95_low": 0.625,
+        "ci95_high": 0.84375
+      },
+      "recall@3": {
+        "value": 0.75,
+        "ci95_low": 0.640625,
+        "ci95_high": 0.84375
+      },
+      "mrr": {
+        "value": 0.7421875,
+        "ci95_low": 0.6328125,
+        "ci95_high": 0.84375
+      },
+      "wrong_top_section": {
+        "value": 0.015625,
+        "ci95_low": 0.0,
+        "ci95_high": 0.046875
+      },
+      "false_answer_rate": {
+        "value": 0.0625,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1875
+      }
+    }
+  }
+}
