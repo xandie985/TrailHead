@@ -1,0 +1,23 @@
+[project]
+name = "trailhead"
+version = "0.2.0"
+description = "Offline-capable trail computer: route analysis, stage planning, navigation and first-aid lookup"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+
+[tool.setuptools.packages.find]
+include = ["trailhead*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["trailhead/ui/static/vendor"]
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"] # typographic characters in user-facing text
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

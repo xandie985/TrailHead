@@ -1,0 +1,582 @@
+{
+  "disclaimer": "General first-aid information summarised from published guidance. It has not been reviewed by a medical professional and is not a substitute for first-aid training or emergency services.",
+  "sections": [
+    {
+      "id": "severe_bleeding",
+      "title": "Severe bleeding and tourniquets",
+      "text": "Heavy blood loss from a deep cut, gash or wound can kill within minutes. Firm direct pressure comes first; a tourniquet or wound packing follows when pressure is not enough.",
+      "steps": [
+        "Press hard and directly on the wound with a clean cloth, dressing or clothing, and do not let go.",
+        "Call 112 (or get someone else to) while pressure is maintained.",
+        "If blood soaks through, keep firm pressure on the wound; add or replace material without stopping for long.",
+        "For life-threatening bleeding from an arm or leg that pressure does not stop, apply a tourniquet 5-7 cm (2-3 inches) above the wound, between the wound and the heart, never on a joint.",
+        "Tighten the tourniquet until the bleeding stops, write down the time, and do not loosen or remove it.",
+        "Where a tourniquet cannot go, such as the groin or armpit, pack cloth firmly into a deep wound and keep pressing.",
+        "Do not pull out an object stuck in the wound; press firmly on both sides of it.",
+        "Lay the casualty down and keep them warm while you wait for rescue."
+      ],
+      "red_flags": [
+        "Severe bleeding",
+        "Blood spurting or pumping from a wound",
+        "Bleeding that will not stop",
+        "Pale, cold and dizzy after blood loss (shock)"
+      ],
+      "sources": [
+        {
+          "title": "Top Things to Know: 2024 AHA and American Red Cross Guidelines for First Aid",
+          "publisher": "American Heart Association",
+          "year": 2024,
+          "url": "https://professional.heart.org/en/science-news/2024-aha-and-american-red-cross-guidelines-for-first-aid/top-things-to-know"
+        },
+        {
+          "title": "How to Apply a Tourniquet",
+          "publisher": "American Red Cross",
+          "year": 2026,
+          "url": "https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet"
+        },
+        {
+          "title": "First aid for someone bleeding heavily",
+          "publisher": "British Red Cross",
+          "year": 2026,
+          "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/bleeding-heavily"
+        },
+        {
+          "title": "Cuts and grazes",
+          "publisher": "NHS",
+          "year": 2026,
+          "url": "https://www.nhs.uk/conditions/cuts-and-grazes/"
+        }
+      ]
+    },
+    {
+      "id": "wounds_blisters",
+      "title": "Cuts, grazes and blisters",
+      "text": "Small cuts, scrapes and grazes, and friction blisters on feet, heels or toes from boots. The aim is to keep the skin clean, covered and free of infection.",
+      "steps": [
+        "Wash your hands, and wear gloves if you have them.",
+        "Stop any bleeding with pressure, then rinse the cut or graze with drinking water and pat it dry.",
+        "Cover it with a clean dressing or plaster and keep it dry.",
+        "Do not burst a blister and do not peel the skin off a burst one; cover it with a soft padded or hydrocolloid plaster.",
+        "Stop the rubbing: change wet socks and do not keep walking in footwear that is causing the blister if you can avoid it.",
+        "Get medical care if a wound is deep, larger than about 5 cm, still dirty, caused by a bite, or becomes hot, red, swollen or full of pus."
+      ],
+      "red_flags": [],
+      "sources": [
+        {
+          "title": "Cuts and grazes",
+          "publisher": "NHS",
+          "year": 2026,
+          "url": "https://www.nhs.uk/conditions/cuts-and-grazes/"
+        },
+        {
+          "title": "Blisters",
+          "publisher": "NHS",
+          "year": 2023,
+          "url": "https://www.nhs.uk/conditions/blisters/"
+        }
+      ]
+    },
+    {
+      "id": "sprain_strain",
+      "title": "Sprains and strains",
+      "text": "A twisted or rolled ankle, knee or wrist, or a pulled muscle: pain, swelling, bruising or difficulty putting weight on it. NHS advice for the first days is PRICE; some sports-medicine authors (PEACE and LOVE) argue the evidence for ice is weak, so do not let icing delay getting off the mountain safely.",
+      "steps": [
+        "Protect and rest the joint; avoid putting weight on it where you can.",
+        "A cold pack wrapped in cloth for up to 20 minutes every 2 to 3 hours may ease pain.",
+        "Wrap a bandage around it for support, not so tight that toes or fingers go numb, pale or cold.",
+        "Raise the limb when resting.",
+        "Avoid heat, alcohol and massage for the first couple of days.",
+        "Treat it as a possible broken bone if you heard a crack, it is deformed or numb, or you cannot take more than a few steps."
+      ],
+      "red_flags": [],
+      "sources": [
+        {
+          "title": "Sprains and strains",
+          "publisher": "NHS",
+          "year": 2024,
+          "url": "https://www.nhs.uk/conditions/sprains-and-strains/"
+        },
+        {
+          "title": "Soft-tissue injuries simply need PEACE and LOVE",
+          "publisher": "British Journal of Sports Medicine (Dubois and Esculier)",
+          "year": 2020,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31377722/"
+        }
+      ]
+    },
+    {
+      "id": "fracture",
+      "title": "Broken bones and dislocations",
+      "text": "A suspected fracture, broken arm, leg, wrist or collarbone, or a dislocated shoulder or joint: severe pain, deformity, swelling, a crack heard at the time, or inability to use the limb.",
+      "steps": [
+        "Keep the injured part still and support it above and below the injury.",
+        "Do not try to straighten a bone or push a dislocated joint back into place.",
+        "Cover any open wound with a clean dressing before supporting the limb; do not push bone back in.",
+        "Pad the limb with clothing and support it in the position found; use a sling for an arm.",
+        "Check fingers or toes for warmth, colour and feeling, and loosen any wrapping if they change.",
+        "Keep the casualty warm and call 112 if they cannot walk out safely."
+      ],
+      "red_flags": [
+        "Bone sticking out through the skin",
+        "Limb cold, numb or blue below a broken bone"
+      ],
+      "sources": [
+        {
+          "title": "First aid for a broken bone",
+          "publisher": "British Red Cross",
+          "year": 2026,
+          "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone"
+        },
+        {
+          "title": "Sprains and strains (warning signs of a broken bone)",
+          "publisher": "NHS",
+          "year": 2024,
+          "url": "https://www.nhs.uk/conditions/sprains-and-strains/"
+        }
+      ]
+    },
+    {
+      "id": "head_spine",
+      "title": "Head, neck and back injuries",
+      "text": "A fall or blow to the head, neck or spine. A concussion, brain injury or spinal cord injury may not be obvious at first. Wilderness guidance stresses protecting the spine rather than strapping people to boards or rigid collars.",
+      "steps": [
+        "Do not move the casualty unless they are in immediate danger, and ask them not to move.",
+        "Call 112 for a fall from height; neck or back pain; numbness or weakness; or, after a blow to the head, any loss of consciousness, a fit, repeated vomiting, confusion, drowsiness, clear fluid or blood from ears or nose, changed sight or hearing, or trouble walking or speaking. Also get help urgently if they take blood thinners.",
+        "Steady the head in line with the body with your hands, and pad both sides with rolled clothing.",
+        "If they are unresponsive, open the airway by lifting the jaw without tilting the neck, and check breathing.",
+        "If you cannot keep the airway clear of vomit or blood, or must leave them, roll them onto their side, keeping head, neck and back in line.",
+        "If they are not breathing normally, start CPR.",
+        "For a minor bump, stay with them for at least 24 hours and get help if symptoms appear or worsen."
+      ],
+      "red_flags": [
+        "Unconscious or passed out after a fall",
+        "Head injury with vomiting or confusion",
+        "Numbness or cannot move legs after a fall",
+        "Neck or back pain after a fall"
+      ],
+      "sources": [
+        {
+          "title": "Spinal cord injury",
+          "publisher": "St John Ambulance",
+          "year": 2025,
+          "url": "https://www.sja.org.uk/first-aid-advice/spinal-injury/"
+        },
+        {
+          "title": "Head injury and concussion",
+          "publisher": "NHS",
+          "year": 2025,
+          "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/"
+        },
+        {
+          "title": "Wilderness Medical Society Clinical Practice Guidelines for Spinal Cord Protection: 2024 Update",
+          "publisher": "Wilderness & Environmental Medicine",
+          "year": 2024,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38379496/"
+        }
+      ]
+    },
+    {
+      "id": "hypothermia",
+      "title": "Hypothermia",
+      "text": "Dangerously low body temperature from cold, wind or wet: shivering, clumsiness, slurred speech, tiredness, confusion, stumbling. Shivering that stops while the person is still cold is a bad sign.",
+      "steps": [
+        "Get them out of wind, rain and snow, and insulate them from the ground.",
+        "Handle them gently and keep them lying or sitting still; rough movement can upset the heart.",
+        "Wrap them in dry layers, a sleeping bag and a waterproof or foil layer, covering the head and neck. Remove wet clothes only once sheltered.",
+        "Put heat packs, wrapped, on the chest, armpits and back, not on arms and legs, and check the skin often.",
+        "Give warm sweet drinks and food only if they are fully alert.",
+        "Do not rub their limbs, give alcohol, or use a hot bath.",
+        "Call 112. If they are confused, drowsy or have stopped shivering, treat it as serious.",
+        "If they are unresponsive, look for breathing and other signs of life for up to 1 minute, because they can be very slow. If there are none, start CPR."
+      ],
+      "red_flags": [
+        "Hypothermia with confusion or stopped shivering",
+        "Very cold person who is unresponsive"
+      ],
+      "sources": [
+        {
+          "title": "Accidental Hypothermia: Guidelines from the Wilderness Medical Society (2019 update, summary)",
+          "publisher": "American Family Physician",
+          "year": 2020,
+          "url": "https://www.aafp.org/pubs/afp/issues/2020/1101/p571.html"
+        },
+        {
+          "title": "Hypothermia",
+          "publisher": "NHS",
+          "year": 2023,
+          "url": "https://www.nhs.uk/conditions/hypothermia/"
+        },
+        {
+          "title": "European Resuscitation Council Guidelines 2025: Special Circumstances in Resuscitation",
+          "publisher": "Resuscitation",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.resuscitation.2025.110753"
+        }
+      ]
+    },
+    {
+      "id": "frostbite",
+      "title": "Frostbite",
+      "text": "Freezing of fingers, toes, nose, ears or cheeks: numb, white, waxy, hard or blotchy skin, later blisters or blackened skin. Refreezing after thawing causes more damage than staying frozen.",
+      "steps": [
+        "Treat hypothermia first if it is present, and get into shelter.",
+        "Remove rings, wet gloves and tight items.",
+        "Do not rub the area or rub snow on it, and do not warm it at a stove, fire or heater.",
+        "Do not thaw the part if it could freeze again before you reach care, including if you must still walk on a frozen foot.",
+        "If help is more than about 2 hours away and refreezing can be ruled out, rewarm in warm water at 37-39 C (comfortable to an uninjured hand).",
+        "After thawing, dry gently, cover loosely with a clean bulky dressing, raise the part and avoid walking on it.",
+        "Get medical care for any hard, numb, blistered or discoloured skin."
+      ],
+      "red_flags": [],
+      "sources": [
+        {
+          "title": "Understanding and Managing Frostbite",
+          "publisher": "American Family Physician (community blog)",
+          "year": 2026,
+          "url": "https://www.aafp.org/afp/afp-community-blog/understanding-and-managing-frostbite"
+        },
+        {
+          "title": "Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Frostbite: 2024 Update",
+          "publisher": "Wilderness & Environmental Medicine",
+          "year": 2024,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38577729/"
+        },
+        {
+          "title": "Frostbite",
+          "publisher": "NHS",
+          "year": 2025,
+          "url": "https://www.nhs.uk/conditions/frostbite/"
+        }
+      ]
+    },
+    {
+      "id": "heat_illness",
+      "title": "Heat exhaustion and heat stroke",
+      "text": "Overheating in hot weather or hard effort. Heat exhaustion: heavy sweating, dizziness, headache, nausea, cramps, thirst. Heat stroke: very hot body with confusion, odd behaviour, collapse or seizure, whether or not they are still sweating; it is an emergency.",
+      "steps": [
+        "If confused, collapsing, fitting or unconscious, assume heat stroke: call 112 and start cooling immediately.",
+        "For heat stroke, cool the whole body as fast as possible, ideally by immersion in cold water. Otherwise soak the skin with the coldest water you have and fan hard. A few cold packs alone do little; if that is all you have, use cheeks, palms and soles. Keep cooling until help arrives or they think clearly again.",
+        "Do not give drinks to anyone who is confused, very drowsy or unconscious.",
+        "Unresponsive but breathing normally: put them on their side and keep cooling. Not breathing normally: start CPR.",
+        "For heat exhaustion, move them into shade, remove extra layers, spray or sponge with cool water and fan.",
+        "If alert, let them drink water or a rehydration or sports drink.",
+        "Call 112 if heat exhaustion has not improved after 30 minutes of cooling and drinking."
+      ],
+      "red_flags": [
+        "Heat stroke",
+        "Hot and confused",
+        "Collapsed in the heat"
+      ],
+      "sources": [
+        {
+          "title": "Heat exhaustion and heatstroke",
+          "publisher": "NHS",
+          "year": 2026,
+          "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/"
+        },
+        {
+          "title": "Prevention and Treatment of Heat Illness: Guidelines From the Wilderness Medical Society",
+          "publisher": "American Family Physician",
+          "year": 2025,
+          "url": "https://www.aafp.org/afp/2025/1200/practice-guidelines-heat-illness"
+        },
+        {
+          "title": "Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2024 Update",
+          "publisher": "Wilderness & Environmental Medicine",
+          "year": 2024,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38425235/"
+        }
+      ]
+    },
+    {
+      "id": "altitude_illness",
+      "title": "Altitude illness (AMS, HACE, HAPE)",
+      "text": "Illness at high altitude, usually above about 2500 m. Acute mountain sickness: headache with nausea, tiredness, dizziness or poor sleep. HACE (brain swelling): confusion, stumbling. HAPE (fluid in lungs): breathless at rest, cough, unusual exhaustion.",
+      "steps": [
+        "Stop ascending at the first symptoms and rest; do not sleep higher until they have gone.",
+        "Descend if symptoms are severe, get worse or do not settle, typically by 300 to 1000 m.",
+        "Confusion or loss of balance suggests HACE, a brain emergency: descend immediately and call 112.",
+        "Breathlessness at rest or a persistent cough suggests HAPE: descend at least 1000 m with as little exertion as possible and call 112.",
+        "Use supplemental oxygen or a portable pressure chamber if available, especially when descent is not possible."
+      ],
+      "red_flags": [
+        "Confused or stumbling at altitude",
+        "Breathless at rest at altitude"
+      ],
+      "sources": [
+        {
+          "title": "Acute Altitude Illness: Updated Prevention and Treatment Guidelines from the Wilderness Medical Society",
+          "publisher": "American Family Physician",
+          "year": 2020,
+          "url": "https://www.aafp.org/afp/2020/0415/p505.html"
+        },
+        {
+          "title": "What Is New in Altitude- and Cold-Related Illnesses of Travel: Appraisal and Summary of the Updated Guidelines from the Wilderness Medical Society",
+          "publisher": "International Journal of Environmental Research and Public Health",
+          "year": 2025,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11855094/"
+        }
+      ]
+    },
+    {
+      "id": "heart_stroke_cpr",
+      "title": "Chest pain, cardiac arrest and stroke",
+      "text": "Possible heart attack: chest pain, pressure or tightness, pain spreading to arm, neck or jaw, sweating, nausea, breathlessness. Cardiac arrest: collapsed, unresponsive and not breathing normally. Stroke (FAST): drooping face, weak arm, slurred or lost speech.",
+      "steps": [
+        "Call 112 immediately and say what you see; put the phone on speaker and follow the call handler.",
+        "Unresponsive and not breathing normally (occasional gasps do not count): start CPR, pushing hard and fast in the centre of the chest, 5-6 cm deep, 100-120 per minute. Add 2 rescue breaths after every 30 pushes if trained.",
+        "Send someone for a defibrillator (AED) if one is near, and follow its voice prompts.",
+        "Possible heart attack: have them sit and rest, and do not let them walk out.",
+        "An alert adult with chest pain that is not from an injury may chew one aspirin (about 300 mg), unless they are allergic to it or a doctor told them not to take it. Never give aspirin for stroke signs.",
+        "Stroke signs: note the time they started and get help fast, even if they go away.",
+        "Unresponsive but breathing normally: roll them onto their side (recovery position) and keep checking breathing."
+      ],
+      "red_flags": [
+        "Chest pain or tightness",
+        "Not breathing",
+        "Unconscious or unresponsive",
+        "Face drooping, arm weakness or slurred speech (stroke)",
+        "Heart attack"
+      ],
+      "sources": [
+        {
+          "title": "Top Things to Know: 2024 AHA and American Red Cross Guidelines for First Aid",
+          "publisher": "American Heart Association",
+          "year": 2024,
+          "url": "https://professional.heart.org/en/science-news/2024-aha-and-american-red-cross-guidelines-for-first-aid/top-things-to-know"
+        },
+        {
+          "title": "Heart attack: symptoms",
+          "publisher": "NHS",
+          "year": 2026,
+          "url": "https://www.nhs.uk/conditions/heart-attack/symptoms/"
+        },
+        {
+          "title": "How to do CPR",
+          "publisher": "St John Ambulance",
+          "year": 2026,
+          "url": "https://www.sja.org.uk/first-aid-advice/cpr/"
+        },
+        {
+          "title": "Symptoms of a stroke",
+          "publisher": "NHS",
+          "year": 2024,
+          "url": "https://www.nhs.uk/conditions/stroke/symptoms/"
+        }
+      ]
+    },
+    {
+      "id": "anaphylaxis_stings",
+      "title": "Allergic reaction, anaphylaxis and stings",
+      "text": "Bee, wasp or hornet stings and food or medicine allergies. Anaphylaxis: sudden swelling of lips, tongue or throat, wheeze or difficulty breathing, faintness, pale or blue skin, often with a rash or hives.",
+      "steps": [
+        "For anaphylaxis, use their adrenaline (epinephrine) auto-injector at once if they have one.",
+        "Call 112 and say anaphylaxis.",
+        "Lie them down with legs raised; if breathing is hard, let them sit up. Do not let them stand or walk, even if they feel better.",
+        "If pregnant, lie them on the left side. If unconscious but breathing, use the recovery position.",
+        "If no better after 5 minutes, use a second auto-injector.",
+        "Scrape or pull out a sting left in the skin.",
+        "If they stop breathing normally, start CPR.",
+        "For an ordinary sting with local swelling only, clean it, cool it, and watch for the signs above."
+      ],
+      "red_flags": [
+        "Anaphylaxis",
+        "Throat, tongue or lips swelling",
+        "Cannot breathe after a sting",
+        "Severe allergic reaction"
+      ],
+      "sources": [
+        {
+          "title": "Anaphylaxis",
+          "publisher": "NHS",
+          "year": 2023,
+          "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+        },
+        {
+          "title": "Top Things to Know: 2024 AHA and American Red Cross Guidelines for First Aid",
+          "publisher": "American Heart Association",
+          "year": 2024,
+          "url": "https://professional.heart.org/en/science-news/2024-aha-and-american-red-cross-guidelines-for-first-aid/top-things-to-know"
+        }
+      ]
+    },
+    {
+      "id": "snakebite",
+      "title": "Snakebite (including European vipers)",
+      "text": "A bite from a viper, adder or any snake. Europe has venomous vipers; fang marks, pain, swelling, nausea or faintness may follow, and some bites inject no venom. Treat every bite as potentially serious.",
+      "steps": [
+        "Move away from the snake; do not try to catch or kill it.",
+        "Call 112 even if you feel fine.",
+        "Keep calm and keep the bitten limb as still as possible; lie on your left side if you can, and be carried out if possible.",
+        "Remove rings, boots and tight clothing near the bite before swelling starts.",
+        "Do not cut or suck the bite, put ice on it, or apply a tourniquet or tight band.",
+        "Take paracetamol for pain; avoid aspirin and ibuprofen, which can worsen bleeding.",
+        "If the person stops breathing normally, start CPR.",
+        "Note the time of the bite and the snake's appearance, or photograph it from a safe distance."
+      ],
+      "red_flags": [
+        "Snake bite",
+        "Bitten by a viper or adder"
+      ],
+      "sources": [
+        {
+          "title": "Snake bites",
+          "publisher": "NHS",
+          "year": 2026,
+          "url": "https://www.nhs.uk/conditions/snake-bites/"
+        },
+        {
+          "title": "Snakebite envenoming: treatment",
+          "publisher": "World Health Organization",
+          "year": 2026,
+          "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment"
+        }
+      ]
+    },
+    {
+      "id": "ticks",
+      "title": "Tick bites",
+      "text": "Ticks from grass and woodland can spread Lyme disease and, in parts of Europe, tick-borne encephalitis, for which there is a vaccine. Early removal matters.",
+      "steps": [
+        "Remove the tick as soon as you find it, using fine-tipped tweezers or a tick tool.",
+        "With tweezers, grasp it as close to the skin as possible and pull straight up with steady pressure, without twisting. With a tick tool, follow its instructions.",
+        "Do not burn it, freeze it, or smother it with petroleum jelly or nail polish.",
+        "Clean the bite with soap and water, and note the date.",
+        "See a doctor if a rash, fever or flu-like illness appears in the following weeks."
+      ],
+      "red_flags": [],
+      "sources": [
+        {
+          "title": "What to Do After a Tick Bite",
+          "publisher": "US Centers for Disease Control and Prevention",
+          "year": 2025,
+          "url": "https://www.cdc.gov/lyme/removal/"
+        },
+        {
+          "title": "Top Things to Know: 2024 AHA and American Red Cross Guidelines for First Aid",
+          "publisher": "American Heart Association",
+          "year": 2024,
+          "url": "https://professional.heart.org/en/science-news/2024-aha-and-american-red-cross-guidelines-for-first-aid/top-things-to-know"
+        },
+        {
+          "title": "Tick bites",
+          "publisher": "St John Ambulance",
+          "year": 2025,
+          "url": "https://www.sja.org.uk/first-aid-advice/tick-bite/"
+        },
+        {
+          "title": "Tick-borne encephalitis",
+          "publisher": "NHS",
+          "year": 2024,
+          "url": "https://www.nhs.uk/conditions/tick-borne-encephalitis/"
+        }
+      ]
+    },
+    {
+      "id": "lightning",
+      "title": "Lightning and thunderstorms",
+      "text": "Storm safety and first aid for a lightning strike. A strike can stop the heart and breathing. A struck person carries no charge and is safe to touch.",
+      "steps": [
+        "When you hear thunder, get off summits, ridges and hills, and away from lone trees, water, metal fences and overhangs.",
+        "Tents and open shelters do not protect you; a building or hard-topped vehicle does.",
+        "With no shelter, spread the group out, do not lie flat, and set aside metal poles.",
+        "Wait 30 minutes after the last thunder before moving back up.",
+        "If someone is struck, call 112, move everyone to a safer place if needed, and check breathing. If several people are struck, help those who are not breathing first.",
+        "Not breathing normally: start CPR at once, with rescue breaths if you can. Treat burns and other injuries afterwards."
+      ],
+      "red_flags": [
+        "Struck by lightning"
+      ],
+      "sources": [
+        {
+          "title": "Safety Guidelines: Lightning",
+          "publisher": "US Centers for Disease Control and Prevention",
+          "year": 2026,
+          "url": "https://www.cdc.gov/lightning/safety/index.html"
+        },
+        {
+          "title": "Practice Guidelines for the Prevention and Treatment of Lightning Injuries: 2014 Update",
+          "publisher": "Wilderness Medical Society",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/j.wem.2014.08.011"
+        }
+      ]
+    },
+    {
+      "id": "dehydration_water",
+      "title": "Dehydration and safe drinking water",
+      "text": "Not drinking enough, or losing fluid through sweat, vomiting or diarrhoea: thirst, dark urine, headache, dizziness, tiredness. Stream, lake and spring water can carry germs that cause diarrhoea even when it looks clean.",
+      "steps": [
+        "Rest in shade and drink; if feeling sick, take small sips often.",
+        "With vomiting or diarrhoea, use oral rehydration salts.",
+        "Call 112 if the person is confused, hard to wake, breathing fast or has cold, pale or blotchy skin.",
+        "Treat natural water before drinking. Boiling for 1 minute works on its own; above about 2000 m, boil for 3 minutes.",
+        "Filters do not reliably remove viruses; ordinary iodine or chlorine does not kill Cryptosporidium. For full protection, filter first, then disinfect chemically.",
+        "Drink to thirst during exercise rather than forcing large volumes."
+      ],
+      "red_flags": [
+        "Confused or hard to wake and dehydrated"
+      ],
+      "sources": [
+        {
+          "title": "Dehydration",
+          "publisher": "NHS",
+          "year": 2026,
+          "url": "https://www.nhs.uk/conditions/dehydration/"
+        },
+        {
+          "title": "Wilderness Medical Society Clinical Practice Guidelines on Water Treatment for Wilderness, International Travel, and Austere Situations: 2024 Update",
+          "publisher": "Wilderness & Environmental Medicine",
+          "year": 2024,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10961906/"
+        },
+        {
+          "title": "Prevention and Treatment of Heat Illness: Guidelines From the Wilderness Medical Society",
+          "publisher": "American Family Physician",
+          "year": 2025,
+          "url": "https://www.aafp.org/afp/2025/1200/practice-guidelines-heat-illness"
+        },
+        {
+          "title": "How to Make Water Safe in an Emergency",
+          "publisher": "US Centers for Disease Control and Prevention",
+          "year": 2026,
+          "url": "https://www.cdc.gov/water-emergency/about/index.html"
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "title": "Calling mountain rescue",
+      "text": "How to get help when lost, stuck or injured. 112 reaches emergency services free of charge across the EU. The alpine distress signal works when the phone does not.",
+      "steps": [
+        "Call 112 and ask for mountain rescue; if coverage is weak, try moving to higher or more open ground only if it is safe.",
+        "Give your location (coordinates from this app), casualties' names, ages and injuries, how many are in your group, and your phone number.",
+        "Stay where you are until the rescue team makes contact, unless you are in immediate danger; keep the phone charged and free.",
+        "Alpine distress signal: six whistle blasts or light flashes in a minute (one every 10 seconds), pause a minute, repeat.",
+        "The reply is three signals in a minute, then a minute's pause.",
+        "While waiting, get out of the wind, put on spare clothing and insulate the casualty from the ground."
+      ],
+      "red_flags": [],
+      "sources": [
+        {
+          "title": "Emergencies: 112, the single European emergency number",
+          "publisher": "European Union (Your Europe)",
+          "year": 2026,
+          "url": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/"
+        },
+        {
+          "title": "In case of emergency",
+          "publisher": "Mountain Rescue England and Wales",
+          "year": 2026,
+          "url": "https://www.mountain.rescue.org.uk/how-to-call-out-mr"
+        },
+        {
+          "title": "Alpine distress signal",
+          "publisher": "Wikipedia",
+          "year": 2026,
+          "url": "https://en.wikipedia.org/wiki/Alpine_distress_signal"
+        }
+      ]
+    }
+  ]
+}

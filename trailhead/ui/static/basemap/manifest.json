@@ -1,0 +1,14 @@
+{
+  "file": "area.pmtiles",
+  "sha256": "759be8e3c86d2ba867b3b8f060936e08048304f188f9e5464a531e5731c1f6ad",
+  "bbox": [
+    11.1523,
+    46.0583,
+    11.2016,
+    46.0925
+  ],
+  "minzoom": 0,
+  "maxzoom": 15,
+  "attribution": "© OpenStreetMap contributors, Protomaps",
+  "build": "20261223"
+}

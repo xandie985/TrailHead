@@ -1,0 +1,544 @@
+/*
+ * Trailhead theme: tactical amber on dark, WCAG AA text contrast, usable from 360 px.
+ *
+ * Load with <link rel="stylesheet"> (not inlined), so that the font URLs resolve.
+ *
+ * Classes for the Python UI:
+ *   .th-stats              responsive grid holding .th-stat tiles
+ *   .th-stat               one tile: .th-stat__value and .th-stat__label inside
+ *   .th-alert              notice box; add .th-alert--warn, .th-alert--danger or .th-alert--ok
+ *   .th-card               bordered panel
+ *   .th-badge              small inline pill; add .th-badge--ok, --warn or --danger
+ *   .th-muted              secondary text
+ *   .th-list               divided list (use on <ul> or <ol>)
+ *   .th-hidden             visually hidden but still in the DOM (data bridge textboxes)
+ *   .th-stage              itinerary stage card; set --th-stage-color to the stage colour
+ *   .th-map                map container (added by Trailhead.init; may also be set up front)
+ */
+
+@font-face {
+  font-family: "Outfit";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/outfit-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/outfit-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/outfit-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/outfit-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Share Tech Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/share-tech-mono-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  --th-bg: #0a0e12;
+  --th-surface: #111922;
+  --th-surface-2: #17222d;
+  --th-border: #3a3323;
+  --th-border-strong: #6b5a2e;
+  --th-text: #f3f4f6;
+  --th-muted: #a9b2c0;
+  --th-amber: #f59e0b;
+  --th-amber-light: #fbbf24;
+  --th-ok: #34d399;
+  --th-danger: #f87171;
+  --th-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --th-mono: "Share Tech Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* The page behind Gradio's container, so light-mode systems get no white frame. */
+gradio-app {
+  background: var(--th-bg) !important;
+}
+
+/* Theme by overriding Gradio's own variables rather than fighting its selectors. */
+.gradio-container {
+  --font: var(--th-sans);
+  --font-mono: var(--th-mono);
+  --body-background-fill: var(--th-bg);
+  --body-text-color: var(--th-text);
+  --body-text-color-subdued: var(--th-muted);
+  --background-fill-primary: var(--th-surface);
+  --background-fill-secondary: var(--th-surface-2);
+  --panel-background-fill: var(--th-surface);
+  --block-background-fill: var(--th-surface);
+  --block-border-color: var(--th-border);
+  --block-label-background-fill: var(--th-surface-2);
+  --block-label-text-color: var(--th-muted);
+  --block-title-background-fill: transparent;
+  --block-title-text-color: var(--th-amber-light);
+  --block-info-text-color: var(--th-muted);
+  --border-color-primary: var(--th-border);
+  --color-accent: var(--th-amber);
+  --color-accent-soft: #3a2b0c;
+  --slider-color: var(--th-amber);
+  --link-text-color: var(--th-amber-light);
+  --link-text-color-visited: var(--th-amber-light);
+  --input-background-fill: #0d131a;
+  --input-background-fill-focus: #0d131a;
+  --input-border-color: var(--th-border);
+  --input-border-color-focus: var(--th-amber);
+  --input-placeholder-color: #8b95a5;
+  --table-even-background-fill: var(--th-surface);
+  --table-odd-background-fill: var(--th-surface-2);
+  --checkbox-label-background-fill: var(--th-surface-2);
+  --checkbox-label-text-color: var(--th-text);
+  --button-primary-background-fill: var(--th-amber);
+  --button-primary-background-fill-hover: var(--th-amber-light);
+  --button-primary-border-color: var(--th-amber-light);
+  --button-primary-text-color: #111418;
+  --button-primary-text-color-hover: #111418;
+  --button-secondary-background-fill: var(--th-surface-2);
+  --button-secondary-background-fill-hover: #223040;
+  --button-secondary-border-color: var(--th-border-strong);
+  --button-secondary-text-color: var(--th-text);
+  --button-secondary-text-color-hover: var(--th-text);
+
+  background: var(--body-background-fill);
+  color: var(--body-text-color);
+  font-family: var(--th-sans);
+  color-scheme: dark;
+}
+
+.gradio-container h1 {
+  font-family: var(--th-mono);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--th-amber);
+}
+
+.gradio-container button.primary,
+.gradio-container button.secondary {
+  min-height: 44px;
+  font-family: var(--th-sans);
+  font-weight: 600;
+}
+
+.gradio-container :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible,
+.th-map:focus-visible {
+  outline: 3px solid var(--th-amber-light);
+  outline-offset: 2px;
+}
+
+/*
+ * --- components -----------------------------------------------------------
+ * Inside gr.HTML, Gradio colours every descendant with var(--body-text-color) through a selector
+ * more specific than one class. Coloured text therefore redefines that variable on itself.
+ */
+
+.th-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.th-stat,
+.th-card,
+.th-stage {
+  background: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-radius: 12px;
+  color: var(--th-text);
+}
+
+.th-stat {
+  padding: 12px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.th-stat__value {
+  display: block;
+  font-family: var(--th-mono);
+  font-size: clamp(1.35rem, 6vw, 1.9rem);
+  line-height: 1.15;
+  --body-text-color: var(--th-amber-light);
+  color: var(--th-amber-light);
+  overflow-wrap: anywhere;
+}
+
+.th-stat__label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+}
+
+.th-card {
+  padding: 14px 16px;
+}
+
+.th-alert {
+  padding: 12px 14px;
+  border: 1px solid var(--th-border-strong);
+  border-left-width: 6px;
+  border-radius: 8px;
+  background: var(--th-surface-2);
+  color: var(--th-text);
+}
+
+.th-alert--warn {
+  border-color: var(--th-amber);
+  background: #2b2109;
+}
+
+.th-alert--danger {
+  border-color: var(--th-danger);
+  background: #321316;
+}
+
+.th-alert--ok {
+  border-color: var(--th-ok);
+  background: #0c2a20;
+}
+
+.th-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--th-border-strong);
+  border-radius: 999px;
+  background: var(--th-surface-2);
+  --body-text-color: var(--th-amber-light);
+  color: var(--th-amber-light);
+  font-family: var(--th-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gradio-container .th-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gradio-container .th-list > li {
+  margin: 0;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--th-border);
+  overflow-wrap: anywhere;
+}
+
+.gradio-container .th-list > li:last-child {
+  border-bottom: 0;
+}
+
+.th-stage {
+  padding: 12px 14px;
+  border-left: 6px solid var(--th-stage-color, var(--th-amber));
+}
+
+/* !important: Gradio's block layout rules would otherwise give these a visible box. */
+.gradio-container .th-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  min-width: 0 !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* --- map ------------------------------------------------------------------ */
+/* leaflet.css loads after this file, so overrides carry an extra class. */
+
+.th-map {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 62vh, 640px);
+  border: 1px solid var(--th-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.th-map.leaflet-container {
+  background: #0c1217;
+  color: var(--th-text);
+  font-family: var(--th-sans);
+}
+
+/* Gradio caps image and canvas sizes, which would distort tiles. */
+.th-map.leaflet-container :is(img, canvas) {
+  max-width: none;
+  max-height: none;
+}
+
+.th-map [hidden] {
+  display: none !important;
+}
+
+.th-map .th-graticule {
+  stroke: rgb(148 163 184 / 0.18);
+}
+
+/* The long selectors outrank Gradio's button and link styles for HTML content. */
+.th-map.leaflet-container .leaflet-control-container .th-map-btn,
+.th-map.leaflet-container .leaflet-control-container .leaflet-bar a {
+  background: var(--th-surface);
+  border-color: var(--th-border-strong);
+  --body-text-color: var(--th-text);
+  color: var(--th-text);
+  text-decoration: none;
+}
+
+.th-map.leaflet-container .leaflet-control-container .th-map-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--th-border-strong);
+  border-radius: 8px;
+  font-family: var(--th-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.th-map.leaflet-container .leaflet-control-container .th-map-btn:hover,
+.th-map.leaflet-container .leaflet-control-container .leaflet-bar a:hover {
+  background: #223040;
+}
+
+.th-map.leaflet-container .leaflet-control-container .th-map-btn.th-paused {
+  background: var(--th-amber);
+  border-color: var(--th-amber-light);
+  --body-text-color: #111418;
+  color: #111418;
+}
+
+.th-map .th-map-badge {
+  background: var(--th-surface);
+}
+
+.th-map .th-map-status {
+  position: absolute;
+  z-index: 1000;
+  bottom: 44px;
+  left: 10px;
+  max-width: min(360px, calc(100% - 140px));
+  padding: 8px 12px;
+  border: 1px solid var(--th-amber);
+  border-radius: 8px;
+  background: #2b2109;
+  color: var(--th-text);
+  font-size: 0.85rem;
+}
+
+.th-map.leaflet-container .leaflet-control-attribution {
+  background: rgb(10 14 18 / 0.85);
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+}
+
+.th-map.leaflet-container .leaflet-control-attribution a,
+.th-map.leaflet-container a.leaflet-popup-close-button {
+  --body-text-color: var(--th-amber-light);
+  color: var(--th-amber-light);
+  text-decoration: none;
+}
+
+.th-map .leaflet-control-scale-line {
+  background: rgb(10 14 18 / 0.8);
+  border-color: var(--th-muted);
+  color: var(--th-text);
+  text-shadow: none;
+}
+
+.th-map .leaflet-popup-content-wrapper,
+.th-map .leaflet-popup-tip,
+.th-map .leaflet-tooltip {
+  background: var(--th-surface);
+  color: var(--th-text);
+  border: 1px solid var(--th-border-strong);
+}
+
+.th-map .leaflet-tooltip::before {
+  display: none;
+}
+
+.th-popup {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.th-popup-title {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.th-popup .th-popup-source {
+  margin: 2px 0;
+}
+
+.th-pin-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #0b0f14;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.65);
+  font: 700 12px/1 var(--th-sans);
+}
+
+.th-poi-user .th-pin-dot {
+  border-style: dashed;
+  border-radius: 6px;
+}
+
+.th-map .leaflet-marker-icon:focus-visible {
+  outline: 3px solid var(--th-amber-light);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.th-map .th-poi-user.leaflet-marker-icon:focus-visible {
+  border-radius: 6px;
+}
+
+.th-hiker .th-pin-dot {
+  border: 3px solid #fff;
+  animation: th-pulse 2s ease-out infinite;
+}
+
+@keyframes th-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(56 189 248 / 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(56 189 248 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-hiker .th-pin-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .th-map {
+    height: clamp(340px, 68vh, 520px);
+  }
+
+  .th-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gradio-container h1 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Gradio's own styles need stronger selectors to override. */
+.gradio-container .prose :is(ol, ul).th-list {
+  padding: 0;
+  list-style: none;
+}
+.gradio-container .prose .th-list > li {
+  padding: 10px 14px;
+  list-style: none;
+}
+.gradio-container .prose code {
+  background: var(--th-surface-2);
+  color: var(--th-amber-light);
+}
+.gradio-container label.selected {
+  border-color: var(--th-amber);
+  background: var(--th-surface-2);
+  color: var(--th-text);
+}
+.th-muted {
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+}
+.th-badge--ok {
+  border-color: var(--th-ok);
+  --body-text-color: var(--th-ok);
+  color: var(--th-ok);
+}
+.th-badge--warn {
+  border-color: var(--th-amber);
+}
+.th-badge--danger {
+  border-color: var(--th-danger);
+  --body-text-color: var(--th-danger);
+  color: var(--th-danger);
+}
+.gradio-container .th-stats {
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+}
+/* The hidden data-bridge inputs share a wrapper that would show as a line. */
+.gradio-container .form:has(> .th-hidden) {
+  border: 0;
+  height: 0;
+}
+.gradio-container .th-note :is(p, span),
+.gradio-container .th-note {
+  font-size: 0.85rem;
+}
+
+.gradio-container .th-table {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--th-border);
+  border-radius: 12px;
+}
+.gradio-container .th-table table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+}
+.gradio-container .th-table :is(th, td) {
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--th-border);
+  text-align: left;
+  vertical-align: top;
+}
+.gradio-container .th-table th {
+  --body-text-color: var(--th-muted);
+  position: sticky;
+  top: 0;
+  background: var(--th-surface-2);
+  font-weight: 600;
+}
+.gradio-container .th-table tr:last-child td {
+  border-bottom: 0;
+}
+.gradio-container .th-table td:last-child {
+  overflow-wrap: anywhere;
+}
+
+/* Gradio pads links in gr.HTML as if they were buttons, which leaves gaps inside sentences. */
+.gradio-container :is(.th-header, .th-note) a {
+  padding: 0;
+}

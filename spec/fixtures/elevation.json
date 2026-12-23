@@ -1,0 +1,15 @@
+{"area":"elevation","generated_by":"python -m spec.generate_fixtures","tolerances":{"lat":1e-08,"lon":1e-08,"latlngs":1e-08,"latlon":1e-08,"_m":0.001,"_s":0.001,"_deg":1e-06,"default":1e-06},"constants":{"SMOOTHING_WINDOW_M":50.0,"GAIN_THRESHOLD_M":3.0},"shared":{},"cases":[
+{"name":"irregular_with_duplicates","function":"smooth_elevations","input":{"dist_m":[0,7,19,30,30,30,55,90,140,141,200,260],"ele_m":[500,503,499,508,510,506,511,505,520,519,530,529]},"expected":{"ele_m":[500.0,501.6666666667,503.3905263158,505.8628571429,505.8628571429,505.8628571429,509.1785714286,507.9464285714,518.7088983051,518.9272542373,528.730579096,529.0]}},
+{"name":"duplicate_distance_at_ends","function":"smooth_elevations","input":{"dist_m":[0,0,20,40,60,60],"ele_m":[100,104,130,110,100,108]},"expected":{"ele_m":[102.0,102.0,118.0,113.5,104.0,104.0]}},
+{"name":"two_samples","function":"smooth_elevations","input":{"dist_m":[0,100],"ele_m":[10,30]},"expected":{"ele_m":[10.0,30.0]}},
+{"name":"stationary","function":"smooth_elevations","input":{"dist_m":[5,5,5],"ele_m":[10,30,20]},"expected":{"ele_m":[10.0,30.0,20.0]}},
+{"name":"window_zero","function":"smooth_elevations","input":{"dist_m":[0,10,20],"ele_m":[1,9,2],"window_m":0},"expected":{"ele_m":[1.0,9.0,2.0]}},
+{"name":"wide_window","function":"smooth_elevations","input":{"dist_m":[0,7,19,30,30,30,55,90,140,141,200,260],"ele_m":[500,503,499,508,510,506,511,505,520,519,530,529],"window_m":200},"expected":{"ele_m":[500.0,501.6666666667,503.3905263158,505.855952381,505.855952381,505.855952381,506.7136363636,511.6988229755,518.5408333333,518.6411583333,526.9583333333,529.0]}},
+{"name":"empty","function":"gain_loss","input":{"ele_m":[]},"expected":{"gain_m":0.0,"loss_m":0.0}},
+{"name":"single","function":"gain_loss","input":{"ele_m":[100]},"expected":{"gain_m":0.0,"loss_m":0.0}},
+{"name":"below_threshold","function":"gain_loss","input":{"ele_m":[100,102.9,100,102.9]},"expected":{"gain_m":0.0,"loss_m":0.0}},
+{"name":"exactly_threshold","function":"gain_loss","input":{"ele_m":[100,103,100]},"expected":{"gain_m":3.0,"loss_m":3.0}},
+{"name":"small_steps_add_up","function":"gain_loss","input":{"ele_m":[100,101,102,103,104,105,104,103,106]},"expected":{"gain_m":6.0,"loss_m":0.0}},
+{"name":"descend_first","function":"gain_loss","input":{"ele_m":[200,198,195,190,192,191,196,180]},"expected":{"gain_m":6.0,"loss_m":26.0}},
+{"name":"noise_then_climb","function":"gain_loss","input":{"ele_m":[100,102,99,101,98,100.5,101,110]},"expected":{"gain_m":12.0,"loss_m":4.0}}
+]}

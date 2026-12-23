@@ -1,0 +1,102 @@
+{
+  "route": "trento-loop.gpx",
+  "elevation": {
+    "rows": [
+      {
+        "sampling": "recorded",
+        "points": 252,
+        "old_gain_m": 352.4366666666667,
+        "old_loss_m": 352.4366666666667,
+        "new_gain_m": 362.96835417502086,
+        "new_loss_m": 362.96835417502086
+      },
+      {
+        "sampling": "2 m",
+        "points": 1747,
+        "old_gain_m": 366.88659755152094,
+        "old_loss_m": 366.43267825917314,
+        "new_gain_m": 363.7167076187603,
+        "new_loss_m": 363.7167076187603
+      },
+      {
+        "sampling": "5 m",
+        "points": 700,
+        "old_gain_m": 365.8765871745085,
+        "old_loss_m": 364.8531224138901,
+        "new_gain_m": 363.6590520207118,
+        "new_loss_m": 363.6590520207118
+      },
+      {
+        "sampling": "10 m",
+        "points": 351,
+        "old_gain_m": 357.099281127596,
+        "old_loss_m": 356.2792254627884,
+        "new_gain_m": 363.22947571120676,
+        "new_loss_m": 363.22947571120676
+      },
+      {
+        "sampling": "20 m",
+        "points": 176,
+        "old_gain_m": 343.21728670741766,
+        "old_loss_m": 342.4964847295081,
+        "new_gain_m": 362.35058014442916,
+        "new_loss_m": 362.35058014442916
+      },
+      {
+        "sampling": "30 m",
+        "points": 118,
+        "old_gain_m": 334.9972634412919,
+        "old_loss_m": 334.992448980119,
+        "new_gain_m": 359.06595253779085,
+        "new_loss_m": 359.06595253779085
+      }
+    ],
+    "old_gain_spread": {
+      "min": 334.9972634412919,
+      "max": 366.88659755152094,
+      "spread_pct_of_median": 8.988786039484967
+    },
+    "new_gain_spread": {
+      "min": 359.06595253779085,
+      "max": 363.7167076187603,
+      "spread_pct_of_median": 1.2808507240232603
+    }
+  },
+  "timing": {
+    "distance_km": 3.490315584784359,
+    "gain_m": 362.96835417502086,
+    "hours": {
+      "naismith, per segment": 1.306492961485974,
+      "langmuir, per segment": 1.4343320431800726,
+      "tobler, per segment": 1.9230576682747902,
+      "naismith, route totals": 1.30301037391524
+    }
+  },
+  "stages": {
+    "data": "synthetic",
+    "routes": 200,
+    "seed": 0,
+    "target_h": 6.0,
+    "max_h": 8.0,
+    "strategies": {
+      "dynamic_programming": {
+        "mean_cost_h2": 8.163571789956295,
+        "median_cost_h2": 7.076372095813199,
+        "routes_worse_than_dp": 0,
+        "routes_better_than_dp": 0
+      },
+      "greedy_farthest": {
+        "mean_cost_h2": 11.036771699613707,
+        "median_cost_h2": 8.357227437624427,
+        "routes_worse_than_dp": 73,
+        "routes_better_than_dp": 0
+      },
+      "greedy_nearest_target": {
+        "mean_cost_h2": 10.125644832985401,
+        "median_cost_h2": 8.23989763925007,
+        "routes_worse_than_dp": 51,
+        "routes_better_than_dp": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+name: Deploy to Hugging Face Space
+
+# Needs a repository variable HF_SPACE (e.g. "user/trailhead") and a secret HF_TOKEN
+# with write access to that Space. Skipped when HF_SPACE is not set.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: space
+
+jobs:
+  test:
+    if: vars.HF_SPACE != ''
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "huggingface_hub>=1.2,<2"
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: python scripts/deploy_space.py
