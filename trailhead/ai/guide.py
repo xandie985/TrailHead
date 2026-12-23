@@ -17,6 +17,9 @@ from trailhead.ai.retrieval import GuideSection, Hit, load_guide, normalise, ret
 EMERGENCY_LINE = "**Call 112 / your local emergency number now.**"
 AI_LABEL = "**AI-generated summary (may be wrong; the guide text below is authoritative):**"
 
+# Longer questions are cut: matching time grows with length, and the server is shared.
+MAX_QUERY_CHARS = 2000
+
 _RED_FLAGS = tuple(
     re.compile(pattern)
     for pattern in (
@@ -30,10 +33,10 @@ _RED_FLAGS = tuple(
         r"(severe|heavy|massive|lots of).{0,10}(bleed|blood)|spurting|pumping|gushing",
         r"bleeding.{0,25}(heavily|badly|a lot|wont stop|not stop|will not stop)",
         r"(wont|cant|cannot|will not) stop.{0,15}bleed|\bshock\b",
-        r"\bstroke\b|face.{0,15}droop|droop\w*.{0,10}face|slurr\w+|arm weakness",
+        r"\bstroke\b|face.{0,15}droop|droop\w{0,4}.{0,10}face|slurr(ed|ing)|arm weakness",
         r"anaphyla|severe allergic",
         r"(throat|tongue|lips?).{0,20}(swell|swollen|tight|closing)",
-        r"(swell\w*|swollen).{0,20}(throat|tongue|lips?)",
+        r"(swell\w{0,4}|swollen).{0,20}(throat|tongue|lips?)",
         r"snake ?bite|(snake|viper|adder).{0,15}(bit|bite)|(bit|bitten).{0,20}(snake|viper|adder)",
         r"(struck|hit) by lightning|lightning (struck|hit)",
         r"confus|delirious|stumbling|stopped shivering",
@@ -105,6 +108,7 @@ def _stream_answer(
     query: str, generate: bool, backend: LlamaBackend | None
 ) -> Iterator[GuideAnswer]:
     """Successively fuller answers; the last one is final."""
+    query = query[:MAX_QUERY_CHARS]
     emergency = is_red_flag(query)
     hits = tuple(retrieve(query))
     if not hits:

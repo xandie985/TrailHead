@@ -5,7 +5,25 @@ import itertools
 
 import pytest
 
+from trailhead.core.models import Poi
 from trailhead.core.navigator import Navigator, SimulatedHiker
+from trailhead.core.stages import plan_stages
+from trailhead.services.gpx_io import build_route
+
+LAT_PER_M = 1 / 111_195
+
+
+@pytest.fixture
+def out_and_back():
+    """5 km north and back, with a spring at 1 km that is passed again at 9 km."""
+    metres = [*range(0, 5001, 50), *range(4950, -1, -50)]
+    coords = [(46 + m * LAT_PER_M, 11.0, 500.0) for m in metres]
+    spring = Poi("s", 46 + 1000 * LAT_PER_M, 11.0001, "spring", "Spring", source="gpx")
+    return build_route("Out and back", coords, [spring])
+
+
+def feed(nav, metres, t_s, **extra):
+    return nav.update(t_s, 46 + metres * LAT_PER_M, 11.0, **extra)
 
 
 def walk(sim, dt_s=60.0):
@@ -75,3 +93,36 @@ def test_state_is_deep_copyable(trento_route):
     nav = Navigator(trento_route)
     nav.update(0, trento_route.points[0].lat, trento_route.points[0].lon)
     assert copy.deepcopy(nav).last == nav.last
+
+
+def test_one_useless_fix_does_not_move_progress_to_the_other_leg(out_and_back):
+    nav = Navigator(out_and_back)
+    for k in range(101):
+        feed(nav, 10 * k, 10 * k)
+    poor = feed(nav, 4600, 1010, accuracy_m=2000)
+    assert poor.hud.dist_m == pytest.approx(1000, abs=20)
+    assert poor.accuracy_m == 2000
+    for k in range(101, 201):
+        update = feed(nav, 10 * k, 10 * k + 10)
+    assert update.hud.dist_m == pytest.approx(2000, abs=20)
+
+
+def test_small_clock_jitter_keeps_the_leg(out_and_back):
+    nav = Navigator(out_and_back)
+    for k in range(701):
+        metres = 10 * k if k <= 500 else 10_000 - 10 * k
+        feed(nav, metres, 10 * k)
+    assert feed(nav, 3000, 6999.999).hud.dist_m == pytest.approx(7000, abs=20)
+
+
+def test_spring_on_an_out_and_back_counts_both_times(out_and_back):
+    (spring,) = out_and_back.pois
+    assert spring.route_dists_m == pytest.approx((1000, 9000), abs=20)
+    nav = Navigator(out_and_back)
+    for k in range(801):
+        metres = 10 * k if k <= 500 else 10_000 - 10 * k
+        update = feed(nav, metres, 10 * k)
+    assert update.hud.next_water_m == pytest.approx(1000, abs=30)
+    (stage,) = plan_stages(out_and_back).stages
+    assert len(stage.water) == 1
+    assert stage.longest_dry_m == pytest.approx(8000, abs=40)

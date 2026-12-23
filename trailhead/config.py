@@ -7,12 +7,14 @@ ROOT_DIR = PACKAGE_DIR.parent
 DATA_DIR = PACKAGE_DIR / "data"
 STATIC_DIR = PACKAGE_DIR / "ui" / "static"
 ROUTES_DIR = DATA_DIR / "routes"
+STATIC_URL = "/trailhead-static"
+"""Not /static, which Gradio uses for its own files."""
 
 USER_AGENT = "Trailhead/0.2 (+https://github.com/xandie985/TrailHead)"
 
 # Upload limits: the demo runs on shared CPU hardware.
 MAX_GPX_BYTES = 10 * 1024 * 1024
-MAX_GPX_POINTS = 50_000
+MAX_GPX_POINTS = 30_000
 
 POI_BUFFER_M = 150.0
 PROXIMITY_ALERT_M = 150.0

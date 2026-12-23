@@ -261,3 +261,16 @@ def test_duplicate_points_are_harmless():
     route = build_route("x", [(46.0, 11.0, 5.0)] * 3)
     assert route.stats.distance_m == 0
     assert [c.name for c in route.checkpoints] == ["Start", "End"]
+
+
+def test_route_across_the_180th_meridian_is_refused():
+    with pytest.raises(GpxError, match="180"):
+        build_route("Taveuni", [(-16.8, 179.98, 5.0), (-16.8, -179.98, 5.0)])
+
+
+def test_cached_route_equals_the_parsed_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(gpx_io, "CACHE_DIR", tmp_path)
+    source = config.ROUTES_DIR / "trento-loop.gpx"
+    first = load_gpx(source, fetch_missing_elevation=False, fetch_pois=False)
+    assert list(tmp_path.glob("*.json"))
+    assert load_gpx(source, fetch_missing_elevation=False, fetch_pois=False) == first

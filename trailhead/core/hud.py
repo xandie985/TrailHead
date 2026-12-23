@@ -39,6 +39,8 @@ class HudState:
     next_water: Poi | None
     next_water_m: float | None
     """Distance along the route to `next_water`."""
+    next_water_dist_m: float | None
+    """Where that is on the route; tells the two passes of an out-and-back apart."""
     nearby: tuple[NearbyPoi, ...]
     at_checkpoint: Checkpoint | None
     high_altitude: bool
@@ -69,9 +71,15 @@ def compute_hud(
     next_checkpoint = min(upcoming, key=lambda c: c.dist_m, default=None)
 
     water = [
-        p for p in route.pois if p.type in WATER_TYPES and p.dist_m >= dist - _PASSED_TOLERANCE_M
+        (d, p)
+        for p in route.pois
+        if p.type in WATER_TYPES
+        for d in p.route_dists_m
+        if d >= dist - _PASSED_TOLERANCE_M
     ]
-    next_water = min(water, key=lambda p: (p.dist_m, p.offset_m), default=None)
+    water_dist, next_water = min(
+        water, key=lambda item: (item[0], item[1].offset_m), default=(None, None)
+    )
 
     nearby = sorted(
         (
@@ -100,7 +108,8 @@ def compute_hud(
         eta_checkpoint_s=(timer.eta_s(dist, next_checkpoint.dist_m) if next_checkpoint else None),
         eta_finish_s=timer.eta_s(dist, length),
         next_water=next_water,
-        next_water_m=max(0.0, next_water.dist_m - dist) if next_water else None,
+        next_water_m=None if water_dist is None else max(0.0, water_dist - dist),
+        next_water_dist_m=water_dist,
         nearby=tuple(nearby),
         at_checkpoint=min(here, key=lambda c: abs(c.dist_m - dist), default=None),
         high_altitude=ele is not None and ele >= HIGH_ALTITUDE_M,

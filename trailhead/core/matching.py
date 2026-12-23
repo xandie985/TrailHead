@@ -35,6 +35,8 @@ HEADING_WEIGHT = 4.0
 AMBIGUITY_COST = 2.0
 # Near-equal candidates further apart than this along the route are separate passes.
 PASS_GAP_M = 50.0
+# A place counts as passed again where the route comes this much further away than at its nearest.
+PASS_SLACK_M = 30.0
 
 
 @dataclass
@@ -99,12 +101,7 @@ class RouteMatcher:
         if prev_dist_m is not None and not math.isfinite(prev_dist_m):
             raise ValueError("prev_dist_m must be finite or None")
 
-        qx, qy = self._projection.to_xy(lat, lon)
-        rx, ry = qx - self._ax, qy - self._ay
-        t = np.clip((rx * self._dx + ry * self._dy) * self._inv_length_sq, 0.0, 1.0)
-        offset = np.hypot(rx - t * self._dx, ry - t * self._dy)
-        along = self._dist + t * self._ddist
-
+        t, offset, along = self._project(lat, lon)
         cost = 0.5 * (offset / _sigma_m(accuracy_m)) ** 2
         if heading_deg is not None and math.isfinite(heading_deg):
             turn = 1.0 - np.cos(self._bearing - math.radians(heading_deg))
@@ -134,6 +131,23 @@ class RouteMatcher:
             segment_index=best,
             ambiguous=ambiguous,
         )
+
+    def passes(self, lat: float, lon: float) -> tuple[float, ...]:
+        """Distances along the route at which it goes by a fixed place, in order."""
+        _, offset, along = self._project(lat, lon)
+        near = np.flatnonzero(offset <= offset.min() + PASS_SLACK_M)
+        # Neighbouring segments are one pass however long they are.
+        breaks = np.flatnonzero((np.diff(near) > 1) & (np.diff(along[near]) > PASS_GAP_M)) + 1
+        groups = np.split(near, breaks)
+        return tuple(float(along[group[np.argmin(offset[group])]]) for group in groups)
+
+    def _project(self, lat: float, lon: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Per segment: position on it (0 to 1), offset from it, and distance along the route."""
+        qx, qy = self._projection.to_xy(lat, lon)
+        rx, ry = qx - self._ax, qy - self._ay
+        t = np.clip((rx * self._dx + ry * self._dy) * self._inv_length_sq, 0.0, 1.0)
+        offset = np.hypot(rx - t * self._dx, ry - t * self._dy)
+        return t, offset, self._dist + t * self._ddist
 
     @staticmethod
     def _rival_offset(best_offset: float, accuracy_m: float | None) -> float:

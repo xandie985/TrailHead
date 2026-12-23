@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass, field
+from typing import Literal
 
 from trailhead.core.models import Route
 from trailhead.core.navigator import Navigator, SimulatedHiker
@@ -19,11 +21,28 @@ class UserSession:
     plan: StagePlan | None = None
     nav: Navigator | None = None
     sim: SimulatedHiker | None = None
+    source: Literal["simulation", "gps"] = "simulation"
+    chart_dist_m: float | None = None
+    """Position last drawn on the elevation chart."""
+    lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
+    """A visitor's events can overlap, e.g. a timer tick with a route change."""
 
     def open_route(self, route: Route, stage_config: StageConfig) -> None:
         self.base_route = route
         self.sync_waypoints()
         self.replan(stage_config)
+
+    def use_source(self, source: Literal["simulation", "gps"]) -> None:
+        """Forget progress made by the other source: a simulated walk is not a real one."""
+        assert self.nav is not None
+        if source != self.source:
+            self.nav.reset()
+            self.source = source
+
+    def restart_walk(self) -> None:
+        assert self.nav is not None
+        self.nav.reset()
+        self.sim = SimulatedHiker(self.nav)
 
     def replan(self, stage_config: StageConfig) -> None:
         """Recompute stages and restart navigation at the new pace."""

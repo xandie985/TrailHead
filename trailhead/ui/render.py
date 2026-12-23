@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import Callable, Iterable
 from html import escape
 from typing import Any
 
+import numpy as np
 import plotly.graph_objects as go
 
 from trailhead import config
@@ -18,6 +20,8 @@ from trailhead.core.taxonomy import EXIT_TYPES, SLEEP_TYPES, describe
 from trailhead.services.readiness import ReadinessItem, is_ready
 
 AMBER = "#f59e0b"
+# More would not be visible, and the chart is sent again as the hiker moves.
+CHART_POINTS = 600
 STAGE_COLORS = ("#f59e0b", "#38bdf8", "#34d399", "#f472b6", "#a78bfa", "#fb923c", "#facc15")
 
 
@@ -44,6 +48,20 @@ def stats(items: Iterable[tuple[str, str]]) -> str:
 def alert(text: str, kind: str = "") -> str:
     modifier = f" th-alert--{kind}" if kind else ""
     return f'<div class="th-alert{modifier}" role="status">{escape(text)}</div>'
+
+
+def table(headers: Iterable[str], rows: Iterable[Iterable[str]], empty: str) -> str:
+    """Plain HTML: gr.Dataframe keeps the height of its first content and hides later rows."""
+    body = "".join(
+        f"<tr>{''.join(f'<td>{escape(cell)}</td>' for cell in row)}</tr>" for row in rows
+    )
+    if not body:
+        return f'<p class="th-muted">{escape(empty)}</p>'
+    head = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
+    return (
+        f'<div class="th-table"><table><thead><tr>{head}</tr></thead>'
+        f"<tbody>{body}</tbody></table></div>"
+    )
 
 
 def route_summary(route: Route, moving_time_s: float) -> str:
@@ -157,6 +175,8 @@ def sos(lat: float, lon: float, ele: float | None, route: Route) -> str:
         or "<li>No hut, shelter or phone is mapped on this route.</li>"
     )
     altitude = f"{ele:.0f} m" if ele is not None else "unknown"
+    # UTM is not defined near the poles.
+    utm = f"<li><code>UTM {format_utm(lat, lon)}</code></li>" if -80 <= lat <= 84 else ""
     return f"""
 <div class="th-card">
   <p><strong>In Europe call 112.</strong> It works on any network, without credit.</p>
@@ -164,7 +184,7 @@ def sos(lat: float, lon: float, ele: float | None, route: Route) -> str:
   <ul class="th-list">
     <li><code>{format_decimal(lat, lon)}</code></li>
     <li><code>{format_dms(lat, lon)}</code></li>
-    <li><code>UTM {format_utm(lat, lon)}</code></li>
+    {utm}
     <li>Altitude: {altitude}</li>
   </ul>
   <p>Then say what happened, how many people are hurt, and what the weather is like.</p>
@@ -174,8 +194,8 @@ def sos(lat: float, lon: float, ele: float | None, route: Route) -> str:
 </div>"""
 
 
-def checkpoint_rows(route: Route, time_at: Callable[[float], float]) -> list[list[str]]:
-    return [
+def checkpoints(route: Route, time_at: Callable[[float], float]) -> str:
+    rows = [
         [
             c.name,
             fmt_km(c.dist_m),
@@ -184,6 +204,7 @@ def checkpoint_rows(route: Route, time_at: Callable[[float], float]) -> list[lis
         ]
         for c in route.checkpoints
     ]
+    return table(["Checkpoint", "Distance", "Altitude", "Walking time"], rows, "No checkpoints.")
 
 
 def _map_poi(poi: Poi) -> dict[str, Any]:
@@ -244,6 +265,11 @@ def map_hiker(update: NavUpdate) -> str:
     )
 
 
+def clear_hiker() -> str:
+    """Removes the marker. The number makes repeated messages differ, so each one is delivered."""
+    return json.dumps({"clear": time.time_ns()})
+
+
 def style_chart(fig: go.Figure, x_title: str, y_title: str, height: int) -> None:
     grid = {"gridcolor": "rgba(148,163,184,.15)", "zeroline": False}
     fig.update_layout(
@@ -270,11 +296,16 @@ def elevation_chart(route: Route, plan: StagePlan | None, dist_m: float | None =
             (s.start_m, s.end_m, STAGE_COLORS[(s.index - 1) % len(STAGE_COLORS)])
             for s in plan.stages
         ]
+    dists = np.array([p.dist_m for p in route.points])
+    eles = np.array([p.ele for p in route.points])
     for start, end, color in spans:
-        pts = [p for p in route.points if start <= p.dist_m <= end]
+        inside = dists[(dists > start) & (dists < end)]
+        if len(inside) > CHART_POINTS:
+            inside = np.linspace(start, end, CHART_POINTS)[1:-1]
+        x = np.concatenate(([start], inside, [end]))
         fig.add_scatter(
-            x=[p.dist_m / 1000 for p in pts],
-            y=[p.ele for p in pts],
+            x=(x / 1000).round(3).tolist(),
+            y=np.interp(x, dists, eles).round(1).tolist(),
             mode="lines",
             fill="tozeroy",
             line={"color": color, "width": 2},

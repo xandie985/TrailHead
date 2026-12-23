@@ -30,6 +30,13 @@ class Poi:
     """Perpendicular distance from the route."""
     dist_m: float = 0.0
     """Distance along the route of the closest point."""
+    passes_m: tuple[float, ...] = ()
+    """Every place along the route that passes by, if there is more than one: on an
+    out-and-back a spring is met twice."""
+
+    @property
+    def route_dists_m(self) -> tuple[float, ...]:
+        return self.passes_m or (self.dist_m,)
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,7 +85,7 @@ class Route:
             name=data["name"],
             points=tuple(TrackPoint(**p) for p in data["points"]),
             checkpoints=tuple(Checkpoint(**c) for c in data["checkpoints"]),
-            pois=tuple(Poi(**p) for p in data["pois"]),
+            pois=tuple(Poi(**{**p, "passes_m": tuple(p["passes_m"])}) for p in data["pois"]),
             stats=RouteStats(**data["stats"]),
             elevation_source=data.get("elevation_source", "gpx"),
             warnings=tuple(data.get("warnings", ())),

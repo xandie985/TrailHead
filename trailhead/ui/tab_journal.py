@@ -9,23 +9,24 @@ import gradio as gr
 from trailhead.ai import asr
 from trailhead.ai.story import build_story
 from trailhead.storage.session import SessionError
-from trailhead.ui.files import write_download
-from trailhead.ui.render import fmt_km
+from trailhead.ui import render
+from trailhead.ui.files import save_js
 from trailhead.ui.state import UserSession
 
 HEADERS = ["Time (UTC)", "Position", "Distance", "Entry"]
 
 
-def _rows(user: UserSession) -> list[list[str]]:
-    return [
+def _entries(user: UserSession | None) -> str:
+    rows = [
         [
             entry.created_at[:16].replace("T", " "),
             f"{entry.lat:.5f}, {entry.lon:.5f}",
-            fmt_km(entry.dist_m or 0.0),
+            render.fmt_km(entry.dist_m or 0.0),
             entry.text,
         ]
-        for entry in user.store.journal
+        for entry in (user.store.journal if user else ())
     ]
+    return render.table(HEADERS, rows, "No entries yet.")
 
 
 def build(session: gr.State) -> None:
@@ -33,9 +34,9 @@ def build(session: gr.State) -> None:
     with gr.Row():
         with gr.Column(min_width=320):
             gr.Markdown(
-                "### Write or record\nEntries get your current position on the route. They live "
-                "in this browser session only: nobody else can see them, and they are gone when "
-                "you leave. Download them to keep them."
+                "### Write or record\nEntries get your current position on the route. They are "
+                "held in this server's memory for your visit only: no other visitor can see them, "
+                "and they are lost when you leave. Download them to keep them."
             )
             text = gr.Textbox(label="Entry", lines=3, max_length=2000)
             audio = gr.Audio(
@@ -49,10 +50,11 @@ def build(session: gr.State) -> None:
             with gr.Row():
                 save = gr.Button("Save entry", variant="primary", size="sm")
                 clear = gr.Button("Clear journal", size="sm")
-                export = gr.DownloadButton("Download my data", size="sm")
+                export = gr.Button("Download my data", size="sm")
+            data_text = gr.Textbox(elem_classes="th-hidden", show_label=False)
         with gr.Column(min_width=320):
             gr.Markdown("### Entries")
-            table = gr.Dataframe(headers=HEADERS, interactive=False, wrap=True)
+            table = gr.HTML(_entries(None))
     gr.Markdown("### Trek report")
     with gr.Row():
         style = gr.Radio([("Summary", "summary"), ("Post", "post")], value="summary", label="Style")
@@ -79,19 +81,21 @@ def build(session: gr.State) -> None:
             )
         except SessionError as error:
             raise gr.Error(str(error)) from error
-        return user, _rows(user), "", None
+        return user, _entries(user), "", None
 
     def clear_entries(user: UserSession) -> tuple[Any, ...]:
         user.store.clear_journal()
-        return user, []
+        return user, _entries(user)
 
     def export_data(user: UserSession) -> str:
-        return write_download("trailhead-journal.json", user.store.to_json())
+        return user.store.to_json()
 
     def write_report(chosen: str, user: UserSession) -> str:
         return build_story(user.route, user.store.journal, chosen).markdown
 
     save.click(add_entry, [text, audio, session], [session, table, text, audio])
     clear.click(clear_entries, session, [session, table])
-    export.click(export_data, session, export)
+    export.click(export_data, session, data_text).success(
+        None, data_text, None, js=save_js("trailhead-journal.json", "application/json")
+    )
     write.click(write_report, [style, session], story)

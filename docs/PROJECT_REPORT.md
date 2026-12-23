@@ -67,4 +67,23 @@ Audit of the first prototype (commit `e1d217e`). The code it describes is in the
 | D14 | Visitors could read and delete each other's journal and positions | Storage per visitor, tested with two browsers |
 | D15 | Place names were put into the page without escaping, so a GPX file could run a script | Escaped everywhere, tested |
 
+### Found in review of the rebuild
+
+Separate reviews of correctness, security and medical content, before release. Each fix has a regression test unless noted.
+
+| Defect | Now |
+|---|---|
+| The map stayed blank on about one page load in ten, when its script arrived after the first calls | Calls wait in a queue until the script is ready |
+| One long chat message (25 kB) froze the server for every visitor for 19 s | Questions are cut at 2,000 characters; pattern matching is bounded |
+| A crafted 2.6 MB GPX file took over 80 s of CPU | Tighter limits on length, points and waypoints; the worst file tried takes about 10 s (measured by hand) |
+| Uploads and downloads stayed on the server's disk | Downloads are built in the browser; uploads are deleted after about an hour |
+| Gradio would fetch any web address given as a file | Refused before Gradio sees it |
+| "Mark a place" always failed | Fixed |
+| "Download my data" gave the previous version of the journal | Built at the moment of the click |
+| Pause was sometimes undone by a timer tick already running | The timer is only ever started by Simulate |
+| One very inaccurate GPS fix could move the hiker to the other leg of an out-and-back for good | Such fixes no longer change progress |
+| A spring passed twice on an out-and-back counted once | Every pass counts for water, exits and overnight stops |
+| Journal entries after the first were saved but not shown | Plain tables instead of Gradio's |
+| First-aid text: seven gaps or unclear sentences, such as cooling advice that contradicted the cited guideline | Corrected against the sources by an automated check. Still no medical review |
+
 The old images remain in the git history, so a full clone is still about 29 MB.

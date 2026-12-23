@@ -79,9 +79,17 @@ class _Node:
     bivouac: bool = False
 
 
-def _near_pois(route: Route, types: frozenset[str] | tuple[str, ...], offset_m: float) -> list[Poi]:
-    found = [p for p in route.pois if p.type in types and p.offset_m <= offset_m]
-    return sorted(found, key=lambda p: (p.dist_m, p.offset_m, p.id))
+def _passes(
+    route: Route, types: frozenset[str] | tuple[str, ...], offset_m: float
+) -> list[tuple[float, Poi]]:
+    """(distance along the route, POI) for every time the route goes by one, in order."""
+    found = [
+        (dist, p)
+        for p in route.pois
+        if p.type in types and p.offset_m <= offset_m
+        for dist in p.route_dists_m
+    ]
+    return sorted(found, key=lambda item: (item[0], item[1].offset_m, item[1].id))
 
 
 def _stop_nodes(route: Route, timer: RouteTimer, config: StageConfig) -> list[_Node]:
@@ -89,12 +97,12 @@ def _stop_nodes(route: Route, timer: RouteTimer, config: StageConfig) -> list[_N
     length = route.points[-1].dist_m
     nodes = [_Node(0.0, 0.0, None)]
     end_poi = None
-    for poi in _near_pois(route, config.stop_types, config.stop_offset_m):
-        if poi.dist_m >= length - 1.0:
+    for dist, poi in _passes(route, config.stop_types, config.stop_offset_m):
+        if dist >= length - 1.0:
             if end_poi is None or poi.offset_m < end_poi.offset_m:
                 end_poi = poi
-        elif poi.dist_m - nodes[-1].dist_m >= 1.0:
-            nodes.append(_Node(poi.dist_m, timer.time_at(poi.dist_m), poi))
+        elif dist - nodes[-1].dist_m >= 1.0:
+            nodes.append(_Node(dist, timer.time_at(dist), poi))
     nodes.append(_Node(length, timer.total_s, end_poi))
     return nodes
 
@@ -159,12 +167,15 @@ def _build_stage(
         )
     )
 
-    def on_stage(types: frozenset[str]) -> tuple[Poi, ...]:
-        found = _near_pois(route, types, config.stop_offset_m)
-        return tuple(p for p in found if a <= p.dist_m <= b)
+    def on_stage(types: frozenset[str]) -> list[tuple[float, Poi]]:
+        found = _passes(route, types, config.stop_offset_m)
+        return [(dist, p) for dist, p in found if a <= dist <= b]
+
+    def distinct(passes: list[tuple[float, Poi]]) -> tuple[Poi, ...]:
+        return tuple(dict.fromkeys(p for _, p in passes))
 
     water = on_stage(WATER_TYPES)
-    marks = [a, *(p.dist_m for p in water), b]
+    marks = [a, *(dist for dist, _ in water), b]
     return Stage(
         index=index,
         start_m=a,
@@ -174,8 +185,8 @@ def _build_stage(
         gain_m=gain,
         loss_m=loss,
         time_s=end.time_s - start.time_s,
-        water=water,
-        bailouts=on_stage(EXIT_TYPES),
+        water=distinct(water),
+        bailouts=distinct(on_stage(EXIT_TYPES)),
         longest_dry_m=max(y - x for x, y in itertools.pairwise(marks)),
         latlngs=latlngs,
     )
@@ -248,11 +259,12 @@ def stages_from_splits(
     if length <= 0:
         return _empty_plan()
 
-    stops = _near_pois(route, config.stop_types, config.stop_offset_m)
+    stops = _passes(route, config.stop_types, config.stop_offset_m)
 
     def node(dist_m: float) -> _Node:
-        close = [p for p in stops if abs(p.dist_m - dist_m) <= _SPLIT_STOP_TOLERANCE_M]
-        poi = min(close, key=lambda p: abs(p.dist_m - dist_m), default=None)
+        close = [(abs(d - dist_m), p) for d, p in stops]
+        close = [item for item in close if item[0] <= _SPLIT_STOP_TOLERANCE_M]
+        _, poi = min(close, key=lambda item: item[0], default=(0.0, None))
         return _Node(dist_m, timer.time_at(dist_m), poi)
 
     nodes = [_Node(0.0, 0.0, None), *(node(d) for d in splits), node(length)]

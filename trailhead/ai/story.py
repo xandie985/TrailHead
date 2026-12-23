@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal, Protocol
@@ -37,6 +38,11 @@ class Story:
     mode: Literal["template", "generated"]
 
 
+def _plain(text: str) -> str:
+    """Escape Markdown: a shared GPX file could otherwise embed images that track its readers."""
+    return re.sub(r"([\\`*_{}\[\]<>()#|~])", r"\\\1", text)
+
+
 def _duration(time_s: float) -> str:
     hours, minutes = divmod(round(time_s / 60), 60)
     return f"{hours} h {minutes:02d} min"
@@ -55,7 +61,7 @@ def _stat_lines(route: Route) -> list[str]:
 
 
 def _quote(entry: Entry) -> str:
-    quoted = "\n".join(f"> {line}" for line in entry.text.splitlines())
+    quoted = "\n".join(f"> {_plain(line)}" for line in entry.text.splitlines())
     return f"**Km {entry.dist_m / 1000:.1f}** ({entry.created_at})\n\n{quoted}"
 
 
@@ -67,7 +73,7 @@ def _facts(route: Route | None, journal: Sequence[Entry]) -> str:
 
 
 def _template(route: Route | None, journal: Sequence[Entry], style: StoryStyle) -> str:
-    name = route.name if route else "Untitled hike"
+    name = _plain(route.name) if route else "Untitled hike"
     if style == "summary":
         return f"### Hike summary: {name}\n\n{_facts(route, journal)}"
     distance = f" {route.stats.distance_m / 1000:.1f} km." if route else ""

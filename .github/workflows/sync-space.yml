@@ -14,8 +14,12 @@ concurrency:
   group: space
 
 jobs:
-  deploy:
+  test:
     if: vars.HF_SPACE != ''
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

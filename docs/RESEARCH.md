@@ -132,17 +132,17 @@ Off-route alerts add hysteresis: beyond 50 m (widened by poor accuracy) for 15 s
 
 **What we did.** BM25 over a small bundled guide whose sections list their sources, with hand-written lay-phrase synonyms and an abstention rule on score and query coverage. Emergency phrases trigger a "call 112" line independently of retrieval. A local model (default `gemma-1.1-2b-it`, family report [44]) runs only when the user ticks the summary box, is labelled as AI-generated, and never replaces the guide text. Voice notes use Whisper through whisper.cpp when installed [45].
 
-**Limitation.** The guide has not been reviewed by a medical professional. Sources were gathered by the project; this review did not verify the guide text against them. Keyword rules miss phrasings and over-trigger on negations. The benchmark queries were written by the project, so they are not real user queries. We found no reviewed study we could rely on for medical question answering by models of this size on a device.
+**Limitation.** The guide has not been reviewed by a medical professional. An automated fact-check opened every cited page and compared the text with it; the differences it found were corrected. That is not a substitute for a clinician. Keyword rules miss phrasings and over-trigger on negations. The benchmark queries were written by the project, so they are not real user queries. We found no reviewed study we could rely on for medical question answering by models of this size on a device.
 
 **Measured** (test split: 64 answerable and 16 off-topic queries; 95 % bootstrap intervals; `python -m benchmarks.bench_retrieval`):
 
 | System | Right section first | Wrong section first | Answered an off-topic query |
 |---|---|---|---|
-| Keyword overlap (first prototype) | 0.55 [0.42, 0.67] | 0.45 | 0.88 |
-| BM25 | 0.58 [0.45, 0.70] | 0.00 | 0.06 |
-| BM25 + synonyms | 0.73 [0.62, 0.84] | 0.02 | 0.06 |
+| Keyword overlap (first prototype) | 0.53 [0.41, 0.66] | 0.47 | 0.88 |
+| BM25 | 0.56 [0.44, 0.67] | 0.05 | 0.00 |
+| BM25 + synonyms | 0.72 [0.61, 0.83] | 0.05 | 0.00 |
 
-The main gain is not recall but the near-absence of wrong answers: when the new system fails, it says so. All queries were written by the project, and test totals were visible during tuning, so treat these numbers as optimistic.
+The main gain is the drop in wrong answers: when the new system fails, it says so. All queries were written by the project, and test totals were visible during tuning, so treat these numbers as optimistic.
 
 ## 9. Crowdsourced map and trail data
 
@@ -154,7 +154,7 @@ The main gain is not recall but the near-absence of wrong answers: when the new 
 
 ## 10. What causes hiking incidents
 
-**Finding.** In nine years of Austrian Alps fall accidents (5,368 accidents, 5,665 victims), 75.3% fell while descending, 80.9% were on a marked trail or small path, and 5.8% died [49]. A follow-up of 405 victims reports a mean age near 56 and frequent defective vision [50]. In Great Britain, mountain rescue callouts reached 3,842 in 2024; the organisation's chief executive said a definitive reason was hard to give, while noting that navigation apps are not always suitable [51] (news, not causal evidence).
+**Finding.** In nine years of Austrian Alps fall accidents (5,368 accidents, 5,665 victims), 75.3% fell while descending, 80.9% were on a marked trail or small path, and 5.8% died [49]. A follow-up of 405 victims reports a mean age near 56 and frequent defective vision [50]. In England and Wales, mountain rescue callouts reached 3,842 in 2024; the organisation's chief executive said it was hard to give a definitive reason for the rise among younger people, while noting that navigation apps are not always suitable [51] (news, not causal evidence).
 
 **For Trailhead.** Staying on the route does not remove the main hazard in [49], which is falling on a trail, often downhill. An app can help with timing, turnaround decisions, alerting and passing on a position; it cannot prevent a slip.
 
@@ -200,7 +200,7 @@ Effort: S (days), M (one to three weeks), L (a month or more).
 5. Kalman. "A new approach to linear filtering and prediction problems." J. Basic Engineering, 1960. https://doi.org/10.1115/1.3662552 (metadata only)
 6. Rauch, Tung, Striebel. "Maximum likelihood estimates of linear dynamic systems." AIAA Journal, 1965. https://doi.org/10.2514/3.3166 (metadata only)
 7. Newson, Krumm. "Hidden Markov map matching through noise and sparseness." ACM SIGSPATIAL GIS 2009, 336-343. https://doi.org/10.1145/1653771.1653818 (partial)
-8. Valhalla documentation. "Meili: map matching in a programmer's perspective." https://valhalla.github.io/valhalla/meili/algorithms/ (full)
+8. Valhalla documentation. "Meili: map matching in a programmer's perspective." https://valhalla.github.io/valhalla/contributing/architecture/meili/algorithms/ (full)
 9. OSRM API documentation v5.24.0, match service. https://project-osrm.org/docs/v5.24.0/api/ (partial)
 10. Bierlaire, Chen, Newman. "A probabilistic map matching method for smartphone GPS data." Transportation Research Part C, 2013. https://doi.org/10.1016/j.trc.2012.08.001 (metadata only)
 11. Douglas, Peucker. "Algorithms for the reduction of the number of points required to represent a digitized line or its caricature." Cartographica 10(2):112-122, 1973. https://doi.org/10.3138/FM57-6770-U75U-7727 (abstract)
@@ -228,7 +228,7 @@ Effort: S (days), M (one to three weeks), L (a month or more).
 33. Paek, Kim, Govindan. "Energy-efficient rate-adaptive GPS-based positioning for smartphones." MobiSys 2010, 299-314. https://doi.org/10.1145/1814433.1814463 (abstract)
 34. Android Developers. "About background location and battery life." https://developer.android.com/develop/sensors-and-location/location/battery (full)
 35. Robertson, Zaragoza. "The probabilistic relevance framework: BM25 and beyond." Foundations and Trends in Information Retrieval, 2009. https://doi.org/10.1561/1500000019 (metadata only)
-36. Thakur, Reimers, Rücklé, Srivastava, Gurevych. "BEIR: a heterogeneous benchmark for zero-shot evaluation of information retrieval models." 2021. https://arxiv.org/abs/2104.08663 (abstract)
+36. Thakur, Reimers, Rücklé, Srivastava, Gurevych. "BEIR: a heterogenous benchmark for zero-shot evaluation of information retrieval models." 2021. https://arxiv.org/abs/2104.08663 (abstract)
 37. Lewis et al. "Retrieval-augmented generation for knowledge-intensive NLP tasks." NeurIPS 2020. https://arxiv.org/abs/2005.11401 (abstract)
 38. Geifman, El-Yaniv. "Selective classification for deep neural networks." NeurIPS 2017. https://arxiv.org/abs/1705.08500 (abstract)
 39. Wen, Yao, Feng, Xu, Tsvetkov, Howe, Wang. "Know your limits: a survey of abstention in large language models." TACL 13:529-556, 2025. https://doi.org/10.1162/tacl_a_00754 (abstract)

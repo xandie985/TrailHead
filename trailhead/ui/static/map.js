@@ -158,6 +158,7 @@
   }
 
   let dependencies = null;
+  let dependenciesSettled = false;
 
   function loadDependencies() {
     dependencies ??= (async () => {
@@ -179,7 +180,7 @@
   }
 
   function ensureMap() {
-    if (!state.containerId || !window.L) return;
+    if (!state.containerId || !dependenciesSettled || !window.L) return;
     if (view && view.container.isConnected && view.container.id === state.containerId) return;
     const container = document.getElementById(state.containerId);
     if (!container) return;
@@ -195,7 +196,10 @@
       }).observe(document.documentElement, { childList: true, subtree: true });
     }
     state.containerId = containerId;
-    loadDependencies().then(ensureMap);
+    loadDependencies().then(() => {
+      dependenciesSettled = true;
+      ensureMap();
+    });
   }
 
   function destroyMap() {
@@ -406,6 +410,7 @@
 
   /** PMTiles is read with HTTP range requests; check that before trusting the layer. */
   async function checkPmtiles(url) {
+    if (!window.protomapsL) throw new Error("the offline map library is not loaded");
     if (new URL(url, location.href).origin !== location.origin) {
       throw new Error("basemap URL is not on this server");
     }
@@ -669,9 +674,14 @@
     followHiker();
   }
 
-  /** @param {HikerPayload|string} payload */
+  /** @param {HikerPayload|{clear: number}|string} payload */
   function setHiker(payload) {
     const hiker = parsePayload(payload, "position");
+    if (hiker?.clear) {
+      state.hiker = null;
+      drawHiker();
+      return;
+    }
     if (!hiker || !isLatLon(hiker.lat, hiker.lon)) return;
     setMessage("payload", null);
     state.hiker = hiker;
@@ -782,4 +792,11 @@
   };
 
   window.Trailhead = { init, setRoute, setHiker, setSpeech, gps };
+
+  // Gradio adds this script after its own start-up, so the first calls can come before it. The
+  // page queues every call as [method, argument]; from here on they run at once.
+  const run = ([method, argument]) => window.Trailhead[method](argument);
+  const waiting = window.trailheadCalls || [];
+  window.trailheadCalls = { push: run };
+  waiting.forEach(run);
 })();

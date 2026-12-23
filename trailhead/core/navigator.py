@@ -19,6 +19,7 @@ from trailhead.core.hud import HudState, compute_hud
 from trailhead.core.matching import RouteMatcher
 from trailhead.core.models import Route
 from trailhead.core.offroute import (
+    UNUSABLE_ACCURACY_FACTOR,
     OffRouteDetector,
     OffRouteState,
     ReturnGuidance,
@@ -31,6 +32,10 @@ WATER_CUE_M = 300.0
 # Pace is learned from one sample per interval, over the most recent samples.
 PACE_SAMPLE_S = 10.0
 PACE_SAMPLES = 720
+# Clocks jitter: a smaller step back in time than this is not a restart.
+CLOCK_JITTER_S = 60.0
+# Below this quality a fix says nothing about which part of the route the hiker is on.
+UNUSABLE_ACCURACY_M = UNUSABLE_ACCURACY_FACTOR * config.OFF_ROUTE_ENTER_M
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,10 +96,21 @@ class Navigator:
         accuracy_m: float | None = None,
         heading_deg: float | None = None,
     ) -> NavUpdate:
-        if t_s < self._last_t_s:
-            # The clock restarted, e.g. a switch between GPS and simulation.
+        if t_s < self._last_t_s - CLOCK_JITTER_S:
             self.reset()
-        self._last_t_s = t_s
+        self._last_t_s = t_s = max(t_s, self._last_t_s)
+        if self.last and accuracy_m is not None and accuracy_m > UNUSABLE_ACCURACY_M:
+            # Show where the fix is, but keep the progress: one bad fix must not move the hiker
+            # to another leg of the route.
+            self.last = replace(
+                self.last,
+                lat=lat,
+                lon=lon,
+                accuracy_m=accuracy_m,
+                off_route=replace(self.last.off_route, changed=False),
+                cue=None,
+            )
+            return self.last
         hud = compute_hud(
             self.route,
             self.matcher,
@@ -150,7 +166,7 @@ class Navigator:
             hud.next_water
             and hud.next_water_m is not None
             and hud.next_water_m <= WATER_CUE_M
-            and self._first(f"water:{hud.next_water.id}")
+            and self._first(f"water:{hud.next_water.id}:{hud.next_water_dist_m:.0f}")
         ):
             text = f"Water in {hud.next_water_m:.0f} metres."
         if off.status == "off_route":

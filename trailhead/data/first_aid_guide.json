@@ -11,6 +11,7 @@
         "If blood soaks through, keep firm pressure on the wound; add or replace material without stopping for long.",
         "For life-threatening bleeding from an arm or leg that pressure does not stop, apply a tourniquet 5-7 cm (2-3 inches) above the wound, between the wound and the heart, never on a joint.",
         "Tighten the tourniquet until the bleeding stops, write down the time, and do not loosen or remove it.",
+        "Where a tourniquet cannot go, such as the groin or armpit, pack cloth firmly into a deep wound and keep pressing.",
         "Do not pull out an object stuck in the wound; press firmly on both sides of it.",
         "Lay the casualty down and keep them warm while you wait for rescue."
       ],
@@ -111,8 +112,8 @@
         "Keep the injured part still and support it above and below the injury.",
         "Do not try to straighten a bone or push a dislocated joint back into place.",
         "Cover any open wound with a clean dressing before supporting the limb; do not push bone back in.",
-        "Pad the limb with clothing and splint it in the position found, using trekking poles or a sleeping mat; make a sling for an arm.",
-        "Check fingers or toes for warmth, colour and feeling, and loosen the splint if they change.",
+        "Pad the limb with clothing and support it in the position found; use a sling for an arm.",
+        "Check fingers or toes for warmth, colour and feeling, and loosen any wrapping if they change.",
         "Keep the casualty warm and call 112 if they cannot walk out safely."
       ],
       "red_flags": [
@@ -140,9 +141,10 @@
       "text": "A fall or blow to the head, neck or spine. A concussion, brain injury or spinal cord injury may not be obvious at first. Wilderness guidance stresses protecting the spine rather than strapping people to boards or rigid collars.",
       "steps": [
         "Do not move the casualty unless they are in immediate danger, and ask them not to move.",
-        "Call 112 for a fall from height, neck or back pain, numbness or weakness, repeated vomiting, confusion, drowsiness or any loss of consciousness after a blow to the head.",
+        "Call 112 for a fall from height; neck or back pain; numbness or weakness; or, after a blow to the head, any loss of consciousness, a fit, repeated vomiting, confusion, drowsiness, clear fluid or blood from ears or nose, changed sight or hearing, or trouble walking or speaking. Also get help urgently if they take blood thinners.",
         "Steady the head in line with the body with your hands, and pad both sides with rolled clothing.",
         "If they are unresponsive, open the airway by lifting the jaw without tilting the neck, and check breathing.",
+        "If you cannot keep the airway clear of vomit or blood, or must leave them, roll them onto their side, keeping head, neck and back in line.",
         "If they are not breathing normally, start CPR.",
         "For a minor bump, stay with them for at least 24 hours and get help if symptoms appear or worsen."
       ],
@@ -184,7 +186,8 @@
         "Put heat packs, wrapped, on the chest, armpits and back, not on arms and legs, and check the skin often.",
         "Give warm sweet drinks and food only if they are fully alert.",
         "Do not rub their limbs, give alcohol, or use a hot bath.",
-        "Call 112. If they are confused, drowsy or have stopped shivering, treat it as serious; if not breathing normally, start CPR."
+        "Call 112. If they are confused, drowsy or have stopped shivering, treat it as serious.",
+        "If they are unresponsive, look for breathing and other signs of life for up to 1 minute, because they can be very slow. If there are none, start CPR."
       ],
       "red_flags": [
         "Hypothermia with confusion or stopped shivering",
@@ -202,6 +205,12 @@
           "publisher": "NHS",
           "year": 2023,
           "url": "https://www.nhs.uk/conditions/hypothermia/"
+        },
+        {
+          "title": "European Resuscitation Council Guidelines 2025: Special Circumstances in Resuscitation",
+          "publisher": "Resuscitation",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.resuscitation.2025.110753"
         }
       ]
     },
@@ -222,7 +231,7 @@
       "sources": [
         {
           "title": "Understanding and Managing Frostbite",
-          "publisher": "American Family Physician",
+          "publisher": "American Family Physician (community blog)",
           "year": 2026,
           "url": "https://www.aafp.org/afp/afp-community-blog/understanding-and-managing-frostbite"
         },
@@ -246,8 +255,9 @@
       "text": "Overheating in hot weather or hard effort. Heat exhaustion: heavy sweating, dizziness, headache, nausea, cramps, thirst. Heat stroke: very hot body with confusion, odd behaviour, collapse or seizure, whether or not they are still sweating; it is an emergency.",
       "steps": [
         "If confused, collapsing, fitting or unconscious, assume heat stroke: call 112 and start cooling immediately.",
-        "For heat stroke, cool the whole body as fast as possible, ideally by immersion in cold water; otherwise drench with water, fan and put cold packs on neck and armpits.",
+        "For heat stroke, cool the whole body as fast as possible, ideally by immersion in cold water. Otherwise soak the skin with the coldest water you have and fan hard. A few cold packs alone do little; if that is all you have, use cheeks, palms and soles. Keep cooling until help arrives or they think clearly again.",
         "Do not give drinks to anyone who is confused, very drowsy or unconscious.",
+        "Unresponsive but breathing normally: put them on their side and keep cooling. Not breathing normally: start CPR.",
         "For heat exhaustion, move them into shade, remove extra layers, spray or sponge with cool water and fan.",
         "If alert, let them drink water or a rehydration or sports drink.",
         "Call 112 if heat exhaustion has not improved after 30 minutes of cooling and drinking."
@@ -301,8 +311,8 @@
           "url": "https://www.aafp.org/afp/2020/0415/p505.html"
         },
         {
-          "title": "What Is New in Altitude- and Cold-Related Illnesses of Travel: Summary of the Updated Wilderness Medical Society Guidelines",
-          "publisher": "PubMed Central",
+          "title": "What Is New in Altitude- and Cold-Related Illnesses of Travel: Appraisal and Summary of the Updated Guidelines from the Wilderness Medical Society",
+          "publisher": "International Journal of Environmental Research and Public Health",
           "year": 2025,
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11855094/"
         }
@@ -317,7 +327,7 @@
         "Unresponsive and not breathing normally (occasional gasps do not count): start CPR, pushing hard and fast in the centre of the chest, 5-6 cm deep, 100-120 per minute. Add 2 rescue breaths after every 30 pushes if trained.",
         "Send someone for a defibrillator (AED) if one is near, and follow its voice prompts.",
         "Possible heart attack: have them sit and rest, and do not let them walk out.",
-        "If alert and not allergic or told by a doctor to avoid it, they may chew one aspirin (about 300 mg) for chest pain that is not from an injury. Never give aspirin for stroke signs.",
+        "An alert adult with chest pain that is not from an injury may chew one aspirin (about 300 mg), unless they are allergic to it or a doctor told them not to take it. Never give aspirin for stroke signs.",
         "Stroke signs: note the time they started and get help fast, even if they go away.",
         "Unresponsive but breathing normally: roll them onto their side (recovery position) and keep checking breathing."
       ],
@@ -363,6 +373,7 @@
         "For anaphylaxis, use their adrenaline (epinephrine) auto-injector at once if they have one.",
         "Call 112 and say anaphylaxis.",
         "Lie them down with legs raised; if breathing is hard, let them sit up. Do not let them stand or walk, even if they feel better.",
+        "If pregnant, lie them on the left side. If unconscious but breathing, use the recovery position.",
         "If no better after 5 minutes, use a second auto-injector.",
         "Scrape or pull out a sting left in the skin.",
         "If they stop breathing normally, start CPR.",
@@ -396,10 +407,11 @@
       "steps": [
         "Move away from the snake; do not try to catch or kill it.",
         "Call 112 even if you feel fine.",
-        "Keep calm and keep the bitten limb as still as possible; lie down in the recovery position if you can, and be carried out if possible.",
+        "Keep calm and keep the bitten limb as still as possible; lie on your left side if you can, and be carried out if possible.",
         "Remove rings, boots and tight clothing near the bite before swelling starts.",
-        "Do not cut, suck, freeze or apply a tourniquet or tight band.",
+        "Do not cut or suck the bite, put ice on it, or apply a tourniquet or tight band.",
         "Take paracetamol for pain; avoid aspirin and ibuprofen, which can worsen bleeding.",
+        "If the person stops breathing normally, start CPR.",
         "Note the time of the bite and the snake's appearance, or photograph it from a safe distance."
       ],
       "red_flags": [
@@ -427,7 +439,7 @@
       "text": "Ticks from grass and woodland can spread Lyme disease and, in parts of Europe, tick-borne encephalitis, for which there is a vaccine. Early removal matters.",
       "steps": [
         "Remove the tick as soon as you find it, using fine-tipped tweezers or a tick tool.",
-        "Grasp it as close to the skin as possible and pull upward with steady, even pressure, without twisting or jerking.",
+        "With tweezers, grasp it as close to the skin as possible and pull straight up with steady pressure, without twisting. With a tick tool, follow its instructions.",
         "Do not burn it, freeze it, or smother it with petroleum jelly or nail polish.",
         "Clean the bite with soap and water, and note the date.",
         "See a doctor if a rash, fever or flu-like illness appears in the following weeks."
@@ -449,13 +461,13 @@
         {
           "title": "Tick bites",
           "publisher": "St John Ambulance",
-          "year": 2026,
+          "year": 2025,
           "url": "https://www.sja.org.uk/first-aid-advice/tick-bite/"
         },
         {
           "title": "Tick-borne encephalitis",
           "publisher": "NHS",
-          "year": 2026,
+          "year": 2024,
           "url": "https://www.nhs.uk/conditions/tick-borne-encephalitis/"
         }
       ]
@@ -466,11 +478,11 @@
       "text": "Storm safety and first aid for a lightning strike. A strike can stop the heart and breathing. A struck person carries no charge and is safe to touch.",
       "steps": [
         "When you hear thunder, get off summits, ridges and hills, and away from lone trees, water, metal fences and overhangs.",
-        "A tent is not safe shelter; a building or hard-topped vehicle is.",
+        "Tents and open shelters do not protect you; a building or hard-topped vehicle does.",
         "With no shelter, spread the group out, do not lie flat, and set aside metal poles.",
         "Wait 30 minutes after the last thunder before moving back up.",
-        "If someone is struck, call 112, move everyone to a safer place if needed, and check breathing.",
-        "Not breathing normally: start CPR at once; treat burns and other injuries."
+        "If someone is struck, call 112, move everyone to a safer place if needed, and check breathing. If several people are struck, help those who are not breathing first.",
+        "Not breathing normally: start CPR at once, with rescue breaths if you can. Treat burns and other injuries afterwards."
       ],
       "red_flags": [
         "Struck by lightning"
@@ -481,6 +493,12 @@
           "publisher": "US Centers for Disease Control and Prevention",
           "year": 2026,
           "url": "https://www.cdc.gov/lightning/safety/index.html"
+        },
+        {
+          "title": "Practice Guidelines for the Prevention and Treatment of Lightning Injuries: 2014 Update",
+          "publisher": "Wilderness Medical Society",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/j.wem.2014.08.011"
         }
       ]
     },
@@ -492,7 +510,7 @@
         "Rest in shade and drink; if feeling sick, take small sips often.",
         "With vomiting or diarrhoea, use oral rehydration salts.",
         "Call 112 if the person is confused, hard to wake, breathing fast or has cold, pale or blotchy skin.",
-        "Treat natural water before drinking. Boiling for 1 minute works on its own.",
+        "Treat natural water before drinking. Boiling for 1 minute works on its own; above about 2000 m, boil for 3 minutes.",
         "Filters do not reliably remove viruses; ordinary iodine or chlorine does not kill Cryptosporidium. For full protection, filter first, then disinfect chemically.",
         "Drink to thirst during exercise rather than forcing large volumes."
       ],
@@ -517,6 +535,12 @@
           "publisher": "American Family Physician",
           "year": 2025,
           "url": "https://www.aafp.org/afp/2025/1200/practice-guidelines-heat-illness"
+        },
+        {
+          "title": "How to Make Water Safe in an Emergency",
+          "publisher": "US Centers for Disease Control and Prevention",
+          "year": 2026,
+          "url": "https://www.cdc.gov/water-emergency/about/index.html"
         }
       ]
     },

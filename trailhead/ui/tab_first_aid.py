@@ -39,6 +39,11 @@ def build() -> None:
                 additional_inputs=[summarise] if with_model else None,
                 examples=[[text, False] for text in EXAMPLES] if with_model else EXAMPLES,
                 chatbot=gr.Chatbot(show_label=False, height=440),
+                textbox=gr.Textbox(
+                    placeholder="What happened?",
+                    show_label=False,
+                    max_length=guide.MAX_QUERY_CHARS,
+                ),
             )
         with gr.Column(scale=1, min_width=300):
             gr.Markdown(

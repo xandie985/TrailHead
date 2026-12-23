@@ -12,10 +12,12 @@ import requests
 
 from trailhead import config
 from trailhead.services.overpass import ServiceUnavailable
+from trailhead.services.throttle import TokenBucket
 
 ELEVATION_URL = "https://api.open-meteo.com/v1/elevation"
 BATCH_SIZE = 100
 TIMEOUT_S = 10
+_budget = TokenBucket(capacity=60, refill_s=2)
 
 
 def fetch_elevations(coords: Sequence[tuple[float, float]]) -> list[float]:
@@ -31,6 +33,8 @@ def _fetch_batch(batch: Sequence[tuple[float, float]]) -> list[float]:
         "latitude": ",".join(f"{lat:.6f}" for lat, _ in batch),
         "longitude": ",".join(f"{lon:.6f}" for _, lon in batch),
     }
+    if not _budget.take():
+        raise ServiceUnavailable("too many elevation lookups at the moment")
     try:
         response = requests.get(
             ELEVATION_URL,

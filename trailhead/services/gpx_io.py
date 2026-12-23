@@ -39,12 +39,12 @@ from trailhead.services.overpass import ServiceUnavailable, clean_name
 
 log = logging.getLogger(__name__)
 
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 CACHE_DIR = Path(tempfile.gettempdir()) / f"trailhead-gpx-{getattr(os, 'getuid', lambda: 0)()}"
 CACHE_MAX_FILES = 64
-MAX_WAYPOINTS = 2000
-# Longer than any long-distance trail; bounds the work a file with jumping points can cause.
-MAX_ROUTE_M = 6_000_000.0
+MAX_WAYPOINTS = 500
+# Weeks of walking; bounds the work a file with jumping points can cause.
+MAX_ROUTE_M = 1_000_000.0
 MIN_ELE_M, MAX_ELE_M = -500.0, 9500.0
 SEGMENT_GAP_WARN_M = 100.0
 # The elevation model is about 90 m, so denser requests add load but no information.
@@ -272,6 +272,8 @@ def build_route(
         _check_position(lat, lon)
         if ele is not None and not math.isfinite(ele):
             raise GpxError("non-finite elevation")
+    if any(abs(b[1] - a[1]) > 180 for a, b in itertools.pairwise(latlonele)):
+        raise GpxError("routes that cross the 180° meridian are not supported")
     dist_m = _cumulative_m(latlonele)
     if dist_m[-1] > MAX_ROUTE_M:
         raise GpxError(f"route is longer than the {MAX_ROUTE_M / 1000:.0f} km limit")

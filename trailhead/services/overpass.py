@@ -21,6 +21,7 @@ from trailhead import config
 from trailhead.core.matching import RouteMatcher
 from trailhead.core.models import Poi, TrackPoint
 from trailhead.core.taxonomy import describe
+from trailhead.services.throttle import TokenBucket
 
 log = logging.getLogger(__name__)
 
@@ -47,6 +48,7 @@ Bbox = tuple[float, float, float, float]
 """(west, south, east, north) in degrees."""
 
 _cache: dict[Bbox, tuple[float, tuple[Poi, ...]]] = {}
+_budget = TokenBucket(capacity=30, refill_s=10)
 _cache_lock = threading.Lock()
 
 
@@ -58,7 +60,7 @@ def clean_name(text: object, limit: int = MAX_NAME_CHARS) -> str:
     """Single-line plain text of bounded length, without control characters."""
     kept = "".join(
         " " if ch.isspace() else ch
-        for ch in str(text)
+        for ch in str(text)[: 10 * limit]
         if ch.isspace() or unicodedata.category(ch) not in ("Cc", "Cs", "Cn")
     )
     return " ".join(kept.split())[:limit].strip()
@@ -161,6 +163,8 @@ def fetch_pois(bbox: Bbox) -> list[Poi]:
         if hit and time.monotonic() - hit[0] < CACHE_TTL_S:
             return list(hit[1])
 
+    if not _budget.take():
+        raise ServiceUnavailable("too many map lookups at the moment")
     try:
         response = requests.post(
             OVERPASS_URL,
@@ -185,14 +189,22 @@ def fetch_pois(bbox: Bbox) -> list[Poi]:
 
 
 def locate_pois(points: Sequence[TrackPoint], pois: Sequence[Poi]) -> list[Poi]:
-    """Fill offset_m and dist_m (position along the route) for each POI."""
+    """Fill offset_m, dist_m (position along the route) and passes_m for each POI."""
     if not points or not pois:
         return []
     matcher = RouteMatcher(points)
     located = []
     for poi in pois:
         match = matcher.match(poi.lat, poi.lon)
-        located.append(replace(poi, offset_m=match.offset_m, dist_m=match.dist_m))
+        passes = matcher.passes(poi.lat, poi.lon)
+        located.append(
+            replace(
+                poi,
+                offset_m=match.offset_m,
+                dist_m=match.dist_m,
+                passes_m=passes if len(passes) > 1 else (),
+            )
+        )
     return located
 
 

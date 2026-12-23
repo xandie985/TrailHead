@@ -1,0 +1,18 @@
+{"area":"geometry","generated_by":"python -m spec.generate_fixtures","tolerances":{"lat":1e-08,"lon":1e-08,"latlngs":1e-08,"latlon":1e-08,"_m":0.001,"_s":0.001,"_deg":1e-06,"default":1e-06},"constants":{"EARTH_RADIUS_M":6371008.8},"shared":{},"cases":[
+{"name":"haversine_short_hop","function":"haversine","input":{"a":[46.0,11.0],"b":[46.0005,11.0007]},"expected":{"distance_m":77.5538843048}},
+{"name":"bearing_short_hop","function":"bearing","input":{"a":[46.0,11.0],"b":[46.0005,11.0007]},"expected":{"bearing_deg":44.2015096441,"compass":"NE"}},
+{"name":"haversine_city_to_city","function":"haversine","input":{"a":[46.0679,11.1211],"b":[45.4642,9.19]},"expected":{"distance_m":164140.5139528515}},
+{"name":"bearing_city_to_city","function":"bearing","input":{"a":[46.0679,11.1211],"b":[45.4642,9.19]},"expected":{"bearing_deg":246.5547910827,"compass":"WSW"}},
+{"name":"haversine_identical","function":"haversine","input":{"a":[46.0,11.0],"b":[46.0,11.0]},"expected":{"distance_m":0.0}},
+{"name":"bearing_identical","function":"bearing","input":{"a":[46.0,11.0],"b":[46.0,11.0]},"expected":{"bearing_deg":0.0,"compass":"N"}},
+{"name":"haversine_antimeridian","function":"haversine","input":{"a":[-17.0,179.999],"b":[-17.001,-179.999]},"expected":{"distance_m":239.987105538}},
+{"name":"bearing_antimeridian","function":"bearing","input":{"a":[-17.0,179.999],"b":[-17.001,-179.999]},"expected":{"bearing_deg":117.6029879837,"compass":"ESE"}},
+{"name":"haversine_antipodal","function":"haversine","input":{"a":[0.0,0.0],"b":[0.0,180.0]},"expected":{"distance_m":20015114.442035925}},
+{"name":"haversine_due_west","function":"haversine","input":{"a":[0.0,0.0],"b":[0.0,-0.01]},"expected":{"distance_m":1111.9508023353}},
+{"name":"bearing_due_west","function":"bearing","input":{"a":[0.0,0.0],"b":[0.0,-0.01]},"expected":{"bearing_deg":270.0,"compass":"W"}},
+{"name":"haversine_slightly_west_of_north","function":"haversine","input":{"a":[46.0,11.0],"b":[46.01,10.9999999]},"expected":{"distance_m":1111.9508023621}},
+{"name":"bearing_slightly_west_of_north","function":"bearing","input":{"a":[46.0,11.0],"b":[46.01,10.9999999]},"expected":{"bearing_deg":359.999602062,"compass":"N"}},
+{"name":"compass_boundaries","function":"compass_point","input":{"bearings_deg":[0,11.24,11.25,33.75,180,348.74,348.75,359.99,-90,720]},"expected":{"compass":["N","N","NNE","NE","S","NNW","N","N","W","N"]}},
+{"name":"projection_round_trip","function":"local_projection","input":{"origin":[46.0,11.0],"points":[[46.0,11.0],[46.02,11.03],[45.97,10.95]]},"expected":{"xy_m":[[0.0,0.0],[2317.2777971426,2223.901604671],[-3862.129661905,-3335.8524070061]],"latlon":[[46.0,11.0],[46.02,11.03],[45.97,10.95]]}},
+{"name":"projection_antimeridian","function":"local_projection","input":{"origin":[-17.0,179.999],"points":[[-17.001,-179.999],[-16.999,179.99]]},"expected":{"xy_m":[[212.6727681351,-111.1950802337],[-957.0274566017,111.1950802337]],"latlon":[[-17.001,-179.999],[-16.999,179.99]]}}
+]}

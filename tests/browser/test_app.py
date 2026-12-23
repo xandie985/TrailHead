@@ -3,6 +3,7 @@
 import socket
 import threading
 import time
+from pathlib import Path
 from urllib.parse import urlparse
 
 import pytest
@@ -75,11 +76,10 @@ def test_journal_entries_are_private_to_a_visitor(visitor):
         page.get_by_role("tab", name="Journal").click()
     first.get_by_label("Entry").first.fill("Secret camp by the lake")
     first.get_by_role("button", name="Save entry").click()
-    # The table also renders each cell in a hidden row to measure widths.
-    first.get_by_text("Secret camp by the lake").filter(visible=True).first.wait_for()
+    first.get_by_text("Secret camp by the lake").wait_for()
     second.get_by_label("Entry").first.fill("Another note")
     second.get_by_role("button", name="Save entry").click()
-    second.get_by_text("Another note").filter(visible=True).first.wait_for()
+    second.get_by_text("Another note").wait_for()
     assert second.get_by_text("Secret camp by the lake").count() == 0
 
 
@@ -91,3 +91,106 @@ def test_first_aid_answer_shows_steps_and_sources(visitor):
     question.press("Enter")
     page.get_by_text("Call 112 / your local emergency number now.").wait_for()
     page.get_by_text("Sources", exact=True).last.wait_for()
+
+
+def test_gps_box_unticks_when_location_is_refused(visitor):
+    page = visitor()
+    page.evaluate("window.Trailhead.gps.start = () => false")
+    box = page.get_by_label("Use this device's GPS instead")
+    box.click()
+    page.wait_for_function("box => !box.checked", arg=box.element_handle())
+
+
+def test_device_gps_moves_the_hiker(browser, app_url):
+    context = browser.new_context(
+        geolocation={"latitude": 46.0712, "longitude": 11.1335, "accuracy": 8},
+        permissions=["geolocation"],
+    )
+    page = context.new_page()
+    page.goto(app_url)
+    page.locator("#trailhead-map path.leaflet-interactive").first.wait_for(state="attached")
+    page.get_by_label("Use this device's GPS instead").click()
+    page.get_by_text("Progress", exact=True).wait_for()
+    # Taking over from GPS works on the first click.
+    page.get_by_role("button", name="Simulate").click()
+    page.wait_for_function(
+        "() => !document.querySelector('.th-stats').innerText.startsWith('0 %')", timeout=20_000
+    )
+    context.close()
+
+
+def start_walk(page):
+    page.get_by_role("button", name="Simulate").click()
+    page.get_by_text("Progress", exact=True).wait_for()
+
+
+def test_marked_place_appears_on_the_map(visitor):
+    page = visitor()
+    markers = page.locator("#trailhead-map .leaflet-marker-icon")
+    before = markers.count()
+    page.get_by_role("button", name="Mark a place").click()
+    page.get_by_label("Name", exact=True).fill("Good camp")
+    page.get_by_role("button", name="Add at my position").click()
+    page.wait_for_function(
+        "n => document.querySelectorAll('#trailhead-map .leaflet-marker-icon').length > n",
+        arg=before,
+    )
+
+
+def test_pause_stops_the_walk_every_time(visitor):
+    page = visitor()
+    start_walk(page)
+    stats = page.locator(".th-stats").first
+    for _ in range(6):
+        page.get_by_role("button", name="Pause").click()
+        page.wait_for_timeout(700)  # lets a tick that was already running finish
+        paused = stats.inner_text()
+        page.wait_for_timeout(1200)
+        assert stats.inner_text() == paused
+        page.get_by_role("button", name="Simulate").click()
+        page.wait_for_timeout(600)
+
+
+def test_reset_removes_the_hiker(visitor):
+    page = visitor()
+    start_walk(page)
+    page.locator(".th-hiker").first.wait_for(state="attached")
+    page.get_by_role("button", name="Pause").click()
+    page.get_by_role("button", name="Reset", exact=True).click()
+    page.locator(".th-hiker").first.wait_for(state="detached")
+
+
+def test_journal_download_holds_the_latest_entry(visitor):
+    page = visitor()
+    page.get_by_role("tab", name="Journal").click()
+    for note in ("First note", "Second note"):
+        page.get_by_label("Entry").first.fill(note)
+        page.get_by_role("button", name="Save entry").click()
+        page.get_by_text(note).wait_for()
+        with page.expect_download() as download:
+            page.get_by_role("button", name="Download my data").click()
+        assert note in Path(download.value.path()).read_text()
+
+
+def test_unusable_file_is_explained(visitor, tmp_path):
+    page = visitor()
+    broken = tmp_path / "broken.gpx"
+    broken.write_text("<gpx><trk/></gpx>")
+    page.locator("input[type=file]").first.set_input_files(broken)
+    page.get_by_text("no track or route found").first.wait_for()
+
+
+def test_map_works_when_its_script_arrives_late(browser, app_url):
+    context = browser.new_context()
+    page = context.new_page()
+
+    def delay(route):
+        time.sleep(1.5)
+        route.continue_()
+
+    page.route("**/map.js*", delay)
+    page.goto(app_url)
+    page.locator("#trailhead-map path.leaflet-interactive").first.wait_for(
+        state="attached", timeout=15_000
+    )
+    context.close()
