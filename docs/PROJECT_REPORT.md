@@ -14,6 +14,7 @@ State of the code on 2026-12-23, version 0.2.0. For the reasoning and measuremen
 | Local language model, speech recognition | Built, optional, **never run with the real models here** | Tests with stand-ins |
 | Offline basemap | Works for the example route (2.9 MB); other areas show the route alone or online tiles | Browser tests |
 | Journal and trek report | Works, for the visitor's session only | Tests and browser test |
+| Hugging Face Space [`sxandie/TrailHead`](https://huggingface.co/spaces/sxandie/TrailHead) | Deployed by hand on 2026-12-23 | Loads with route, chart and offline map; the other tabs were tested locally only |
 | Android and web app | Not started | |
 
 ## Modules

@@ -19,6 +19,8 @@ short_description: Trail computer with stage planning and off-route alerts
 
 A trail computer for hikers. Load a GPX route, split it into days, walk it with live guidance and look up first aid. No accounts, no paywall and no cloud AI.
 
+**[Try the live demo](https://huggingface.co/spaces/sxandie/TrailHead)**
+
 ![Off-route alert with the direction back to the trail](docs/images/navigate.png)
 
 This repository holds the Python showcase. An offline-first Android and web app built on the same algorithms is [planned here too](docs/ROADMAP.md).
