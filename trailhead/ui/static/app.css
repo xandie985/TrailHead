@@ -419,6 +419,10 @@ gradio-app {
   border-radius: 50%;
 }
 
+.th-map .th-poi-user.leaflet-marker-icon:focus-visible {
+  border-radius: 6px;
+}
+
 .th-hiker .th-pin-dot {
   border: 3px solid #fff;
   animation: th-pulse 2s ease-out infinite;
@@ -487,4 +491,16 @@ gradio-app {
   border-color: var(--th-danger);
   --body-text-color: var(--th-danger);
   color: var(--th-danger);
+}
+.gradio-container .th-stats {
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+}
+/* The hidden data-bridge inputs share a wrapper that would show as a line. */
+.gradio-container .form:has(> .th-hidden) {
+  border: 0;
+  height: 0;
+}
+.gradio-container .th-note :is(p, span),
+.gradio-container .th-note {
+  font-size: 0.85rem;
 }

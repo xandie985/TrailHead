@@ -110,6 +110,11 @@ def build(session: gr.State) -> dict[str, Any]:
             with gr.Accordion("Route", open=True):
                 picker = gr.Dropdown(names, value=names[0], label="Example route")
                 upload = gr.File(label="Or upload a GPX file", file_types=[".gpx"])
+                gr.Markdown(
+                    "Uploading looks up water and shelter near the route on OpenStreetMap, and "
+                    "heights on Open-Meteo if the file has none.",
+                    elem_classes="th-note",
+                )
                 export = gr.DownloadButton("Export GPX with places", size="sm")
             with gr.Accordion("Walk it", open=True):
                 with gr.Row():
@@ -118,7 +123,10 @@ def build(session: gr.State) -> dict[str, Any]:
                     reset = gr.Button("Reset", size="sm")
                 speed = gr.Slider(10, 600, value=60, step=10, label="Speed (× real time)")
                 detour = gr.Button("Take a wrong turn", size="sm")
-                gps = gr.Checkbox(label="Use this device's GPS instead")
+                gps = gr.Checkbox(
+                    label="Use this device's GPS instead",
+                    info="Your position is sent to this server to be computed, and not stored.",
+                )
             with gr.Accordion("Plan stages", open=False):
                 hours = gr.Slider(2, 10, value=6, step=0.5, label="Walking hours per day")
                 pace = gr.Slider(

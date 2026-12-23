@@ -72,9 +72,9 @@ def hud(update: NavUpdate) -> str:
             ("Progress", f"{h.progress * 100:.0f} %"),
             ("Remaining", fmt_km(h.remaining_m)),
             ("Altitude", f"{h.ele_m:.0f} m" if h.ele_m is not None else "unknown"),
-            ("Next checkpoint", fmt_time(h.eta_checkpoint_s)),
-            ("Finish", fmt_time(h.eta_finish_s)),
-            ("Next water", water),
+            ("Checkpoint in", fmt_time(h.eta_checkpoint_s)),
+            ("Finish in", fmt_time(h.eta_finish_s)),
+            ("Water in", water),
         ]
     )
 

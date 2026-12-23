@@ -19,7 +19,7 @@ Status labels describe the Python showcase in this repository. **Implemented** m
 | Personal pace from own track | [21] [22] | Partly | `core/timing.py`, `core/navigator.py` | One multiplier, not a fitted slope curve |
 | Stage planning by dynamic programming | [24] | Implemented | `core/stages.py` | Last day penalised like the others |
 | Orienteering and trip design models | [25] [26] | Planned | none | No attraction scores or time windows |
-| Vector basemap in one file | [28] [29] | Partly | `ui/static/map.js`, `services/readiness.py` | VERIFY: no basemap file was bundled when this was written |
+| Vector basemap in one file | [28] [29] | Partly | `ui/static/map.js`, `services/readiness.py` | BASEMAP_STATUS |
 | No prefetch from OSM public tiles | [27] | Implemented | `ui/static/map.js` | Public tiles are only viewed online, with attribution; nothing is downloaded in advance |
 | Local-first data, CRDT sync | [30] [31] | Planned | `storage/session.py` | Per-session memory with JSON export only |
 | Adaptive location sampling | [32]-[34] | Planned | `ui/static/map.js` | Fixed high-accuracy watch, at most one fix per second |
@@ -37,7 +37,16 @@ Status labels describe the Python showcase in this repository. **Implemented** m
 
 **Limitation.** The error model in the filter is white noise, while real error is correlated in time. It removes jitter and spikes, not slow drift. Results on simulated noise say how the method behaves, not how accurate it is outdoors.
 
-Benchmark: {{navigation:filtering distance error, RMSE and phantom metres at rest for raw, forward Kalman and Kalman+RTS, per noise model, with seeds, and the zero-noise bias}}
+**Measured** (synthetic noise over the bundled 3.5 km route, 5-minute rest, 10 seeds, mean; `python -m benchmarks.bench_navigation`):
+
+| Method | Distance error, open sky | Distance error, poor signal | RMSE, open / poor | Metres "walked" at rest, open / poor |
+|---|---|---|---|---|
+| Raw fixes | +341 % | +1107 % | 11.6 / 23.1 m | 1342 / 4045 |
+| Outlier gates only | +173 % | +599 % | 5.9 / 15.1 m | 844 / 2280 |
+| Forward Kalman (usable live) | +13 % | +69 % | 5.7 / 14.7 m | 14 / 443 |
+| Kalman + RTS (after the hike) | -3 % | +3 % | 5.3 / 12.6 m | 7 / 98 |
+
+Two caveats. On noise-free input the smoother cuts corners and reads 4.5 % short. Most of the gain in RMSE comes from rejecting outliers, not from the Kalman filter; the filter's benefit is in distance.
 
 ## 2. Filtering and map matching
 
@@ -49,11 +58,19 @@ Benchmark: {{navigation:filtering distance error, RMSE and phantom metres at res
 
 **Limitation.** The matcher is not Newson-Krumm: it commits greedily from the previous distance instead of decoding a sequence, and its transition term is along-route jump, not the route-versus-great-circle difference. A wrong early choice can persist, and without history the earliest pass wins. Live navigation feeds raw fixes and their reported accuracy to the matcher, not filtered ones.
 
-Benchmark: {{navigation:matching error and large-jump rate on loop and out-and-back routes, nearest-vertex baseline vs segment+continuity vs with heading; per-fix latency}}
+**Measured** (one noisy fix per 5 s, 10 seeds):
+
+| Method | Mean progress error, loop | Mean progress error, out-and-back |
+|---|---|---|
+| Nearest vertex (first prototype) | 208 m | 603 m |
+| Segment + continuity | 6.8 m | 5.9 m |
+| Segment + continuity + heading | 5.4 m | 5.1 m |
+
+On the loop, the old method jumped by up to 88 % of the route. With 10,000 route points a match takes about 0.4 ms, against 6 ms before (one machine).
 
 Off-route alerts add hysteresis: beyond 50 m (widened by poor accuracy) for 15 s before alarming, back within 30 m to clear.
 
-Benchmark: {{navigation:off-route false alarms, missed alarms and delay, plain threshold vs hysteresis+dwell, per noise model}}
+**Measured** (10 seeds): with open sky the plain threshold raised 18.6 false alarms per walk and the state machine none; with poor signal, 72.5 against 1.4. Neither missed the real detour. The price is delay: about 15 s instead of 1 s.
 
 ## 3. Elevation
 
@@ -65,7 +82,7 @@ Benchmark: {{navigation:off-route false alarms, missed alarms and delay, plain t
 
 **Limitation.** The window and threshold are our choices, not calibrated against surveyed climbs. Short real undulations are removed. A 90 m surface model can misstate narrow ridges and gorges.
 
-Benchmark: {{planning:elevation gain spread across resampling intervals, old method vs new; state that there is no ground truth, so this measures stability only}}
+**Measured** (`python -m benchmarks.bench_planning`): resampling the same profile at six densities moved the old method's ascent by 9.0 % and the new one's by 1.3 %. This measures stability only; there is no surveyed ground truth.
 
 ## 4. Walking time
 
@@ -77,7 +94,7 @@ Benchmark: {{planning:elevation gain spread across resampling intervals, old met
 
 **Limitation.** No rests, fatigue, load, weather or terrain class (an off-path factor exists in the functions but routes carry no surface data). The formulae for Naismith and Langmuir were taken from the secondary account in [21]; the originals were not read.
 
-Benchmark: {{planning:predicted hours by model for the bundled route; no ground truth, so agreement only}}
+**Measured:** for the bundled route the models give 1.31 h (Naismith), 1.43 h (Langmuir) and 1.92 h (Tobler). There is no ground truth, so this only shows how far the models disagree.
 
 ## 5. Multi-day stages
 
@@ -89,7 +106,7 @@ Benchmark: {{planning:predicted hours by model for the bundled route; no ground 
 
 **Limitation.** The walk from route to hut is not added to the day. Hut capacity, opening season and booking are unknown.
 
-Benchmark: {{planning:stage cost, dynamic programming vs two greedy strategies on synthetic routes; say the routes are synthetic}}
+**Measured** (200 synthetic flat routes, target 6 h, maximum 8 h): mean cost 8.2 h² for dynamic programming, 10.1 for the greedy stop nearest the target and 11.0 for the greedy farthest stop. The greedy plans were worse on 51 and 73 of the 200 routes and never better. The test suite also checks the planner against brute force on 150 small instances.
 
 ## 6. Offline maps and local data
 
@@ -97,7 +114,7 @@ Benchmark: {{planning:stage cost, dynamic programming vs two greedy strategies o
 
 **What we did.** The showcase vendors Leaflet and protomaps-leaflet, so map code needs no CDN, and `services/readiness.py` checks a bundled PMTiles file by checksum and route coverage. Without a covering file the user can ask for public OpenStreetMap tiles online, with attribution and no prefetch. MapLibre is reserved for Track A.
 
-**Limitation.** The showcase is a server-side Gradio app: each GPS fix travels to Python. It demonstrates offline preparation but does not work without a connection to its server. Terrain and place lookups for uploaded routes are online calls. VERIFY the basemap: if none is bundled, readiness correctly reports "not ready".
+**Limitation.** The showcase is a server-side Gradio app: each GPS fix travels to Python. It demonstrates offline preparation but does not work without a connection to its server. Terrain and place lookups for uploaded routes are online calls. BASEMAP_LIMIT
 
 ## 7. Battery-aware location
 
@@ -117,7 +134,15 @@ Benchmark: {{planning:stage cost, dynamic programming vs two greedy strategies o
 
 **Limitation.** The guide has not been reviewed by a medical professional. Sources were gathered by the project; this review did not verify the guide text against them. Keyword rules miss phrasings and over-trigger on negations. The benchmark queries were written by the project, so they are not real user queries. We found no reviewed study we could rely on for medical question answering by models of this size on a device.
 
-Benchmark: {{retrieval:recall@1, MRR and false-answer rate on the test split, old keyword scorer vs BM25 vs BM25+synonyms, with split sizes and intervals}}
+**Measured** (test split: 64 answerable and 16 off-topic queries; 95 % bootstrap intervals; `python -m benchmarks.bench_retrieval`):
+
+| System | Right section first | Wrong section first | Answered an off-topic query |
+|---|---|---|---|
+| Keyword overlap (first prototype) | 0.55 [0.42, 0.67] | 0.45 | 0.88 |
+| BM25 | 0.58 [0.45, 0.70] | 0.00 | 0.06 |
+| BM25 + synonyms | 0.73 [0.62, 0.84] | 0.02 | 0.06 |
+
+The main gain is not recall but the near-absence of wrong answers: when the new system fails, it says so. All queries were written by the project, and test totals were visible during tuning, so treat these numbers as optimistic.
 
 ## 9. Crowdsourced map and trail data
 

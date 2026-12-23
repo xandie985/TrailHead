@@ -1,11 +1,11 @@
-# TrailHead — Two-Track Product Roadmap
+# Trailhead roadmap
 
 | | |
 |---|---|
-| **Date** | 2026-10-09 |
-| **Scope** | Future work for (S) the Hugging Face **showcase** and (A) a separate open-source **Android + web app** |
-| **Supersedes** | §9–§12 of [`PROJECT_REPORT.md`](PROJECT_REPORT.md) (backlog, APK strategy, milestones, open questions). Its technical reference and defect list (§1–§8) still apply. |
-| **Inputs** | The code audit in `PROJECT_REPORT.md`. Market research on drawbacks of current trekking apps (AllTrails, Gaia GPS, Komoot, …), supplied by the project owner; its sources are listed in §10 and were not re-verified here. Data-provider usage policies, checked on 2026-10-09 (§4). |
+| **Date** | 2026-12-23 (first version 2026-10-09) |
+| **Scope** | Future work for (S) the Hugging Face **showcase** and (A) an open-source **Android + web app**, both in this repository |
+| **Status** | S0, S1 and most of S2 are done (§6.1). The app (A0) is next. |
+| **Inputs** | A code audit of the first prototype. Market research on drawbacks of current trekking apps (AllTrails, Gaia GPS, Komoot, …), supplied by the project owner; its sources are listed in §10 and were not re-verified here. Data-provider usage policies, checked on 2026-10-09 (§4). |
 
 ---
 
@@ -15,10 +15,10 @@
 |---|---|---|
 | Purpose | Public demo / portfolio on Hugging Face Spaces, plus the lab where algorithms are prototyped | Practical, open-source alternative to paid trekking apps |
 | Platforms | Browser (HF Space) and desktop | Android (APK/AAB) and web (PWA) from one codebase |
-| Stack | Python · Gradio · the current code | TypeScript · Capacitor · MapLibre GL · PMTiles · SQLite · native Android plugins (§5) |
+| Stack | Python · Gradio | TypeScript · Capacitor · MapLibre GL · PMTiles · SQLite · native Android plugins (§5) |
 | Offline promise | "Offline-capable demo": an honest, limited claim | Offline-first by design, tested in airplane mode |
 | Users and state | Anonymous visitors, many per Space, ephemeral storage | One owner per device; data stays on the device; sync is optional |
-| Repository | This repo (`xandie985/TrailHead`) | A new repo is recommended, e.g. `trailhead-app` (decision X1 in §9) |
+| Location | `trailhead/` in this repo; only this part is deployed to the Space | `app/` in this repo, next to the shared `spec/` (decision X1 in §9) |
 | Change policy | Fix defects and add small demo features; no rewrites | Where most of the effort goes |
 
 **What the tracks share.** Showcase code is Python and app code is TypeScript, so they share specifications, not code:
@@ -62,25 +62,25 @@ Grow region by region through data packs (§5).
 
 ## 3. Gap → feature map
 
-The **Today** column shows the current state of this repo. In the **Track/milestone** column, S = showcase and A = app; milestones are defined in §6.
+The **Prototype** column shows where the first prototype stood; what the showcase does now is in §6.1. In the **Track/milestone** column, S = showcase and A = app; milestones are defined in §6.
 
 ### 3.1 Inaccurate or outdated trail data
-| Complaint | TrailHead response | Track/milestone | Today |
+| Complaint | TrailHead response | Track/milestone | Prototype |
 |---|---|---|---|
 | Trails shown open are closed, rerouted or washed out | **Condition reports**, each with:<ul><li>a type: closure, washout, snow/ice, fallen trees or bridge out;</li><li>a timestamp and an optional photo;</li><li>confirm/deny votes and a type-specific expiry.</li></ul>A closure overlay appears on the map, and the app warns when a planned route crosses an active report. | A4 · S2 (local-only mock) | none |
 | Official trails mixed with one-off user tracks | **Provenance on every trail, route and POI:**<ul><li>`official`: land-manager open data;</li><li>`osm`: `highway=path/footway` ways and hiking route relations, with `sac_scale` and `trail_visibility`;</li><li>`user`: uploaded GPX.</li></ul>Each source has a distinct map style and its own filter. "Verified" means official data, or user data confirmed by recent reports. | A3/A4 · S1 (POI badges) | POIs carry no source |
 | Distance/elevation off by 20%+ | <ul><li>DEM elevation (e.g. Copernicus GLO-30) replaces GPS altitude.</li><li>Drift is filtered before distance is summed.</li><li>Values are shown with uncertainty, e.g. "3.5 km ± 0.1".</li><li>Accuracy is checked against reference fixtures in CI.</li></ul> | A1/A2 · S1 | Partial: 5-point smoothing and 2 m hysteresis; Open-Meteo only when the GPX has no elevation |
 
 ### 3.2 Offline map failures and paywalls
-| Complaint | TrailHead response | Track/milestone | Today |
+| Complaint | TrailHead response | Track/milestone | Prototype |
 |---|---|---|---|
-| Downloads fail at the trailhead, leaving blank maps | A **download manager** with:<ul><li>chunked, resumable downloads with retry/backoff;</li><li>a per-file BLAKE3/SHA-256 check against the pack manifest;</li><li>a size estimate and progress bar;</li><li>a "Wi-Fi only" option.</li></ul> | A1 | Background tile thread with no progress or verification. It also breaks OSM tile policy (D13). |
+| Downloads fail at the trailhead, leaving blank maps | A **download manager** with:<ul><li>chunked, resumable downloads with retry/backoff;</li><li>a per-file BLAKE3/SHA-256 check against the pack manifest;</li><li>a size estimate and progress bar;</li><li>a "Wi-Fi only" option.</li></ul> | A1 | Background tile thread with no progress or verification.. |
 | No proof that you are ready to go offline | A **readiness check** that gates "Start trek". It shows red/green per item: map pack, terrain/DEM, route, POIs, routing graph, first-aid pack, optional AI models, and battery level. | A1 · S1 (demo panel) | none |
 | Offline locked behind subscriptions | Every offline feature is free (§7). | policy | n/a |
 | Manual area selection | **Route-corridor caching:** select the pack tiles covering the route plus a buffer (e.g. 2 km) at full zoom, and the surroundings at lower zoom. | A1 | Bbox at z13–16, max 120 tiles |
 
 ### 3.3 GPS drift and battery drain
-| Complaint | TrailHead response | Track/milestone | Today |
+| Complaint | TrailHead response | Track/milestone | Prototype |
 |---|---|---|---|
 | Dot jumps off-trail; zig-zag tracks | <ul><li>Drop fixes with poor accuracy (e.g. > 30 m).</li><li>Reject speed/teleport outliers.</li><li>Apply a Kalman filter.</li><li>Display the position snapped to the route while on-route, but keep the raw track separately.</li></ul> | A2 · S1 (raw vs filtered demo on a noisy fixture) | Raw fix snapped to nearest vertex (D4) |
 | Battery drains before the hike ends | **Adaptive polling:**<ul><li>pause GPS when stationary (significant-motion sensor);</li><li>use long intervals on straight on-route segments;</li><li>use short intervals near junctions, checkpoints and when off-route.</li></ul>**Expedition mode:** a fix every 30–60 s, screen off, no map redraw. A remaining-battery estimate is shown. | A2 | Browser `watchPosition` at 1 s, foreground only |
@@ -88,14 +88,14 @@ The **Today** column shows the current state of this repo. In the **Track/milest
 | No cleanup of recorded tracks | **Post-trek processing:** smoothing, Douglas–Peucker simplification, recomputed stats and GPX export. | A2 · S1 | none |
 
 ### 3.4 Route planning and navigation
-| Complaint | TrailHead response | Track/milestone | Today |
+| Complaint | TrailHead response | Track/milestone | Prototype |
 |---|---|---|---|
 | No point-to-point navigation or rerouting | <ul><li>**Offline routing** on the trail network, using BRouter, GraphHopper or Valhalla (the A0 spike picks one).</li><li>**Off-route detection:** distance to the nearest segment above 40–60 m for N seconds.</li><li>**Return-to-trail guidance:** bearing and distance.</li><li>A choice to reroute to the destination or to the nearest point on the route.</li></ul> | A2 (off-route) · A3 (reroute) · S1 (off-route only) | None. ORS code exists but is not wired up. |
 | Route planners confuse new users | **A planner with three entry points:** import GPX, tap-to-route snapped to trails, or pick a known hiking relation. It has undo and live stats. | A3 | GPX upload only |
 | Multi-day routes arrive as a single entry | **Stage planner:**<ul><li>a daily target in hours (Naismith/Tobler × personal pace factor), km or maximum ascent;</li><li>stage ends snapped to the nearest hut, campsite or shelter;</li><li>distance, ascent, descent and time per stage;</li><li>water sources and bail-out points (road, bus stop, hut with road access) per stage;</li><li>a "last water for X km" warning;</li><li>editable stage boundaries.</li></ul> | A3 · S1 (Python prototype) | `estimated_days = hours/8` only |
 
 ### 3.5 Cluttered UI and mixed-quality content
-| Complaint | TrailHead response | Track/milestone | Today |
+| Complaint | TrailHead response | Track/milestone | Prototype |
 |---|---|---|---|
 | Too many trail variants on screen | **Follow mode** dims or hides trails you are not on and shows only the active route and relevant POIs. `sac_scale` works as a difficulty filter. | A5 | n/a |
 | Information overload while moving | **Trek-mode HUD:**<ul><li>next instruction;</li><li>distance to the next checkpoint and water;</li><li>ETA;</li><li>off-route state.</li></ul>The full map opens on tap. | A5 | Desktop-style Gradio layout |
@@ -122,10 +122,10 @@ Read this before building anything. Checked 2026-10-09; providers may change the
 
 | Source | Constraint | Impact |
 |---|---|---|
-| `tile.openstreetmap.org` (raster tiles) | The OSMF tile policy does not permit offline use or prefetching ("save area for later", "download for offline"). Offending clients may be blocked without notice. | **The current code violates this:** `download_tiles_for_bbox` (`src/gpx_parser.py:526-584`) prefetches tiles from it → new defect **D13**. Both tracks must serve their own tiles. |
+| `tile.openstreetmap.org` (raster tiles) | The OSMF tile policy does not permit offline use or prefetching ("save area for later", "download for offline"). Offending clients may be blocked without notice. | The first prototype violated this; the prefetching code is gone. Both tracks must serve their own tiles. |
 | OSM data (ODbL) | Requires visible "© OpenStreetMap contributors" attribution. Databases derived from OSM are share-alike. | Region packs and any merged or "verified" trail database derived from OSM stay ODbL and must be published. |
 | Protomaps basemap builds / Planetiler | An ODbL Produced Work in a single PMTiles file. `pmtiles extract --bbox --maxzoom` cuts out a region. Hotlinking is discouraged, so copy the file to your own storage. Builds ship BLAKE3 hashes. | The base for app region packs and for the showcase's bundled tiles. |
-| Overpass API (public instance) | Fair use is under 10k queries and 1 GB per day. For recurring use the guidance is about 100 queries and 10 MB per day, counted across all of an app's users. Commercial use should self-host. | Showcase: acceptable with caching and an identifying User-Agent (but not a personal email, D9). App: use POI extracts built into the packs, not live Overpass. |
+| Overpass API (public instance) | Fair use is under 10k queries and 1 GB per day. For recurring use the guidance is about 100 queries and 10 MB per day, counted across all of an app's users. Commercial use should self-host. | Showcase: acceptable with caching and an identifying User-Agent (but not a personal email). App: use POI extracts built into the packs, not live Overpass. |
 | Open-Meteo | The free tier is for non-commercial use: under 10k calls/day, with hourly and per-minute caps. Data is CC BY 4.0, so attribution is required. | Showcase: acceptable with attribution. App: elevation comes from the DEM in packs; the basecamp forecast uses Open-Meteo with attribution. Revisit if any paid tier is ever introduced. |
 | DEM (Copernicus GLO-30 / SRTM) | Free, with attribution. Confirm the exact licence text before redistributing. | Used for offline elevation, contours and hillshade in packs. |
 | Routing engines | BRouter is MIT and runs offline on Android (Locus and OsmAnd use it). GraphHopper is Apache-2.0. Valhalla is MIT. | All three are compatible with a permissive app licence. |
@@ -202,17 +202,24 @@ Durations are rough: focused weeks for one developer. Re-estimate after S0 and A
 
 ### 6.1 Track S — Showcase (this repo)
 
-| Milestone | Scope | Exit criteria |
+| Milestone | Item | Status |
 |---|---|---|
-| **S0 Stabilise & comply** (~3–4 days) | <ul><li>Defects D1–D6 (`PROJECT_REPORT.md` §8).</li><li>**D13:** stop prefetching from the OSM tile server. Bundle a small tile set for the demo area built from a Protomaps extract (MapLibre + PMTiles, or rasterised), serve it correctly (fixes D2), and show attribution.</li><li>**D14:** per-session storage, so visitors cannot see or clear each other's journal, waypoints or GPS positions.</li><li>Vendor Leaflet and fonts.</li><li>README: remove false claims, add LICENSE and the HF front-matter, and state "demo vs app".</li><li>pytest suite with golden fixtures, plus a CI workflow.</li></ul> | <ul><li>The Space builds from this repo.</li><li>After page load, the map renders with the network blocked.</li><li>Two browser sessions see only their own data.</li><li>CI is green.</li></ul> |
-| **S1 Demo the product ideas** (~1–2 weeks) | <ul><li>Readiness-check panel.</li><li>Off-route detection with browser speech alerts.</li><li>Segment snapping (fixes D4).</li><li>Drift-filter demo: raw vs filtered on a noisy fixture.</li><li>**Multi-day stage planner prototype:** hours/day → stages snapped to huts/campsites, with water and bail-outs per stage.</li><li>Provenance badges on POIs.</li><li>Slope-aware ETA.</li><li>SOS screen with coordinates.</li></ul>All algorithms are written to `spec/algorithms.md`. | <ul><li>Every feature has a fixture-based test.</li><li>The algorithm spec is ready for porting in A0.</li></ul> |
-| **S2 Optional polish** | <ul><li>Local-only condition-report mock.</li><li>Precomputed LLM checkpoint briefings.</li><li>Extractive-first first aid, using a smaller or faster model on CPU Spaces.</li><li>Better retrieval (BM25, top-k with citations).</li></ul> | — |
-
-After S1 the showcase is mostly maintenance, plus first prototypes of new algorithms.
+| **S0 Stabilise and comply** | All defects from the audit ([list](PROJECT_REPORT.md#defects-found-and-fixed)) | Done |
+| | Per-visitor storage, self-hosted Leaflet and fonts, no tile prefetching | Done |
+| | Tests, golden fixtures, CI, licence, corrected README | Done |
+| | Offline basemap for the demo area | BASEMAP_ROW |
+| **S1 Demo the product ideas** | Readiness panel, off-route alerts with speech, segment matching | Done |
+| | GPS filter demo (GPS lab), slope-aware and pace-aware arrival times | Done |
+| | Day-stage planner with water, ways out and dry stretches | Done |
+| | Emergency position panel, source badges on places | Done |
+| | `spec/algorithms.md` for porting | Done |
+| **S2 Polish** | Sourced first-aid guide, quoted answers, BM25 with abstention | Done |
+| | Use the GPS filter in live navigation; decode matches over a window | Open |
+| | Local-only condition-report demo | Open |
 
 On Hugging Face, Space storage is ephemeral unless persistent storage is enabled, and a CPU Space runs the 2B model slowly. So the demo must not promise persistence, and LLM features stay optional.
 
-### 6.2 Track A — App (new repo)
+### 6.2 Track A — App (`app/` in this repo)
 
 | Milestone | Scope | Exit criteria |
 |---|---|---|
@@ -239,7 +246,7 @@ On Hugging Face, Space storage is ephemeral unless persistent storage is enabled
 - **Licences:** app code is permissive (MIT, matching this repo) or copyleft (GPL/AGPL, to keep forks open); decide in A0. Data packs are ODbL.
 - **Real costs:** pack hosting bandwidth, the reports/sync server, and CI. Fund them through GitHub Sponsors or Open Collective and an optional supporter contribution. Hosted sync may be offered to people who don't self-host. **Core offline features are never gated.**
 - **"Premium layers":** acceptable only where the layer itself costs money to provide (e.g. licensed imagery). Everything else stays free.
-- Publish this as a short **pricing promise** in the README of both repos.
+- Publish this as a short **pricing promise** in the README.
 
 ---
 
@@ -264,7 +271,7 @@ These are proposed targets. Validate them on reference devices during A0–A2.
 
 | # | Decision | Recommendation |
 |---|---|---|
-| X1 | Repo layout | A new repo `trailhead-app` for Track A, with `spec/` and fixtures as the source of truth, mirrored here. This repo stays the HF Space. (Alternative: a monorepo with `showcase/` pushed to HF by a GitHub Action.) |
+| X1 | Repo layout | **Decided:** one repository. The app goes in `app/`, the showcase stays in `trailhead/`, both follow `spec/`. A GitHub Action deploys only the showcase files to the Space. |
 | X2 | App licence | MIT for maximum reuse and contributions, or AGPL/GPL to keep forks and hosted variants open. Decide before the first external contribution. |
 | X3 | Beachhead | Multi-day hut-to-hut trekking in Trentino/Dolomites (§2) |
 | X4 | Android baseline | Choose a minimum SDK and two reference phones (one low-end with 3–4 GB RAM, one mid-range). These drive the map-performance spike, battery targets and AI model size. |

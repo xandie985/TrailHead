@@ -21,6 +21,12 @@ HEADER = f"""
 </header>"""
 
 
+FOOTER = """
+<footer class="th-note">Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap
+contributors</a>. Heights by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).
+Not a safety device: carry a map and know how to call for help.</footer>"""
+
+
 def _head() -> str:
     """Local assets only, so the page needs no other host. The version busts browser caches."""
     v = f"?v={__version__}"
@@ -48,6 +54,7 @@ def build_blocks() -> gr.Blocks:
                 tab_journal.build(session)
             with gr.Tab("GPS lab"):
                 tab_lab.build()
+        gr.HTML(FOOTER)
         fn, inputs, outputs = trek["load"]
         blocks.load(UserSession, None, session).then(fn, inputs, outputs)
         blocks.load(None, None, None, js=tab_trek.INIT_JS)

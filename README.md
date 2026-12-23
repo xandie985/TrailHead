@@ -1,170 +1,132 @@
+---
+title: Trailhead
+emoji: 🌲
+colorFrom: green
+colorTo: blue
+sdk: gradio
+sdk_version: 6.18.0
+python_version: "3.11"
+app_file: app.py
+pinned: false
+license: mit
+short_description: Trail computer with stage planning and off-route alerts
+---
 
-# 🌲 Trailhead — Tactical Trail Computer & Route Planner
+# Trailhead
 
-[![Hugging Face Space](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-blue)](https://huggingface.co/spaces)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/xandie985/TrailHead/actions/workflows/ci.yml/badge.svg)](https://github.com/xandie985/TrailHead/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-![alt text](media/main-page.gif)
+A trail computer for hikers. Load a GPX route, split it into days, walk it with live guidance and look up first aid. No accounts, no paywall and no cloud AI.
 
-> **"Plan online at basecamp, trek offline on the trail."**
+![Off-route alert with the direction back to the trail](docs/images/navigate.png)
 
-**Trailhead** is an offline-first, mobile-friendly trail computer and navigation assistant designed for wilderness hiking and backpacking. It parses GPX files, calculates smoothed elevation profiles, generates interactive offline maps, and leverages an in-process Large Language Model (LLM) and Speech-to-Text (ASR) to guide you safely through the backcountry without relying on cellular connection.
+This repository holds the Python showcase. An offline-first Android and web app built on the same algorithms is [planned here too](docs/ROADMAP.md).
 
----   
+## What it does
 
-## 🧭 System Architecture
+| Problem hikers report | What Trailhead does |
+|---|---|
+| Recorded distance is far too long | Rejects implausible GPS fixes, then filters and smooths the track. Try it in the **GPS lab** tab. |
+| No warning after a wrong turn | Detects leaving the route, says how far and in which direction the trail is, and speaks the alert if sound is on. |
+| Progress jumps around on loops | Matches position to route segments and uses where you were a moment ago. |
+| Multi-day planning is manual | Splits a route into balanced days that end at huts or campsites, and lists water, ways out and long dry stretches. |
+| Arrival times ignore you | Starts from slope-aware walking models, then adapts to your observed pace. |
+| Unsure what works without signal | A readiness panel checks each item, and says "missing" when it is. |
+| Chatbots invent medical advice | Quotes a sourced first-aid guide word for word, and declines when nothing matches. |
+
+## Results
+
+| Measure | First prototype | Now |
+|---|---|---|
+| Distance error of a recorded hike, open sky / poor signal | +341 % / +1107 % (raw) | -3 % / +3 % |
+| Mean progress error on a loop | 208 m | 7 m |
+| False off-route alarms per walk, open sky / poor signal | 18.6 / 72.5 (plain threshold) | 0 / 1.4 |
+| Change in total ascent when the same route is sampled differently | 9.0 % | 1.3 % |
+| First-aid question answered with the wrong section | 45 % | 2 % |
+| Off-topic question answered anyway | 88 % | 6 % |
+
+**How to read these.** GPS noise is simulated over one real route, and the first-aid test questions were written for this project, not collected from users. The numbers compare methods; they do not predict accuracy outdoors. The new first-aid search declines about a quarter of valid questions instead of guessing. [docs/RESEARCH.md](docs/RESEARCH.md) has the full tables, and `benchmarks/` reproduces them.
+
+## Research behind it
+
+[docs/RESEARCH.md](docs/RESEARCH.md) covers 51 papers, articles and technical documents: what each one found, which ideas are implemented, what I changed, and what is left. The main ones in the code:
+
+- **Map matching:** the cost terms of Newson & Krumm (2009), reduced to one known route
+- **GPS filtering:** Kalman (1960) with a Rauch–Tung–Striebel smoother, motivated by Ranacher et al. (2016) on why GPS overstates distance
+- **Day stages:** the optimal line breaking of Knuth & Plass (1981), applied to huts instead of words
+- **Walking time:** Tobler (1993), Naismith (1892) and Langmuir's descent correction
+- **First aid:** BM25 retrieval that can abstain, and quoted text by default. In a 2026 trial, people using capable language models chose no better than a control group.
+
+## Architecture
 
 ```mermaid
-graph TD
-    A[Basecamp: Signal / Wifi] -->|Download Map Tiles & Route| B(GPX Upload / ORS Fetch)
-    B --> C{Trailhead App}
-    C --> D[Deterministic Engine]
-    C --> E[AI Navigation Layer]
-    C --> F[Offline Journaling]
-    
-    D -->|Naismith's Rule & Smoothing| G[Distance / Pace / smoothed Elevation / ETA]
-    E -->|Gemma-4 GGUF via llama.cpp| H[Contextual Checkpoint Briefing & RAG First-Aid]
-    F -->|whisper.cpp ASR| I[SQLite Database + Post-Trek Shareable Reports]
-    
-    G --> J[Tactical HUD UI]
-    H --> J
-    I --> J
+flowchart LR
+    GPX[GPX file] --> IO[services<br/>GPX, places, elevation]
+    IO --> Route[Route]
+    Route --> Plan[core<br/>timing, stages]
+    Pos[Device GPS or<br/>simulated walk] --> Nav[core<br/>matching, off-route, HUD]
+    Route --> Nav
+    Plan --> UI[ui<br/>Gradio + Leaflet]
+    Nav --> UI
+    Guide[Sourced first-aid guide] --> AI[ai<br/>retrieval, optional local model]
+    AI --> UI
+    UI <--> Store[storage<br/>one per visitor]
 ```
 
----
+- `trailhead/core` is pure computation: no network, no interface.
+- `trailhead/services` handles untrusted files and outside APIs.
+- `trailhead/ai` works without any model installed. Language and speech models are optional.
+- `trailhead/storage` lives in the visitor's session. There is no shared database.
+- `spec/` describes the algorithms independently of Python, with test fixtures for the future app.
 
-## ✨ Key Features
+## Run it
 
-### 1. Ingest, Planning & POI Fetching (Basecamp Mode)
-* **GPX Ingestion:** Directly parse track files, extract metadata, and calculate cumulative distances/elevations.
-* **OSM Overpass API Integration:** Pulls nearby Points of Interest (POIs) such as drinking water, alpine huts, campsites, viewpoints, and emergency phones directly from OpenStreetMap.
-* **Custom Buffer Filter:** Filters POIs locally using the haversine formula to only retain those within a 150m buffer of the trail.
-* **Enhanced GPX Export:** Saves fetched POIs into standard GPX `<extensions>` and `<wpt>` tags to be stored on disk and read offline.
+Needs Python 3.11 or newer.
 
-### 2. Tactical HUD, Live GPS & Trek Simulation
-![alt text](media/gps-trail-head.gif)
+```bash
+git clone https://github.com/xandie985/TrailHead.git
+cd TrailHead
+pip install -r requirements.txt
+python app.py
+```
 
-* **Live GPS Tracking:** Uses client-side browser Geolocation API (`getCurrentPosition` & `watchPosition`) to plot real-time coordinates. Renders a pulsing blue Google Maps-style location marker with a shaded accuracy circle.
-* **Smart Auto-Zoom:** Dynamically scales map zoom levels using Leaflet `fitBounds` to display both the predefined route path and the hiker's live position simultaneously.
-* **Unified Trek Controls:** The `▶ START` button serves a dual purpose: if GPS is enabled, it initiates live tracking and locks/centers position updates (throttled at 5 seconds to conserve battery); otherwise, it runs the time-lapse simulation. `⏸ PAUSE` freezes updates, and `🔄 RESET` clears status and restores initial layout.
-* **Flicker-Free Client-Side Map:** Renders a native Leaflet canvas directly within the Gradio container. State synchronization from textboxes updates coordinates smoothly in real time without iframe refreshes.
-* **Color-Coded Vector Markers:** Custom circle-markers are drawn for POIs (Blue = water, Green = huts, Orange = campsite, Purple = viewpoints, Red = emergency phone) to avoid external asset requests.
-* **Playback Simulation Player:** Play, pause, speed slider, and reset state controller updates the hiker's current position along the trail when GPS is disabled.
-* **Live HUD Dashboard:** Telemetry tracking route completion percentage, cumulative distance hiked, current altitude, and next-checkpoint ETA.
-* **Offline Proximity Alerts:** Audio-visual indicators triggered automatically when the hiker is within 150m of any filtered POI.
+Open <http://localhost:7860>. Browsers allow device GPS only on `localhost` or HTTPS.
 
-### 3. Unified Wilderness Guide & First-Aid AI
-![alt text](media/image-1.png)
-* **Unified Chatbot Interface:** Merges the **Wilderness Guide AI** and **Wilderness First-Aid manual** query engine into a single chatbot interface.
-* **Emergency Quick-Lookup:** Column layout integrates a sidebar with the offline Emergency Card and a Manual Quick Search accordion for instant access.
-* **Robust Local LLM Processing:** Configured with a `120s` timeout threshold to prevent premature mock fallback during heavy local prompt prefilling.
-* **Keyword RAG Search:** Local keyword intersection retriever indexes the manual (`first_aid_guide.json`) and guides the local `gemma-2b-it` LLM model to return highly grounded first-aid instructions with manual citations.
-* **Proximity Checkpoint Narration:** Delivers terrain updates, safety advice, and target destination briefings as hikers approach landmarks.
+For AI summaries and voice notes, also run `pip install -r requirements-ai.txt`. The first use downloads the models.
 
-### 4. Live GPS Tracking & 1s Updates
-* **1-Second Updates:** Configured GPS tracking refresh interval to 1s, enabling high-resolution position updates on the trail.
-* **Active Proximity POI Highlights:** Automatically detects and highlights close Points of Interest (POIs) near the hiker's current coordinates in the Active Proximity Alerts panel.
+### Develop
 
-### 5. Offline Voice Journal & Post-Trek Reports
-![alt text](media/image-2.png)
-* **ASR Voice Logs:** Dictate logs hands-free in the cold using whisper.cpp tiny. Logs transcribing audio, time, and coordinates are saved directly to SQLite.
-* **Post-Trek Storyteller:** Converts journal entries and raw GPS points into an engaging, non-technical first-person narrative (optimized for social media sharing) without listing raw coordinates.
+```bash
+pip install -r requirements-dev.txt
+playwright install chromium
+ruff check . && ruff format --check .
+pytest
+python -m benchmarks.bench_navigation   # also bench_planning, bench_retrieval
+```
 
----
+### Deploy to a Hugging Face Space
 
-## 🚀 Quick Start
+Set the repository variable `HF_SPACE` (`user/space-name`) and the secret `HF_TOKEN` with write access. Every push to `main` then updates the Space. The deploy replaces all files in the Space.
 
-### Prerequisites
-Make sure you have Python 3.11+ installed.
+## Limits
 
-### Installation
+- **Not a safety device.** It does not call for help, detect falls or warn about weather.
+- The first-aid guide has not been reviewed by a medical professional.
+- The showcase runs on a server. If you turn on GPS, your positions are sent to that server to be computed. They are kept in memory for your session and not stored.
+- Uploading a GPX file sends its area to OpenStreetMap's Overpass service to find water and shelter, and its points to Open-Meteo if it has no elevation.
+- It has not been tested on a real hike.
 
-1. **Clone the repository:**
-   ```bash
-   git clone <your-github-repo-url>
-   cd TrailHead
-   ```
+## Next
 
-2. **Create and activate a virtual environment:**
-   ```bash
-   python -m venv .venv
-   # Windows:
-   .venv\Scripts\activate
-   # macOS/Linux:
-   source .venv/bin/activate
-   ```
+1. Record real walks against a measured reference, and tune the filter on them
+2. A clinician's review of the first-aid guide
+3. The Android and web app: offline map packs, background tracking, on-device storage
 
-3. **Install dependencies:**
-   For local LLM inference on CPU, install `llama-cpp-python` first (using precompiled wheels is recommended for Windows):
-   ```bash
-   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-   pip install -r requirements.txt
-   ```
+Details are in the [roadmap](docs/ROADMAP.md) and [future scope](docs/RESEARCH.md#future-scope).
 
-4. **Run the Application:**
-   ```bash
-   python app.py
-   ```
-   Open `http://localhost:7860` in your web browser.
+## Credits
 
----
+Places © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Elevation by [Open-Meteo](https://open-meteo.com/), CC BY 4.0, from the Copernicus DEM. Third-party browser code is listed in [VENDORED.md](trailhead/ui/static/VENDORED.md).
 
-## 📱 Android Installation (Termux)
-
-You can run Trailhead entirely offline on an Android device using Termux. This provides a portable trail computer right in your pocket.
-
-1. **Install Termux** from F-Droid (do not use the Google Play Store version as it's deprecated).
-2. **Open Termux and install dependencies:**
-   ```bash
-   pkg update && pkg upgrade -y
-   pkg install python git clang libcrypt libffi -y
-   ```
-3. **Clone and setup the project:**
-   ```bash
-   git clone https://github.com/xandie985/TrailHead.git
-   cd TrailHead
-   python -m venv .venv
-   source .venv/bin/activate
-   ```
-4. **Install Python requirements:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *(Note: For local LLM processing on Android, compiling `llama-cpp-python` might require additional CMake and build-essential packages. If you just need the map and GPS features, the base requirements are sufficient).*
-5. **Run the App:**
-   ```bash
-   python app.py
-   ```
-6. Open your mobile browser and navigate to `http://127.0.0.1:7860`.
-
----
-
-## 🤗 Hugging Face Spaces Setup
-
-This project is fully compatible with Hugging Face Spaces using the Gradio SDK.
-
-### Deploy to Hugging Face Spaces
-1. Create a new Space on [Hugging Face](https://huggingface.co/new-space) using the **Gradio** SDK.
-2. Push the codebase directly to your Hugging Face Space repository.
-3. The GGUF LLM and Whisper ASR models will download automatically upon first request at runtime and cache locally for offline use.
-
----
-
-## 🛠️ Technical Details & Algorithms
-
-### Elevation Smoothing Filter
-Raw GPX files suffer from GPS vertical drift, leading to massive over-reporting of elevation gain. Trailhead resolves this by:
-1. Batch-querying missing elevations via the **Open-Meteo API** (when GPX coordinates lack altitude).
-2. Applying a **Moving Average window (size 5)** to smooth out high-frequency noise.
-3. Using a **threshold delta (default 2.0 meters)**, only summing elevation changes that exceed the threshold:
-   $$\Delta E = \sum |e_i - e_{i-1}| \quad \text{for} \quad |e_i - e_{i-1}| \ge 2.0\text{m}$$
-
-### Time Estimation (Naismith's Rule)
-We estimate trail times dynamically using the classic Naismith's formula:
-$$\text{Time (hours)} = \frac{\text{Distance (km)}}{5.0} + \frac{\text{Elevation Gain (m)}}{600.0}$$
-This represents a conservative baseline for an average loaded hiker on established trails.
-
----
-
-## 📄 License
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+Code is under the [MIT licence](LICENSE).
