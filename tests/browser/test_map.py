@@ -62,7 +62,8 @@ def test_route_draws_offline_without_outside_requests(open_page):
     )
     assert strokes == ["#f59e0b", "#22d3ee"]
     assert page.locator(".th-poi").count() == 4
-    assert page.locator(".th-checkpoint").count() == 3
+    # Start and one checkpoint: on this loop the finish would cover the start.
+    assert page.locator(".th-checkpoint").count() == 2
     assert page.locator(".th-map-badge").inner_text().lower() == "route only"
     assert page.locator(".th-graticule").count() > 0
     assert page.locator(".leaflet-control-scale").is_visible()
@@ -322,8 +323,12 @@ def test_hidden_container_is_fitted_once_it_is_shown(open_page):
 
     page.wait_for_function(
         """() => {
-            const line = document.querySelector(".th-route-line")?.getBoundingClientRect();
+            const lines = [...document.querySelectorAll(".th-route-line")].map(
+                (line) => line.getBoundingClientRect());
             const map = document.getElementById("map").getBoundingClientRect();
-            return line && line.width > map.width / 4 && line.right <= map.right;
+            const top = Math.min(...lines.map((line) => line.top));
+            const bottom = Math.max(...lines.map((line) => line.bottom));
+            return lines.length && bottom - top > map.height / 3
+                && top >= map.top && bottom <= map.bottom;
         }"""
     )

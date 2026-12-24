@@ -34,7 +34,7 @@ This repository holds the Python showcase. An offline-first Android and web app 
 | Progress jumps around on loops | Matches position to route segments and uses where you were a moment ago. |
 | Multi-day planning is manual | Splits a route into balanced days that end at huts or campsites, and lists water, ways out and long dry stretches. |
 | Arrival times ignore you | Starts from slope-aware walking models, then adapts to your observed pace. |
-| Unsure what works without signal | A readiness panel checks each item, and says "missing" when it is. |
+| Unsure what works without signal | A readiness panel checks each item, and says "missing" when it is. See the **Plan** tab. |
 | Chatbots invent medical advice | Quotes a sourced first-aid guide word for word, and declines when nothing matches. |
 
 ## Results

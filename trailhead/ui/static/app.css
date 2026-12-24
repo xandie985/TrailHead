@@ -1,19 +1,8 @@
 /*
- * Trailhead theme: tactical amber on dark, WCAG AA text contrast, usable from 360 px.
+ * Trailhead theme: light and high in contrast, to be readable in sunlight. Same colours as the
+ * Android app. WCAG AA text contrast, usable from 360 px.
  *
  * Load with <link rel="stylesheet"> (not inlined), so that the font URLs resolve.
- *
- * Classes for the Python UI:
- *   .th-stats              responsive grid holding .th-stat tiles
- *   .th-stat               one tile: .th-stat__value and .th-stat__label inside
- *   .th-alert              notice box; add .th-alert--warn, .th-alert--danger or .th-alert--ok
- *   .th-card               bordered panel
- *   .th-badge              small inline pill; add .th-badge--ok, --warn or --danger
- *   .th-muted              secondary text
- *   .th-list               divided list (use on <ul> or <ol>)
- *   .th-hidden             visually hidden but still in the DOM (data bridge textboxes)
- *   .th-stage              itinerary stage card; set --th-stage-color to the stage colour
- *   .th-map                map container (added by Trailhead.init; may also be set up front)
  */
 
 @font-face {
@@ -40,101 +29,141 @@
   font-display: swap;
   src: url("fonts/outfit-latin-700-normal.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Share Tech Mono";
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/share-tech-mono-latin-400-normal.woff2") format("woff2");
-}
-
 :root {
-  --th-bg: #0a0e12;
-  --th-surface: #111922;
-  --th-surface-2: #17222d;
-  --th-border: #3a3323;
-  --th-border-strong: #6b5a2e;
-  --th-text: #f3f4f6;
-  --th-muted: #a9b2c0;
-  --th-amber: #f59e0b;
-  --th-amber-light: #fbbf24;
-  --th-ok: #34d399;
-  --th-danger: #f87171;
+  --th-page: #f4f6f1;
+  --th-panel: #ffffff;
+  --th-sunken: #e9ede5;
+  --th-line: #cdd5cb;
+  --th-control-line: #7d8a80; /* 3:1 on white: the outline is what shows a control */
+  --th-text: #18221d;
+  --th-muted: #55625a;
+  --th-forest: #1f4a38;
+  --th-accent: #1f5a41;
+  --th-accent-hover: #174733;
+  --th-accent-soft: #e2ede5;
+  --th-route: #d2430b;
+  --th-sun: #ffb020;
+  --th-ok: #1f6b45;
+  --th-warn: #8a5200;
+  --th-warn-bg: #fff1d6;
+  --th-danger: #a3231a;
+  --th-danger-bg: #fde8e5;
+  --th-radius: 12px;
   --th-sans: "Outfit", system-ui, -apple-system, sans-serif;
-  --th-mono: "Share Tech Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
-/* The page behind Gradio's container, so light-mode systems get no white frame. */
+/* The page behind Gradio's container, so dark-mode systems get no dark frame. */
+body,
 gradio-app {
-  background: var(--th-bg) !important;
+  background: var(--th-page) !important;
 }
 
 /* Theme by overriding Gradio's own variables rather than fighting its selectors. */
 .gradio-container {
   --font: var(--th-sans);
-  --font-mono: var(--th-mono);
-  --body-background-fill: var(--th-bg);
+  --body-background-fill: var(--th-page);
   --body-text-color: var(--th-text);
   --body-text-color-subdued: var(--th-muted);
-  --background-fill-primary: var(--th-surface);
-  --background-fill-secondary: var(--th-surface-2);
-  --panel-background-fill: var(--th-surface);
-  --block-background-fill: var(--th-surface);
-  --block-border-color: var(--th-border);
-  --block-label-background-fill: var(--th-surface-2);
+  --background-fill-primary: var(--th-panel);
+  --background-fill-secondary: var(--th-page);
+  --panel-background-fill: var(--th-panel);
+  --block-background-fill: var(--th-panel);
+  --block-border-color: var(--th-line);
+  --block-radius: var(--th-radius);
+  --block-shadow: none;
+  --block-label-background-fill: var(--th-panel);
   --block-label-text-color: var(--th-muted);
   --block-title-background-fill: transparent;
-  --block-title-text-color: var(--th-amber-light);
+  --block-title-text-color: var(--th-text);
+  --block-title-text-weight: 500;
   --block-info-text-color: var(--th-muted);
-  --border-color-primary: var(--th-border);
-  --color-accent: var(--th-amber);
-  --color-accent-soft: #3a2b0c;
-  --slider-color: var(--th-amber);
-  --link-text-color: var(--th-amber-light);
-  --link-text-color-visited: var(--th-amber-light);
-  --input-background-fill: #0d131a;
-  --input-background-fill-focus: #0d131a;
-  --input-border-color: var(--th-border);
-  --input-border-color-focus: var(--th-amber);
-  --input-placeholder-color: #8b95a5;
-  --table-even-background-fill: var(--th-surface);
-  --table-odd-background-fill: var(--th-surface-2);
-  --checkbox-label-background-fill: var(--th-surface-2);
+  --border-color-primary: var(--th-line);
+  --color-accent: var(--th-accent);
+  --color-accent-soft: var(--th-accent-soft);
+  --slider-color: var(--th-accent);
+  --link-text-color: var(--th-accent);
+  --link-text-color-hover: var(--th-accent-hover);
+  --link-text-color-visited: var(--th-accent);
+  --link-text-color-active: var(--th-accent);
+  --input-background-fill: var(--th-panel);
+  --input-background-fill-focus: var(--th-panel);
+  --input-border-color: var(--th-control-line);
+  --input-border-color-focus: var(--th-accent);
+  --input-placeholder-color: #66736b;
+  --input-radius: 8px;
+  --checkbox-border-color: var(--th-control-line);
+  --checkbox-background-color-selected: var(--th-accent);
+  --checkbox-border-color-selected: var(--th-accent);
+  --checkbox-label-background-fill: var(--th-panel);
+  --checkbox-label-background-fill-hover: var(--th-sunken);
+  --checkbox-label-background-fill-selected: var(--th-accent-soft);
+  --checkbox-label-border-color: var(--th-control-line);
+  --checkbox-label-border-color-selected: var(--th-accent);
   --checkbox-label-text-color: var(--th-text);
-  --button-primary-background-fill: var(--th-amber);
-  --button-primary-background-fill-hover: var(--th-amber-light);
-  --button-primary-border-color: var(--th-amber-light);
-  --button-primary-text-color: #111418;
-  --button-primary-text-color-hover: #111418;
-  --button-secondary-background-fill: var(--th-surface-2);
-  --button-secondary-background-fill-hover: #223040;
-  --button-secondary-border-color: var(--th-border-strong);
+  --checkbox-label-text-color-selected: var(--th-text);
+  --button-large-radius: 10px;
+  --button-medium-radius: 10px;
+  --button-small-radius: 10px;
+  --button-primary-background-fill: var(--th-accent);
+  --button-primary-background-fill-hover: var(--th-accent-hover);
+  --button-primary-border-color: var(--th-accent);
+  --button-primary-border-color-hover: var(--th-accent-hover);
+  --button-secondary-border-color-hover: var(--th-accent);
+  --border-color-accent: var(--th-accent);
+  --border-color-accent-subdued: #a9c6b3;
+  --button-primary-text-color: #ffffff;
+  --button-primary-text-color-hover: #ffffff;
+  --button-secondary-background-fill: var(--th-panel);
+  --button-secondary-background-fill-hover: var(--th-sunken);
+  --button-secondary-border-color: var(--th-control-line);
   --button-secondary-text-color: var(--th-text);
   --button-secondary-text-color-hover: var(--th-text);
+  --layout-gap: 16px;
 
-  background: var(--body-background-fill);
-  color: var(--body-text-color);
+  background: var(--th-page);
+  color: var(--th-text);
   font-family: var(--th-sans);
-  color-scheme: dark;
+  color-scheme: light;
+  overflow-x: clip;
 }
 
-.gradio-container h1 {
-  font-family: var(--th-mono);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--th-amber);
+.gradio-container > .main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
 }
 
-.gradio-container button.primary,
-.gradio-container button.secondary {
+.gradio-container .prose h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.gradio-container .prose :is(h3, h4) {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.gradio-container .prose p {
+  max-width: 70ch;
+}
+.gradio-container .prose a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.gradio-container button:is(.primary, .secondary) {
   min-height: 44px;
-  font-family: var(--th-sans);
+  border-width: 1px;
+  border-style: solid;
+  font-size: 1rem;
   font-weight: 600;
 }
 
-.gradio-container :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible,
+.gradio-container
+  :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible,
 .th-map:focus-visible {
-  outline: 3px solid var(--th-amber-light);
+  outline: 3px solid var(--th-accent);
   outline-offset: 2px;
 }
 
@@ -144,110 +173,345 @@ gradio-app {
  * more specific than one class. Coloured text therefore redefines that variable on itself.
  */
 
-.th-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-  gap: 8px;
+/* Gradio insets HTML even with padding=False, which would misalign it with the controls. */
+.gradio-container .html-container {
+  padding: 0 !important;
 }
 
-.th-stat,
-.th-card,
-.th-stage {
-  background: var(--th-surface);
-  border: 1px solid var(--th-border);
-  border-radius: 12px;
-  color: var(--th-text);
+/* The bar spans the window although Gradio's container does not. */
+.th-header {
+  --body-text-color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 0;
+  background: var(--th-forest);
+  box-shadow: 0 0 0 100vmax var(--th-forest);
+  clip-path: inset(0 -100vmax);
+  color: #ffffff;
+}
+.th-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gradio-container .th-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.gradio-container .th-header p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.th-header nav {
+  display: flex;
+  gap: 20px;
+}
+.gradio-container .th-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-underline-offset: 4px;
+}
+.gradio-container .th-header a:focus-visible {
+  outline-color: var(--th-sun);
 }
 
-.th-stat {
-  padding: 12px 10px;
-  text-align: center;
-  min-width: 0;
-}
-
-.th-stat__value {
-  display: block;
-  font-family: var(--th-mono);
-  font-size: clamp(1.35rem, 6vw, 1.9rem);
-  line-height: 1.15;
-  --body-text-color: var(--th-amber-light);
-  color: var(--th-amber-light);
-  overflow-wrap: anywhere;
-}
-
-.th-stat__label {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.th-footer {
+  margin-top: 16px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--th-line);
   --body-text-color: var(--th-muted);
   color: var(--th-muted);
+  font-size: 0.9rem;
+}
+.gradio-container .th-footer p {
+  margin: 0 0 4px;
+}
+/* Gradio pads links in gr.HTML as if they were buttons, which leaves gaps inside sentences. */
+.gradio-container :is(.th-footer, .th-note, .th-alert, .th-card) a {
+  padding: 0;
+  text-decoration: underline;
+}
+
+.gradio-container .th-columns {
+  gap: 24px;
+  align-items: flex-start;
+}
+.gradio-container .th-controls {
+  gap: 8px;
+}
+.gradio-container .th-controls > button {
+  flex: 1 1 auto;
+}
+
+/* The page's one signature element: a trail sign with the route's figures. */
+.th-trip {
+  padding: 14px 16px 12px;
+  border: 1px solid var(--th-line);
+  border-radius: var(--th-radius);
+  background: var(--th-panel);
+}
+.th-trip__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gradio-container .th-trip h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.th-trip__state {
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.th-bar {
+  height: 6px;
+  margin: 10px 0 12px;
+  border-radius: 3px;
+  background: var(--th-sunken);
+  overflow: hidden;
+}
+.th-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--th-route);
+}
+
+.th-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.th-stat__value {
+  display: block;
+  font-size: clamp(1.05rem, 0.6rem + 1.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.th-stat__label {
+  display: block;
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+  font-size: 0.85rem;
 }
 
 .th-card {
   padding: 14px 16px;
+  border: 1px solid var(--th-line);
+  border-radius: var(--th-radius);
+  background: var(--th-panel);
 }
 
 .th-alert {
-  padding: 12px 14px;
-  border: 1px solid var(--th-border-strong);
-  border-left-width: 6px;
-  border-radius: 8px;
-  background: var(--th-surface-2);
+  padding: 11px 14px;
+  border: 1px solid var(--th-line);
+  border-radius: 10px;
+  background: var(--th-panel);
   color: var(--th-text);
 }
-
-.th-alert--warn {
-  border-color: var(--th-amber);
-  background: #2b2109;
+.th-alert + .th-alert {
+  margin-top: 8px;
 }
-
-.th-alert--danger {
-  border-color: var(--th-danger);
-  background: #321316;
-}
-
 .th-alert--ok {
   border-color: var(--th-ok);
-  background: #0c2a20;
+  background: var(--th-accent-soft);
+}
+.th-alert--warn {
+  border-color: var(--th-warn);
+  background: var(--th-warn-bg);
+}
+.th-alert--danger {
+  border-color: var(--th-danger);
+  background: var(--th-danger-bg);
+}
+/* Off route is the one moment that has to be seen from arm's length. */
+#nav-alerts .th-alert--danger {
+  --body-text-color: #ffffff;
+  background: var(--th-danger);
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.gradio-container .prose .th-chips {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+.gradio-container .th-chips > li {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--th-sunken);
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .th-badge {
   display: inline-block;
+  flex: none;
   padding: 2px 8px;
-  border: 1px solid var(--th-border-strong);
-  border-radius: 999px;
-  background: var(--th-surface-2);
-  --body-text-color: var(--th-amber-light);
-  color: var(--th-amber-light);
-  font-family: var(--th-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  border: 1px solid currentcolor;
+  border-radius: 6px;
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+  background: var(--th-panel);
+  font-size: 0.8rem;
+  font-weight: 600;
   white-space: nowrap;
 }
+.th-badge--ok {
+  --body-text-color: var(--th-ok);
+  color: var(--th-ok);
+}
+.th-badge--warn {
+  --body-text-color: var(--th-warn);
+  color: var(--th-warn);
+}
+.th-badge--danger {
+  --body-text-color: var(--th-danger);
+  color: var(--th-danger);
+}
+.th-muted {
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+}
 
-.gradio-container .th-list {
-  margin: 0;
+.gradio-container .prose .th-list {
+  margin: 8px 0 0;
   padding: 0;
+  border: 1px solid var(--th-line);
+  border-radius: var(--th-radius);
+  background: var(--th-panel);
   list-style: none;
 }
-
 .gradio-container .th-list > li {
   margin: 0;
-  padding: 8px 2px;
-  border-bottom: 1px solid var(--th-border);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--th-line);
   overflow-wrap: anywhere;
+  list-style: none;
 }
-
 .gradio-container .th-list > li:last-child {
   border-bottom: 0;
 }
+.gradio-container .th-check {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-.th-stage {
-  padding: 12px 14px;
-  border-left: 6px solid var(--th-stage-color, var(--th-amber));
+.gradio-container .th-list > li.th-stage {
+  position: relative;
+  padding-left: 40px;
+  border-width: 0 0 1px;
+  background: none;
+}
+.gradio-container .th-list > li.th-stage:last-child {
+  border: 0;
+}
+.th-stage::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--th-stage-color, var(--th-route));
+}
+.th-stage__figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.gradio-container .prose .th-compare {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 16px;
+  border: 1px solid var(--th-line);
+  border-radius: var(--th-radius);
+  background: var(--th-panel);
+  list-style: none;
+}
+.gradio-container .th-compare > li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 8rem;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.th-compare__track > span {
+  display: block;
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Radios without a label box: Gradio would clip their corners, and they need no full row. */
+.gradio-container fieldset.hide-container {
+  overflow: visible !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  width: auto;
+}
+.gradio-container .th-controls:has(> fieldset) {
+  align-items: center;
+}
+.gradio-container .th-controls:has(> fieldset) > button {
+  flex: 0 0 auto;
+}
+/* Big enough for a thumb: Gradio's own are 16 to 22 px. */
+.gradio-container input[type="range"]::-webkit-slider-thumb {
+  width: 24px !important;
+  height: 24px !important;
+  margin-top: -8px !important;
+  border: 3px solid #ffffff;
+  background: var(--th-accent) !important;
+}
+.gradio-container input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffffff;
+  background: var(--th-accent) !important;
+}
+.gradio-container .tab-like-container {
+  height: 34px;
+}
+.gradio-container .tab-like-container :is(input, button) {
+  height: 100%;
+  min-width: 34px;
+}
+.gradio-container button.label-wrap {
+  align-items: center;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+/* On touch screens Plotly's toolbar never hides and covers the chart. */
+.gradio-container .modebar-container {
+  display: none;
 }
 
 /* !important: Gradio's block layout rules would otherwise give these a visible box. */
@@ -264,6 +528,61 @@ gradio-app {
   white-space: nowrap !important;
   border: 0 !important;
 }
+/* The hidden data-bridge inputs share a wrapper that would show as a line. */
+.gradio-container .form:has(> .th-hidden) {
+  position: absolute;
+  height: 0;
+  border: 0;
+}
+
+.gradio-container .th-note :is(p, span),
+.gradio-container .th-note {
+  --body-text-color: var(--th-muted);
+  color: var(--th-muted);
+  font-size: 0.9rem;
+}
+.gradio-container .prose code {
+  background: var(--th-sunken);
+  color: var(--th-text);
+}
+
+.gradio-container .th-table {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--th-line);
+  border-radius: var(--th-radius);
+  background: var(--th-panel);
+}
+.gradio-container .th-table table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.gradio-container .th-table :is(th, td) {
+  padding: 9px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--th-line);
+  text-align: left;
+  vertical-align: top;
+}
+.gradio-container .th-table th {
+  --body-text-color: var(--th-muted);
+  position: sticky;
+  top: 0;
+  background: var(--th-panel);
+  font-weight: 500;
+}
+.gradio-container .th-table tr {
+  border: 0;
+}
+.gradio-container .th-table tr:last-child td {
+  border-bottom: 0;
+}
+.gradio-container .th-table td:last-child {
+  overflow-wrap: anywhere;
+}
 
 /* --- map ------------------------------------------------------------------ */
 /* leaflet.css loads after this file, so overrides carry an extra class. */
@@ -271,14 +590,14 @@ gradio-app {
 .th-map {
   position: relative;
   width: 100%;
-  height: clamp(340px, 62vh, 640px);
-  border: 1px solid var(--th-border);
-  border-radius: 12px;
+  height: clamp(340px, 54vh, 600px);
+  border: 1px solid var(--th-line);
+  border-radius: var(--th-radius);
   overflow: hidden;
 }
 
 .th-map.leaflet-container {
-  background: #0c1217;
+  background: #e4e7df;
   color: var(--th-text);
   font-family: var(--th-sans);
 }
@@ -294,45 +613,42 @@ gradio-app {
 }
 
 .th-map .th-graticule {
-  stroke: rgb(148 163 184 / 0.18);
+  stroke: rgb(24 34 29 / 0.14);
 }
 
 /* The long selectors outrank Gradio's button and link styles for HTML content. */
 .th-map.leaflet-container .leaflet-control-container .th-map-btn,
 .th-map.leaflet-container .leaflet-control-container .leaflet-bar a {
-  background: var(--th-surface);
-  border-color: var(--th-border-strong);
-  --body-text-color: var(--th-text);
+  background: var(--th-panel);
+  border-color: var(--th-control-line);
   color: var(--th-text);
   text-decoration: none;
 }
-
+.th-map.leaflet-container .leaflet-control-container .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+}
 .th-map.leaflet-container .leaflet-control-container .th-map-btn {
-  min-height: 36px;
+  min-height: 40px;
   padding: 6px 12px;
-  border: 1px solid var(--th-border-strong);
+  border: 1px solid var(--th-control-line);
   border-radius: 8px;
   font-family: var(--th-sans);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
 }
-
 .th-map.leaflet-container .leaflet-control-container .th-map-btn:hover,
 .th-map.leaflet-container .leaflet-control-container .leaflet-bar a:hover {
-  background: #223040;
+  background: var(--th-sunken);
 }
-
 .th-map.leaflet-container .leaflet-control-container .th-map-btn.th-paused {
-  background: var(--th-amber);
-  border-color: var(--th-amber-light);
-  --body-text-color: #111418;
-  color: #111418;
-}
-
-.th-map .th-map-badge {
-  background: var(--th-surface);
+  background: var(--th-accent);
+  border-color: var(--th-accent);
+  --body-text-color: #ffffff;
+  color: #ffffff;
 }
 
 .th-map .th-map-status {
@@ -342,56 +658,37 @@ gradio-app {
   left: 10px;
   max-width: min(360px, calc(100% - 140px));
   padding: 8px 12px;
-  border: 1px solid var(--th-amber);
+  border: 1px solid var(--th-warn);
   border-radius: 8px;
-  background: #2b2109;
-  color: var(--th-text);
-  font-size: 0.85rem;
+  background: var(--th-warn-bg);
+  font-size: 0.9rem;
 }
 
 .th-map.leaflet-container .leaflet-control-attribution {
-  background: rgb(10 14 18 / 0.85);
+  background: rgb(255 255 255 / 0.88);
   --body-text-color: var(--th-muted);
   color: var(--th-muted);
 }
-
-.th-map.leaflet-container .leaflet-control-attribution a,
-.th-map.leaflet-container a.leaflet-popup-close-button {
-  --body-text-color: var(--th-amber-light);
-  color: var(--th-amber-light);
-  text-decoration: none;
+.th-map.leaflet-container .leaflet-control-attribution a {
+  padding: 0;
+  --body-text-color: var(--th-accent);
+  color: var(--th-accent);
 }
-
 .th-map .leaflet-control-scale-line {
-  background: rgb(10 14 18 / 0.8);
+  background: rgb(255 255 255 / 0.85);
   border-color: var(--th-muted);
   color: var(--th-text);
-  text-shadow: none;
-}
-
-.th-map .leaflet-popup-content-wrapper,
-.th-map .leaflet-popup-tip,
-.th-map .leaflet-tooltip {
-  background: var(--th-surface);
-  color: var(--th-text);
-  border: 1px solid var(--th-border-strong);
-}
-
-.th-map .leaflet-tooltip::before {
-  display: none;
 }
 
 .th-popup {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-
 .th-popup-title {
   display: block;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
-
 .th-popup .th-popup-source {
   margin: 2px 0;
 }
@@ -402,143 +699,73 @@ gradio-app {
   justify-content: center;
   width: 100%;
   height: 100%;
-  border: 2px solid #0b0f14;
+  border: 2px solid #ffffff;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.65);
+  box-shadow: 0 0 0 1px rgb(24 34 29 / 0.55);
   font: 700 12px/1 var(--th-sans);
 }
-
 .th-poi-user .th-pin-dot {
   border-style: dashed;
   border-radius: 6px;
 }
-
 .th-map .leaflet-marker-icon:focus-visible {
-  outline: 3px solid var(--th-amber-light);
+  outline: 3px solid var(--th-accent);
   outline-offset: 2px;
   border-radius: 50%;
 }
-
 .th-map .th-poi-user.leaflet-marker-icon:focus-visible {
   border-radius: 6px;
 }
 
 .th-hiker .th-pin-dot {
-  border: 3px solid #fff;
+  border-width: 3px;
   animation: th-pulse 2s ease-out infinite;
 }
-
 @keyframes th-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(56 189 248 / 0.7);
+    box-shadow: 0 0 0 0 rgb(11 99 206 / 0.6);
   }
   100% {
-    box-shadow: 0 0 0 14px rgb(56 189 248 / 0);
+    box-shadow: 0 0 0 16px rgb(11 99 206 / 0);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .th-hiker .th-pin-dot {
     animation: none;
   }
 }
 
+/* --- phones ---------------------------------------------------------------- */
 @media (max-width: 600px) {
-  .th-map {
-    height: clamp(340px, 68vh, 520px);
+  .gradio-container > .main {
+    padding: 0 16px 16px;
   }
-
+  .gradio-container .th-header h1 {
+    font-size: 1.3rem;
+  }
+  .gradio-container .th-header p {
+    font-size: 0.85rem;
+  }
+  /* All five tabs have to fit: Gradio hides the ones that do not behind a menu. */
+  .gradio-container .tab-container button {
+    padding: 0 9px;
+    font-size: 0.95rem;
+  }
   .th-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
-
-  .gradio-container h1 {
-    font-size: 1.6rem;
+  .th-stat__label {
+    font-size: 0.78rem;
   }
-}
-
-/* Gradio's own styles need stronger selectors to override. */
-.gradio-container .prose :is(ol, ul).th-list {
-  padding: 0;
-  list-style: none;
-}
-.gradio-container .prose .th-list > li {
-  padding: 10px 14px;
-  list-style: none;
-}
-.gradio-container .prose code {
-  background: var(--th-surface-2);
-  color: var(--th-amber-light);
-}
-.gradio-container label.selected {
-  border-color: var(--th-amber);
-  background: var(--th-surface-2);
-  color: var(--th-text);
-}
-.th-muted {
-  --body-text-color: var(--th-muted);
-  color: var(--th-muted);
-}
-.th-badge--ok {
-  border-color: var(--th-ok);
-  --body-text-color: var(--th-ok);
-  color: var(--th-ok);
-}
-.th-badge--warn {
-  border-color: var(--th-amber);
-}
-.th-badge--danger {
-  border-color: var(--th-danger);
-  --body-text-color: var(--th-danger);
-  color: var(--th-danger);
-}
-.gradio-container .th-stats {
-  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-}
-/* The hidden data-bridge inputs share a wrapper that would show as a line. */
-.gradio-container .form:has(> .th-hidden) {
-  border: 0;
-  height: 0;
-}
-.gradio-container .th-note :is(p, span),
-.gradio-container .th-note {
-  font-size: 0.85rem;
-}
-
-.gradio-container .th-table {
-  max-height: 420px;
-  overflow: auto;
-  border: 1px solid var(--th-border);
-  border-radius: 12px;
-}
-.gradio-container .th-table table {
-  width: 100%;
-  margin: 0;
-  border: 0;
-  border-collapse: collapse;
-}
-.gradio-container .th-table :is(th, td) {
-  padding: 8px 12px;
-  border: 0;
-  border-bottom: 1px solid var(--th-border);
-  text-align: left;
-  vertical-align: top;
-}
-.gradio-container .th-table th {
-  --body-text-color: var(--th-muted);
-  position: sticky;
-  top: 0;
-  background: var(--th-surface-2);
-  font-weight: 600;
-}
-.gradio-container .th-table tr:last-child td {
-  border-bottom: 0;
-}
-.gradio-container .th-table td:last-child {
-  overflow-wrap: anywhere;
-}
-
-/* Gradio pads links in gr.HTML as if they were buttons, which leaves gaps inside sentences. */
-.gradio-container :is(.th-header, .th-note) a {
-  padding: 0;
+  .th-map {
+    height: clamp(320px, 52vh, 480px);
+  }
+  .gradio-container .th-compare > li {
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+  }
+  .th-compare__track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
 }

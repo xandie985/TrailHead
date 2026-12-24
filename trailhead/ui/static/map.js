@@ -44,8 +44,24 @@
   const FIT_PADDING = [32, 32];
   const GPS_INTERVAL_MS = 1000;
   const SOUND_KEY = "trailhead.sound";
-  const ROUTE_COLOR = "#f59e0b";
-  const ALERT_COLOR = "#f87171";
+  const ROUTE_COLOR = "#d2430b";
+  const ALERT_COLOR = "#b3123b";
+  const HIKER_COLOR = "#0b63ce";
+  /** Start and finish closer than this share one marker. */
+  const LOOP_M = 30;
+  /** Map colours, the same as in the Android app. */
+  const FLAVOR = {
+    background: "#e4e7df", earth: "#eef0e8", park_a: "#d3e2c8", park_b: "#c9dcbd",
+    wood_a: "#c9dcbd", wood_b: "#c3d8b6", scrub_a: "#dbe5cd", scrub_b: "#d3e0c4",
+    glacier: "#f3f7f8", sand: "#ece6d3", beach: "#ece6d3", water: "#9cc7dc",
+    buildings: "#c4c6bb", hospital: "#eedfdc", school: "#ebe7da", industrial: "#e2e4de",
+    zoo: "#dbe5cd", aerodrome: "#e2e4de", runway: "#cfd3ca", pedestrian: "#e8e6dc",
+    pier: "#dcdfd6", major: "#bdb9a9", railway: "#8d9189", boundaries: "#9a9f95",
+    roads_label_minor: "#5f665f", roads_label_minor_halo: "#ffffff",
+    roads_label_major: "#4c534d", roads_label_major_halo: "#ffffff",
+    ocean_label: "#2f6c86", state_label: "#6a726b", state_label_halo: "#ffffff",
+    country_label: "#4c534d", city_label: "#39413b", city_label_halo: "#ffffff",
+  };
 
   const state = {
     containerId: null,
@@ -440,10 +456,19 @@
       return;
     }
     if (view !== target || target.tilesKey !== basemap.url) return; // superseded meanwhile
-    target.tiles = window.protomapsL.leafletLayer({
+    const { leafletLayer, paintRules, labelRules, LineSymbolizer } = window.protomapsL;
+    // Footpaths, which a road map barely shows but a walker needs most.
+    const footpaths = {
+      dataLayer: "roads",
+      minzoom: 12,
+      filter: (_zoom, feature) => feature.props.kind === "path",
+      symbolizer: new LineSymbolizer({ color: "#8a4b1f", width: 1.2, dash: [5, 3] }),
+    };
+    target.tiles = leafletLayer({
       url: basemap.url,
-      flavor: "dark",
-      lang: "en",
+      paintRules: [...paintRules(FLAVOR), footpaths],
+      labelRules: labelRules(FLAVOR, "en"),
+      backgroundColor: FLAVOR.background,
       maxDataZoom: basemap.maxzoom,
       maxZoom: 19,
       attribution: basemap.attribution
@@ -517,7 +542,7 @@
 
   function addLine(latlngs, color, label) {
     const L = window.L;
-    const casing = { color: "#0b0f14", weight: 8, opacity: 0.85, interactive: false };
+    const casing = { color: "#ffffff", weight: 9, opacity: 0.95, interactive: false };
     L.polyline(latlngs, casing).addTo(view.routeLayer);
     const line = L.polyline(latlngs, { color, weight: 4, opacity: 1, className: "th-route-line" });
     if (label) line.bindTooltip(el("span", "", label), { sticky: true });
@@ -525,14 +550,17 @@
   }
 
   function addCheckpoints(checkpoints) {
+    const first = checkpoints[0];
     checkpoints.forEach((cp, i) => {
       if (!isLatLon(cp.lat, cp.lon)) return;
       const end = i === checkpoints.length - 1 && i > 0;
+      // On a loop the finish would cover the start.
+      if (end && window.L.latLng(cp).distanceTo(first) < LOOP_M) return;
       const rows = [`${formatDistance(cp.dist_m)} from start`];
       if (Number.isFinite(cp.ele)) rows.push(`Elevation ${Math.round(cp.ele)} m`);
       pinMarker([cp.lat, cp.lon], {
         glyph: i === 0 ? "S" : end ? "F" : "",
-        color: i === 0 ? "#34d399" : end ? ALERT_COLOR : "#e5e7eb",
+        color: i === 0 ? "#1f6b45" : end ? "#18221d" : "#ffffff",
         title: cp.name,
         className: "th-checkpoint",
         size: i === 0 || end ? 24 : 12,
@@ -639,7 +667,7 @@
       return;
     }
     const latlng = [hiker.lat, hiker.lon];
-    const color = hiker.off_route ? ALERT_COLOR : "#38bdf8";
+    const color = hiker.off_route ? ALERT_COLOR : HIKER_COLOR;
     if (hiker.accuracy_m > 0) {
       L.circle(latlng, {
         radius: hiker.accuracy_m,

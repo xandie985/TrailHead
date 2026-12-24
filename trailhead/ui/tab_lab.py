@@ -17,13 +17,13 @@ from trailhead.ui.tab_trek import bundled_routes
 STOP_S = 300
 SCENARIOS = {"Open sky": "nominal", "Forest or gorge": "poor"}
 
-INTRO = f"""### Why recorded hikes come out too long
-Each GPS fix is a few metres off, so adding up the steps between fixes counts the jitter as
-walking, even while you rest. This walks the first example route with **synthetic** GPS error and
-a {STOP_S // 60}-minute rest halfway, then cleans the track: implausible fixes are rejected, a
-Kalman filter and backward smoother estimate the path, and rests collapse to one point.
-
-The error is simulated, so this shows how the method behaves, not how accurate it is outdoors."""
+INTRO = f"""## Why recorded hikes come out too long
+Every GPS fix is a few metres off. Adding up the steps between fixes counts that jitter as walking,
+even while you rest. Here a hiker walks the example route with **simulated** GPS error and a
+{STOP_S // 60}-minute rest. The filter rejects impossible fixes, smooths the rest and collapses the
+stop."""
+CAVEAT = "The error is simulated: this shows how the method behaves, not its accuracy outdoors."
+TRUE_COLOR, RAW_COLOR, FILTERED_COLOR = "#18221d", "#d9826a", "#0b63ce"
 
 
 def run(scenario: str, seed: float) -> tuple[str, go.Figure]:
@@ -38,13 +38,26 @@ def run(scenario: str, seed: float) -> tuple[str, go.Figure]:
     true_m = track_distance_m(truth)
     rejected = Counter(reason for _, reason in result.rejected)
     detail = ", ".join(f"{count} by {reason}" for reason, count in rejected.most_common())
-    summary = render.stats(
+    summary = render.compare_bars(
         [
-            ("True distance", render.fmt_km(true_m)),
-            ("Raw GPS", _with_error(result.raw_distance_m, true_m)),
-            ("After filtering", _with_error(result.filtered_distance_m, true_m)),
-            (f"Fixes rejected ({detail or 'none'})", f"{len(result.rejected)} of {len(raw)}"),
+            ("True distance", true_m, render.fmt_km(true_m), TRUE_COLOR),
+            (
+                "Raw GPS",
+                result.raw_distance_m,
+                _with_error(result.raw_distance_m, true_m),
+                RAW_COLOR,
+            ),
+            (
+                "Filtered",
+                result.filtered_distance_m,
+                _with_error(result.filtered_distance_m, true_m),
+                FILTERED_COLOR,
+            ),
         ]
+    )
+    summary += (
+        f'<p class="th-muted">{len(result.rejected)} of {len(raw)} fixes rejected'
+        f"{f' ({detail})' if detail else ''}.</p>"
     )
     return summary, _figure(raw, result.points, truth)
 
@@ -57,9 +70,9 @@ def _figure(raw: list[Fix], filtered: list[Fix], truth: list[Fix]) -> go.Figure:
     projection = LocalProjection(truth[0].lat, truth[0].lon)
     fig = go.Figure()
     for name, fixes, color, width in (
-        ("Raw GPS", raw, "#f87171", 1),
-        ("Filtered", filtered, "#38bdf8", 2.5),
-        ("True path", truth, "#f3f4f6", 1.5),
+        ("Raw GPS", raw, RAW_COLOR, 1),
+        ("Filtered", filtered, FILTERED_COLOR, 3),
+        ("True path", truth, TRUE_COLOR, 1.5),
     ):
         xy = [projection.to_xy(f.lat, f.lon) for f in fixes]
         fig.add_scatter(
@@ -70,18 +83,25 @@ def _figure(raw: list[Fix], filtered: list[Fix], truth: list[Fix]) -> go.Figure:
             line={"color": color, "width": width},
             hoverinfo="skip",
         )
-    render.style_chart(fig, "metres east", "metres north", height=520)
+    render.style_chart(fig, "m", "m", height=480)
     fig.update_yaxes(scaleanchor="x")
     fig.update_layout(showlegend=True, legend={"orientation": "h", "y": 1.08})
     return fig
 
 
-def build() -> None:
+def build(tab: gr.Tab) -> None:
     gr.Markdown(INTRO)
-    with gr.Row():
-        scenario = gr.Radio(list(SCENARIOS), value="Forest or gorge", label="Signal")
-        seed = gr.Slider(1, 50, value=1, step=1, label="Random walk number")
-        go_button = gr.Button("Run", variant="primary")
-    summary = gr.HTML()
-    plot = gr.Plot(show_label=False)
-    go_button.click(run, [scenario, seed], [summary, plot])
+    with gr.Row(elem_classes="th-controls"):
+        scenario = gr.Radio(
+            list(SCENARIOS), value="Forest or gorge", show_label=False, container=False
+        )
+        again = gr.Button("Try another walk", min_width=150)
+    seed = gr.State(1)
+    summary = gr.HTML(padding=False)
+    plot = gr.Plot(show_label=False, elem_classes="th-chart")
+    gr.Markdown(CAVEAT, elem_classes="th-note")
+    outputs = [summary, plot]
+    # Runs when the tab is first opened, so nobody meets an empty chart.
+    tab.select(run, [scenario, seed], outputs)
+    scenario.change(run, [scenario, seed], outputs)
+    again.click(lambda n: n % 50 + 1, seed, seed).then(run, [scenario, seed], outputs)

@@ -17,7 +17,7 @@ from trailhead import config
 from trailhead.core.geo import LocalProjection, bearing_deg
 from trailhead.core.hud import HudState, compute_hud
 from trailhead.core.matching import RouteMatcher
-from trailhead.core.models import Route
+from trailhead.core.models import Route, TrackPoint
 from trailhead.core.offroute import (
     UNUSABLE_ACCURACY_FACTOR,
     OffRouteDetector,
@@ -190,6 +190,7 @@ class SimulatedHiker:
     navigator: Navigator
     t_s: float = 0.0
     detour_start_m: float | None = None
+    detour_bearing_deg: float = 0.0
 
     DETOUR_LENGTH_M: ClassVar[float] = 400.0
     DETOUR_OFFSET_M: ClassVar[float] = 120.0
@@ -204,7 +205,21 @@ class SimulatedHiker:
         return self.t_s >= self.navigator.timer.total_s
 
     def start_detour(self) -> None:
+        """Leave in the direction that ends up furthest from the route.
+
+        One steady direction: an offset beside the trail would swing with each of its bends.
+        """
         self.detour_start_m = self.dist_m
+        points = self.navigator.route.points
+        middle = self._point_at(self.dist_m + self.DETOUR_LENGTH_M / 2)
+        plane = LocalProjection(middle.lat, middle.lon)
+        xs, ys = np.array([plane.to_xy(p.lat, p.lon) for p in points]).T
+
+        def clearance(bearing: float) -> float:
+            x, y = _offset_xy(self.DETOUR_OFFSET_M, bearing)
+            return float(np.hypot(xs - x, ys - y).min())
+
+        self.detour_bearing_deg = max(range(0, 360, 15), key=clearance)
 
     def step(self, dt_s: float) -> NavUpdate:
         """Advance by dt_s of trail time and return the last navigation update.
@@ -227,6 +242,11 @@ class SimulatedHiker:
         timer = self.navigator.timer
         return float(np.interp(t_s, timer.cumulative_s, timer.dist_m))
 
+    def _point_at(self, dist_m: float) -> TrackPoint:
+        points = self.navigator.route.points
+        index = int(np.searchsorted(self.navigator.timer.dist_m, dist_m))
+        return points[min(max(index, 1), len(points) - 1)]
+
     def _position(self, dist_m: float) -> tuple[float, float, float | None, float]:
         points = self.navigator.route.points
         index = int(np.searchsorted(self.navigator.timer.dist_m, dist_m))
@@ -239,10 +259,8 @@ class SimulatedHiker:
         heading = bearing_deg(a.lat, a.lon, b.lat, b.lon)
         offset = self._detour_offset(dist_m)
         if offset:
-            side = math.radians(heading + 90)
-            lat, lon = LocalProjection(lat, lon).to_latlon(
-                offset * math.sin(side), offset * math.cos(side)
-            )
+            x, y = _offset_xy(offset, self.detour_bearing_deg)
+            lat, lon = LocalProjection(lat, lon).to_latlon(x, y)
         ele = a.ele + f * (b.ele - a.ele) if self.navigator.route.has_elevation else None
         return lat, lon, ele, heading
 
@@ -255,6 +273,11 @@ class SimulatedHiker:
                 self.detour_start_m = None
             return 0.0
         return self.DETOUR_OFFSET_M * math.sin(math.pi * along / self.DETOUR_LENGTH_M)
+
+
+def _offset_xy(distance_m: float, bearing_deg: float) -> tuple[float, float]:
+    angle = math.radians(bearing_deg)
+    return distance_m * math.sin(angle), distance_m * math.cos(angle)
 
 
 def _at_pace(hud: HudState, scale: float) -> HudState:
