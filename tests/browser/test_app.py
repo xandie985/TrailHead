@@ -62,12 +62,37 @@ def visitor(browser, app_url):
 
 def test_wrong_turn_raises_an_alert_and_clears(visitor):
     page = visitor()
-    page.get_by_role("button", name="Simulate").click()
-    page.get_by_text("Progress", exact=True).wait_for()
+    page.get_by_role("button", name="Start walk").click()
+    page.get_by_text("Remaining", exact=True).wait_for()
     page.get_by_role("button", name="Take a wrong turn").click()
     alerts = page.locator("#nav-alerts")
     alerts.get_by_text("Off route").wait_for(timeout=15_000)
     alerts.get_by_text("Off route").wait_for(state="hidden", timeout=20_000)
+
+
+def test_wrong_turn_also_starts_the_walk(visitor):
+    page = visitor()
+    page.get_by_role("button", name="Take a wrong turn").click()
+    page.locator("#nav-alerts").get_by_text("Off route").wait_for(timeout=15_000)
+    assert not page.get_by_role("button", name="Start walk").is_visible()
+
+
+@pytest.mark.parametrize("width", [360, 412])
+def test_phone_shows_every_tab_and_fits(visitor, width):
+    page = visitor()
+    page.set_viewport_size({"width": width, "height": 800})
+    for name in ("Plan", "First aid", "Journal", "GPS lab", "Walk"):
+        page.get_by_role("tab", name=name).click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # The first action must not need scrolling.
+    box = page.get_by_role("button", name="Start walk").bounding_box()
+    assert box["y"] + box["height"] < 800
+
+
+def test_gps_lab_has_a_result_when_opened(visitor):
+    page = visitor()
+    page.get_by_role("tab", name="GPS lab").click()
+    page.locator(".th-compare").wait_for()
 
 
 def test_journal_entries_are_private_to_a_visitor(visitor):
@@ -110,18 +135,19 @@ def test_device_gps_moves_the_hiker(browser, app_url):
     page.goto(app_url)
     page.locator("#trailhead-map path.leaflet-interactive").first.wait_for(state="attached")
     page.get_by_label("Use this device's GPS instead").click()
-    page.get_by_text("Progress", exact=True).wait_for()
+    page.get_by_text("Remaining", exact=True).wait_for()
     # Taking over from GPS works on the first click.
-    page.get_by_role("button", name="Simulate").click()
+    page.get_by_role("button", name="Start walk").click()
     page.wait_for_function(
-        "() => !document.querySelector('.th-stats').innerText.startsWith('0 %')", timeout=20_000
+        "() => !document.querySelector('.th-trip__state').innerText.startsWith('0 %')",
+        timeout=20_000,
     )
     context.close()
 
 
 def start_walk(page):
-    page.get_by_role("button", name="Simulate").click()
-    page.get_by_text("Progress", exact=True).wait_for()
+    page.get_by_role("button", name="Start walk").click()
+    page.get_by_text("Remaining", exact=True).wait_for()
 
 
 def test_marked_place_appears_on_the_map(visitor):
@@ -143,11 +169,12 @@ def test_pause_stops_the_walk_every_time(visitor):
     stats = page.locator(".th-stats").first
     for _ in range(6):
         page.get_by_role("button", name="Pause").click()
+        page.get_by_role("button", name="Continue").wait_for()
         page.wait_for_timeout(700)  # lets a tick that was already running finish
         paused = stats.inner_text()
         page.wait_for_timeout(1200)
         assert stats.inner_text() == paused
-        page.get_by_role("button", name="Simulate").click()
+        page.get_by_role("button", name="Continue").click()
         page.wait_for_timeout(600)
 
 
@@ -156,7 +183,7 @@ def test_reset_removes_the_hiker(visitor):
     start_walk(page)
     page.locator(".th-hiker").first.wait_for(state="attached")
     page.get_by_role("button", name="Pause").click()
-    page.get_by_role("button", name="Reset", exact=True).click()
+    page.get_by_role("button", name="Restart").click()
     page.locator(".th-hiker").first.wait_for(state="detached")
 
 
@@ -168,7 +195,7 @@ def test_journal_download_holds_the_latest_entry(visitor):
         page.get_by_role("button", name="Save entry").click()
         page.get_by_text(note).wait_for()
         with page.expect_download() as download:
-            page.get_by_role("button", name="Download my data").click()
+            page.get_by_role("button", name="Download", exact=True).click()
         assert note in Path(download.value.path()).read_text()
 
 

@@ -12,7 +12,7 @@
       3.0,
       0.2
     ],
-    "shipped": [
+    "as shipped": [
       3.5,
       0.1
     ]
@@ -97,6 +97,33 @@
         "value": 0.0,
         "ci95_low": 0.0,
         "ci95_high": 0.0
+      }
+    },
+    "as shipped": {
+      "recall@1": {
+        "value": 0.71875,
+        "ci95_low": 0.609375,
+        "ci95_high": 0.828125
+      },
+      "recall@3": {
+        "value": 0.75,
+        "ci95_low": 0.640625,
+        "ci95_high": 0.84375
+      },
+      "mrr": {
+        "value": 0.7317708333333334,
+        "ci95_low": 0.6223958333333334,
+        "ci95_high": 0.8333333333333334
+      },
+      "wrong_top_section": {
+        "value": 0.03125,
+        "ci95_low": 0.0,
+        "ci95_high": 0.078125
+      },
+      "false_answer_rate": {
+        "value": 0.0625,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1875
       }
     }
   }

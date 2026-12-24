@@ -34,7 +34,7 @@ This repository holds the Python showcase. An offline-first Android and web app 
 | Progress jumps around on loops | Matches position to route segments and uses where you were a moment ago. |
 | Multi-day planning is manual | Splits a route into balanced days that end at huts or campsites, and lists water, ways out and long dry stretches. |
 | Arrival times ignore you | Starts from slope-aware walking models, then adapts to your observed pace. |
-| Unsure what works without signal | A readiness panel checks each item, and says "missing" when it is. |
+| Unsure what works without signal | A readiness panel checks each item, and says "missing" when it is. See the **Plan** tab. |
 | Chatbots invent medical advice | Quotes a sourced first-aid guide word for word, and declines when nothing matches. |
 
 ## Results
@@ -45,14 +45,14 @@ This repository holds the Python showcase. An offline-first Android and web app 
 | Mean progress error on a loop | 208 m | 7 m |
 | False off-route alarms per walk, open sky / poor signal | 18.6 / 72.5 (plain threshold) | 0 / 1.4 |
 | Change in total ascent when the same route is sampled differently | 9.0 % | 1.3 % |
-| First-aid question answered with the wrong section | 47 % | 5 % |
+| First-aid question answered with the wrong section | 47 % | 3 % |
 | Off-topic question answered anyway | 88 % | 6 % |
 
 **How to read these.** GPS noise is simulated over one real route, and the first-aid test questions were written for this project, not collected from users. The numbers compare methods; they do not predict accuracy outdoors. The new first-aid search declines about a quarter of valid questions instead of guessing. [docs/RESEARCH.md](docs/RESEARCH.md) has the full tables, and `benchmarks/` reproduces them.
 
 ## Research behind it
 
-[docs/RESEARCH.md](docs/RESEARCH.md) covers 51 papers, articles and technical documents: what each one found, which ideas are implemented, what I changed, and what is left. The main ones in the code:
+[docs/RESEARCH.md](docs/RESEARCH.md) covers 57 papers, articles and technical documents: what each one found, which ideas are implemented, what I changed, and what is left. The main ones in the code:
 
 - **Map matching:** the cost terms of Newson & Krumm (2009), reduced to one known route
 - **GPS filtering:** Kalman (1960) with a Rauch–Tung–Striebel smoother, motivated by Ranacher et al. (2016) on why GPS overstates distance

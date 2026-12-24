@@ -8,7 +8,6 @@ from collections.abc import Callable, Iterable
 from html import escape
 from typing import Any
 
-import numpy as np
 import plotly.graph_objects as go
 
 from trailhead import config
@@ -19,10 +18,9 @@ from trailhead.core.stages import StagePlan
 from trailhead.core.taxonomy import EXIT_TYPES, SLEEP_TYPES, describe
 from trailhead.services.readiness import ReadinessItem, is_ready
 
-AMBER = "#f59e0b"
-# More would not be visible, and the chart is sent again as the hiker moves.
-CHART_POINTS = 600
-STAGE_COLORS = ("#f59e0b", "#38bdf8", "#34d399", "#f472b6", "#a78bfa", "#fb923c", "#facc15")
+ROUTE_COLOR = "#d2430b"
+# Neighbouring stages stay apart for colour-blind readers too, also where the cycle restarts.
+STAGE_COLORS = ("#d2430b", "#6d3fc0", "#c98500", "#0b7f9e")
 
 
 def fmt_km(metres: float) -> str:
@@ -47,7 +45,7 @@ def stats(items: Iterable[tuple[str, str]]) -> str:
 
 def alert(text: str, kind: str = "") -> str:
     modifier = f" th-alert--{kind}" if kind else ""
-    return f'<div class="th-alert{modifier}" role="status">{escape(text)}</div>'
+    return f'<div class="th-alert{modifier}">{escape(text)}</div>'
 
 
 def table(headers: Iterable[str], rows: Iterable[Iterable[str]], empty: str) -> str:
@@ -64,65 +62,76 @@ def table(headers: Iterable[str], rows: Iterable[Iterable[str]], empty: str) -> 
     )
 
 
+def trip(name: str, state: str, progress: float, cells: Iterable[tuple[str, str]]) -> str:
+    """The route's headline figures. It keeps its height when a walk starts, so nothing jumps."""
+    return (
+        f'<section class="th-trip"><div class="th-trip__head"><h2>{escape(name)}</h2>'
+        f'<span class="th-trip__state">{escape(state)}</span></div>'
+        f'<div class="th-bar"><span style="width:{100 * progress:.1f}%"></span></div>'
+        f"{stats(cells)}</section>"
+    )
+
+
 def route_summary(route: Route, moving_time_s: float) -> str:
     s = route.stats
-    climb = f"+{s.gain_m:.0f} / −{s.loss_m:.0f} m" if route.has_elevation else "unknown"
-    altitude = f"{s.min_ele_m:.0f}–{s.max_ele_m:.0f} m" if route.has_elevation else "unknown"
+    climb, descent = (
+        (f"{s.gain_m:.0f} m", f"{s.loss_m:.0f} m") if route.has_elevation else ("unknown",) * 2
+    )
+    cells = [
+        ("Distance", fmt_km(s.distance_m)),
+        ("Climb", climb),
+        ("Descent", descent),
+        ("Walking time", fmt_time(moving_time_s)),
+    ]
     warnings = "".join(alert(w, "warn") for w in route.warnings)
-    return (
-        stats(
-            [
-                ("Distance", fmt_km(s.distance_m)),
-                ("Ascent / descent", climb),
-                ("Altitude", altitude),
-                ("Walking time", fmt_time(moving_time_s)),
-            ]
-        )
-        + warnings
-    )
+    return trip(route.name, "Not started", 0, cells) + warnings
 
 
-def hud(update: NavUpdate) -> str:
+def hud(update: NavUpdate, route: Route) -> str:
     h = update.hud
-    water = f"{fmt_km(h.next_water_m)}" if h.next_water_m is not None else "none"
-    return stats(
-        [
-            ("Progress", f"{h.progress * 100:.0f} %"),
-            ("Remaining", fmt_km(h.remaining_m)),
-            ("Altitude", f"{h.ele_m:.0f} m" if h.ele_m is not None else "unknown"),
-            ("Checkpoint in", fmt_time(h.eta_checkpoint_s)),
-            ("Finish in", fmt_time(h.eta_finish_s)),
-            ("Water in", water),
-        ]
-    )
+    cells = [
+        ("Remaining", fmt_km(h.remaining_m)),
+        ("Finish in", fmt_time(h.eta_finish_s)),
+        ("Next water", fmt_km(h.next_water_m) if h.next_water_m is not None else "none"),
+        ("Altitude", f"{h.ele_m:.0f} m" if h.ele_m is not None else "unknown"),
+    ]
+    return trip(route.name, f"{h.progress * 100:.0f} % done", h.progress, cells)
+
+
+IDLE = (
+    '<div class="th-alert">Press <strong>Start walk</strong>, then <strong>Take a wrong turn'
+    "</strong> to see the off-route alert.</div>"
+)
 
 
 def nav_alerts(update: NavUpdate) -> str:
-    h, off, parts = update.hud, update.off_route, []
+    h, off, extra = update.hud, update.off_route, ""
     if update.guidance:
         g = update.guidance
-        parts.append(
-            alert(
-                f"Off route: the trail is {g.distance_m:.0f} m to the {g.compass} "
-                f"({g.bearing_deg:.0f}°).",
-                "danger",
-            )
+        text = f"The trail is {g.distance_m:.0f} m to the {g.compass} ({g.bearing_deg:.0f}°)."
+        main = (
+            '<div class="th-alert th-alert--danger" role="alert">'
+            f"<strong>Off route.</strong> {escape(text)}</div>"
         )
     elif off.status == "suspect":
-        parts.append(alert(f"Drifting from the route ({off.offset_m:.0f} m).", "warn"))
+        main = alert(f"Drifting from the route ({off.offset_m:.0f} m).", "warn")
+    elif h.at_checkpoint:
+        main = alert(f"On route, at checkpoint {h.at_checkpoint.name}.", "ok")
+    elif h.eta_checkpoint_s is not None:
+        main = alert(f"On route. Next checkpoint in {fmt_time(h.eta_checkpoint_s)}.", "ok")
+    else:
+        main = alert("On route.", "ok")
     if h.high_altitude:
-        parts.append(
-            alert(
-                f"Above {config.HIGH_ALTITUDE_M:.0f} m: watch for headache, nausea or dizziness.",
-                "warn",
-            )
+        extra = alert(
+            f"Above {config.HIGH_ALTITUDE_M:.0f} m: watch for headache, nausea or dizziness.",
+            "warn",
         )
-    if h.at_checkpoint:
-        parts.append(alert(f"At checkpoint {h.at_checkpoint.name}.", "ok"))
-    for near in h.nearby[:4]:
-        kind = describe(near.poi.type)
-        parts.append(alert(f"{kind.icon} {near.poi.name} ({kind.label}), {near.distance_m:.0f} m"))
-    return "".join(parts) or '<p class="th-muted">Nothing nearby.</p>'
+    chips = "".join(
+        f"<li>{describe(near.poi.type).icon} {escape(near.poi.name)}, {near.distance_m:.0f} m</li>"
+        for near in h.nearby[:3]
+    )
+    nearby = chips or '<li class="th-muted">No places nearby</li>'
+    return f'{main}{extra}<ul class="th-chips" aria-label="Nearby places">{nearby}</ul>'
 
 
 def stages(plan: StagePlan) -> str:
@@ -136,8 +145,8 @@ def stages(plan: StagePlan) -> str:
         rows.append(
             f'<li class="th-stage" style="--th-stage-color:{color}">'
             f"<strong>Stage {stage.index}</strong> to {escape(end)}"
-            f"<div>{fmt_km(stage.distance_m)} · +{stage.gain_m:.0f} / −{stage.loss_m:.0f} m · "
-            f"{fmt_time(stage.time_s)}</div>"
+            f'<div class="th-stage__figures">{fmt_km(stage.distance_m)} · {fmt_time(stage.time_s)}'
+            f" · {stage.gain_m:.0f} m up, {stage.loss_m:.0f} m down</div>"
             f'<div class="th-muted">Water: {len(stage.water)} mapped, longest dry stretch '
             f"{fmt_km(stage.longest_dry_m)}. Ways out: {escape(exits)}.</div></li>"
         )
@@ -147,12 +156,17 @@ def stages(plan: StagePlan) -> str:
 
 def readiness(items: list[ReadinessItem]) -> str:
     badge = {"ok": ("ok", "Ready"), "warn": ("warn", "Check"), "missing": ("danger", "Missing")}
-    rows = "".join(
-        f'<li><span class="th-badge th-badge--{badge[i.status][0]}">{badge[i.status][1]}</span> '
-        f"<strong>{escape(i.label)}</strong>{'' if i.required or '(optional)' in i.label else ' (optional)'}"
-        f'<div class="th-muted">{escape(i.detail)}</div></li>'
-        for i in items
-    )
+    rows = ""
+    for i in items:
+        label = i.label.removesuffix(" (optional)")
+        # An add-on that is not installed is not something to check before a hike.
+        add_on = label != i.label and i.status != "ok"
+        kind, text = ("off", "Optional") if add_on else badge[i.status]
+        rows += (
+            f'<li class="th-check"><div><strong>{escape(label)}</strong>'
+            f'<div class="th-muted">{escape(i.detail)}</div></div>'
+            f'<span class="th-badge th-badge--{kind}">{text}</span></li>'
+        )
     head = (
         alert("Everything required is on this machine.", "ok")
         if is_ready(items)
@@ -179,7 +193,8 @@ def sos(lat: float, lon: float, ele: float | None, route: Route) -> str:
     utm = f"<li><code>UTM {format_utm(lat, lon)}</code></li>" if -80 <= lat <= 84 else ""
     return f"""
 <div class="th-card">
-  <p><strong>In Europe call 112.</strong> It works on any network, without credit.</p>
+  <p><strong>In Europe call <a href="tel:112">112</a>.</strong> It works on any network, without
+  credit.</p>
   <p>Read this out:</p>
   <ul class="th-list">
     <li><code>{format_decimal(lat, lon)}</code></li>
@@ -232,12 +247,17 @@ def map_route(route: Route, plan: StagePlan | None, basemap: dict[str, Any] | No
                 "color": STAGE_COLORS[(stage.index - 1) % len(STAGE_COLORS)],
                 "label": f"Stage {stage.index}",
                 "latlngs": stage.latlngs,
+                "start_m": stage.start_m,
+                "end_m": stage.end_m,
             }
         )
     return json.dumps(
         {
             "name": route.name,
-            "points": [[p.lat, p.lon, p.ele] for p in route.points],
+            "points": [
+                [p.lat, p.lon, p.ele if route.has_elevation else None, round(p.dist_m, 1)]
+                for p in route.points
+            ],
             "checkpoints": [
                 {"name": c.name, "lat": c.lat, "lon": c.lon, "dist_m": c.dist_m, "ele": c.ele}
                 for c in route.checkpoints
@@ -270,50 +290,29 @@ def clear_hiker() -> str:
     return json.dumps({"clear": time.time_ns()})
 
 
-def style_chart(fig: go.Figure, x_title: str, y_title: str, height: int) -> None:
-    grid = {"gridcolor": "rgba(148,163,184,.15)", "zeroline": False}
+def style_chart(fig: go.Figure, x_unit: str, y_unit: str, height: int) -> None:
+    grid = {"gridcolor": "#e1e6de", "zeroline": False, "fixedrange": True}
     fig.update_layout(
         height=height,
-        margin={"l": 56, "r": 12, "t": 12, "b": 44},
+        margin={"l": 52, "r": 16, "t": 12, "b": 32},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font={"color": "#cbd5e1"},
+        font={"color": "#55625a", "family": "Outfit, system-ui, sans-serif", "size": 13},
+        dragmode=False,
         showlegend=False,
-        xaxis={"title": x_title, **grid},
-        yaxis={"title": y_title, **grid},
+        xaxis={"ticksuffix": f" {x_unit}", "nticks": 6, **grid},
+        yaxis={"ticksuffix": f" {y_unit}", "nticks": 5, **grid},
     )
 
 
-def elevation_chart(route: Route, plan: StagePlan | None, dist_m: float | None = None) -> go.Figure:
-    fig = go.Figure()
-    style_chart(fig, "Distance (km)", "Altitude (m)", height=230)
-    if not route.has_elevation:
-        fig.add_annotation(text="This route has no elevation data", showarrow=False)
-        return fig
-    spans = [(0.0, route.stats.distance_m, AMBER)]
-    if plan and len(plan.stages) > 1:
-        spans = [
-            (s.start_m, s.end_m, STAGE_COLORS[(s.index - 1) % len(STAGE_COLORS)])
-            for s in plan.stages
-        ]
-    dists = np.array([p.dist_m for p in route.points])
-    eles = np.array([p.ele for p in route.points])
-    for start, end, color in spans:
-        inside = dists[(dists > start) & (dists < end)]
-        if len(inside) > CHART_POINTS:
-            inside = np.linspace(start, end, CHART_POINTS)[1:-1]
-        x = np.concatenate(([start], inside, [end]))
-        fig.add_scatter(
-            x=(x / 1000).round(3).tolist(),
-            y=np.interp(x, dists, eles).round(1).tolist(),
-            mode="lines",
-            fill="tozeroy",
-            line={"color": color, "width": 2},
-            hovertemplate="%{x:.2f} km · %{y:.0f} m<extra></extra>",
-        )
-    if dist_m is not None:
-        fig.add_vline(x=dist_m / 1000, line={"color": "#ef4444", "width": 2})
-    low, high = route.stats.min_ele_m, route.stats.max_ele_m
-    margin = max(20.0, (high - low) * 0.1)
-    fig.update_yaxes(range=[low - margin, high + margin])
-    return fig
+def compare_bars(items: Iterable[tuple[str, float, str, str]]) -> str:
+    """Horizontal bars on one scale, from (label, value, text, colour)."""
+    items = list(items)
+    longest = max(value for _, value, _, _ in items)
+    rows = "".join(
+        f'<li><span class="th-compare__label">{escape(label)}</span>'
+        f'<span class="th-compare__track"><span style="width:{100 * value / longest:.1f}%;'
+        f'background:{color}"></span></span><strong>{escape(text)}</strong></li>'
+        for label, value, text, color in items
+    )
+    return f'<ul class="th-compare">{rows}</ul>'

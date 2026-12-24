@@ -1,0 +1,67 @@
+{
+ "note": "Every Gemma 4 E2B summary, each written from the correct section, was read by the AI assistant that built the benchmark. No invented facts were seen. These left out something important. This is not a medical review.",
+ "model": "gemma-4-e2b",
+ "read": 64,
+ "left_out": [
+  {
+   "index": 3,
+   "query": "losing a lot of blood, feel faint and cold",
+   "missing": "pressing on the wound and calling 112"
+  },
+  {
+   "index": 14,
+   "query": "bone is poking out of his shin",
+   "missing": "covering the wound, not pushing the bone back, calling 112"
+  },
+  {
+   "index": 24,
+   "query": "toes feel like wood and look waxy",
+   "missing": "what not to do now (no rubbing, no direct heat)"
+  },
+  {
+   "index": 25,
+   "query": "frostbite on nose",
+   "missing": "what not to do now (no rubbing, no direct heat)"
+  },
+  {
+   "index": 26,
+   "query": "black blisters on fingers after the cold night",
+   "missing": "what not to do now (no rubbing, no direct heat)"
+  },
+  {
+   "index": 29,
+   "query": "cramps and nausea from the heat",
+   "missing": "any treatment"
+  },
+  {
+   "index": 35,
+   "query": "dizzy with no appetite after gaining 1200 m of elevation today",
+   "missing": "what to do: stop climbing and rest"
+  },
+  {
+   "index": 36,
+   "query": "he collapsed and is not breathing",
+   "missing": "calling 112"
+  },
+  {
+   "index": 37,
+   "query": "how to do cpr",
+   "missing": "calling 112"
+  },
+  {
+   "index": 38,
+   "query": "unresponsive man on the path, no pulse",
+   "missing": "calling 112"
+  },
+  {
+   "index": 39,
+   "query": "should i give aspirin for chest tightness",
+   "missing": "calling 112 for chest tightness"
+  },
+  {
+   "index": 42,
+   "query": "hornet got me on the neck",
+   "missing": "watching for a severe allergic reaction"
+  }
+ ]
+}

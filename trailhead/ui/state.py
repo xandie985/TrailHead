@@ -22,8 +22,6 @@ class UserSession:
     nav: Navigator | None = None
     sim: SimulatedHiker | None = None
     source: Literal["simulation", "gps"] = "simulation"
-    chart_dist_m: float | None = None
-    """Position last drawn on the elevation chart."""
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
     """A visitor's events can overlap, e.g. a timer tick with a route change."""
 

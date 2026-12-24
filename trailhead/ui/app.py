@@ -16,20 +16,28 @@ from trailhead.ui.guard import RequestGuard
 from trailhead.ui.state import UserSession
 
 REPO_URL = "https://github.com/xandie985/TrailHead"
+LOGO = """<svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+<path d="M4 38 18 13l7 10 5-7 14 22Z" fill="#eef0e8"/>
+<path d="M23 38c9-5-7-8 0-12.5S21 20 18 13" fill="none" stroke="#e2571c" stroke-width="2.6"
+ stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#ffb020"/></svg>"""
 HEADER = f"""
 <header class="th-header">
-  <h1>Trailhead</h1>
-  <p>Plan a hike, walk it with live guidance, and look up first aid. Everything is
-  computed by this app: no accounts and no cloud AI.</p>
-  <nav><a href="{REPO_URL}">Source</a> ·
-  <a href="{REPO_URL}/blob/main/docs/RESEARCH.md">Research behind it</a> · v{__version__}</nav>
+  <div class="th-brand">{LOGO}<div><h1>Trailhead</h1>
+  <p>Trail guidance that works without a signal</p></div></div>
+  <nav aria-label="Project">
+    <a href="{REPO_URL}/tree/main/app">Android app</a>
+    <a href="{REPO_URL}/blob/main/docs/RESEARCH.md">Research</a>
+    <a href="{REPO_URL}">Source code</a>
+  </nav>
 </header>"""
 
 
-FOOTER = """
-<footer class="th-note">Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap
-contributors</a>. Heights by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).
-Not a safety device: carry a map and know how to call for help.</footer>"""
+FOOTER = f"""
+<footer class="th-footer">
+  <p><strong>Not a safety device.</strong> Carry a map and know how to call for help.</p>
+  <p>Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+  Heights by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Version {__version__}.</p>
+</footer>"""
 
 
 def _head() -> str:
@@ -50,17 +58,16 @@ def build_blocks() -> gr.Blocks:
     with gr.Blocks(title="Trailhead", analytics_enabled=False) as blocks:
         # Built per visitor on load: a default instance here would be a shared template.
         session = gr.State(None)
-        gr.HTML(HEADER)
+        gr.HTML(HEADER, padding=False)
         with gr.Tabs():
-            with gr.Tab("Map & route"):
-                trek = tab_trek.build(session)
+            trek = tab_trek.build(session)
             with gr.Tab("First aid"):
                 tab_first_aid.build()
             with gr.Tab("Journal"):
                 tab_journal.build(session)
-            with gr.Tab("GPS lab"):
-                tab_lab.build()
-        gr.HTML(FOOTER)
+            with gr.Tab("GPS lab") as lab:
+                tab_lab.build(lab)
+        gr.HTML(FOOTER, padding=False)
         fn, inputs, outputs = trek["load"]
         blocks.load(UserSession, None, session).then(fn, inputs, outputs)
         blocks.load(None, None, None, js=tab_trek.INIT_JS)

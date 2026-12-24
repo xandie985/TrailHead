@@ -16,7 +16,9 @@ def _loop(n: int = 120) -> list[list[float]]:
         r = 0.018 + 0.004 * math.sin(3 * a)
         lat = CENTRE[0] + r * math.sin(a)
         lon = CENTRE[1] + 1.4 * r * math.cos(a)
-        points.append([round(lat, 6), round(lon, 6), 600 + 300 * math.sin(a)])
+        points.append(
+            [round(lat, 6), round(lon, 6), 600 + 300 * math.sin(a), 13900.0 * i / (n - 1)]
+        )
     return points
 
 
@@ -53,6 +55,8 @@ def route_payload(name: str = "Sample loop", basemap: dict[str, Any] | None = No
             "color": color,
             "latlngs": [p[:2] for p in points[a : b + 1]],
             "label": f"Stage {i + 1}",
+            "start_m": points[a][3],
+            "end_m": points[b][3],
         }
         for i, (color, a, b) in enumerate((("#f59e0b", 0, 60), ("#22d3ee", 60, 119)))
     ]

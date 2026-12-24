@@ -16,8 +16,8 @@ from typing import Any
 
 log = logging.getLogger(__name__)
 
-DEFAULT_REPO = "bartowski/gemma-1.1-2b-it-GGUF"
-DEFAULT_FILE = "gemma-1.1-2b-it-Q4_K_M.gguf"
+DEFAULT_REPO = "google/gemma-4-E2B-it-qat-q4_0-gguf"
+DEFAULT_FILE = "gemma-4-E2B_q4_0-it.gguf"
 
 Message = dict[str, str]
 

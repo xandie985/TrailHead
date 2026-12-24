@@ -54,6 +54,19 @@ def test_wrong_turn_is_reported_at_any_playback_speed(trento_route, dt_s):
     assert "You are back on the route." in cues
 
 
+@pytest.mark.parametrize("start_s", [0, 600, 1500, 2700, 4500])
+def test_wrong_turn_stays_off_the_route_until_the_hiker_returns(trento_route, start_s):
+    """Also on this loop, where the start and the way back lie side by side."""
+    sim = SimulatedHiker(Navigator(trento_route))
+    if start_s:
+        sim.step(start_s)
+    sim.start_detour()
+    off = [sim.step(30).off_route.status == "off_route" for _ in range(40)]
+    first, last = off.index(True), len(off) - 1 - off[::-1].index(True)
+    assert last - first >= 5
+    assert all(off[first : last + 1])
+
+
 def test_guidance_points_back_to_the_trail(trento_route):
     sim = SimulatedHiker(Navigator(trento_route))
     sim.step(900)

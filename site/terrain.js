@@ -1,0 +1,19 @@
+// Real terrain drawn as ridgelines, back to front, so hills hide what is behind.
+{const $=i=>document.getElementById(i),cv=$('land'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let yaw=.5,at=62,W,H,drag=null,spin=!still,seen=false,on=false;const lo=Math.min(...DEM),hi=Math.max(...DEM),T=TRAIL.length-1;
+const z=(x,y)=>{const u=Math.min(N-1.001,Math.max(0,(x+1)/2*(N-1))),v=Math.min(N-1.001,Math.max(0,(y+1)/2*(N-1))),i=u|0,j=v|0,a=u-i,b=v-j,k=j*N+i;return DEM[k]*(1-a)*(1-b)+DEM[k+1]*a*(1-b)+DEM[k+N]*(1-a)*b+DEM[k+N+1]*a*b};
+const BANDS=['#ffd800','#ffaf00','#ff8205','#fa500f','#e8300a'];const paint=()=>{const S=Math.min(W*.49,H*.74),cx=W/2,cy=H*.49,co=Math.cos(yaw),si=Math.sin(yaw),up=S*.62,X=u=>cx+u*S,Y=(v,h)=>cy+v*S*.5-(h-lo)/(hi-lo)*up+up*.32;c.clearRect(0,0,W,H);
+const st=getComputedStyle(cv),bg=st.getPropertyValue('--bg').trim(),ROW=62,COL=130;const seg=[];for(let i=0;i<T;i++){const a=TRAIL[i],b=TRAIL[i+1],p=q=>[q[0]*co+q[1]*si,-q[0]*si+q[1]*co,z(q[0],q[1])];const A=p(a),B=p(b);seg.push([A,B,(A[1]+B[1])/2,i])}seg.sort((a,b)=>a[2]-b[2]);let s=0;
+const me=seg.find(q=>q[3]===Math.min(T-1,at));
+for(let r=0;r<=ROW;r++){const v=-1+2*r/ROW,w=Math.sqrt(Math.max(0,.995-v*v));if(w>.03){c.beginPath();for(let k=0;k<=COL;k++){const u=-w+2*w*k/COL,h=z(u*co-v*si,u*si+v*co);k?c.lineTo(X(u),Y(v,h)):c.moveTo(X(u),Y(v,h))}c.strokeStyle=BANDS[Math.min(4,Math.floor(r/ROW*5))];c.lineWidth=1.1;c.save();c.stroke();c.lineTo(X(w),H);c.lineTo(X(-w),H);c.closePath();c.fillStyle=bg;c.globalCompositeOperation='source-over';c.fill();c.restore();c.beginPath();for(let k=0;k<=COL;k++){const u=-w+2*w*k/COL,h=z(u*co-v*si,u*si+v*co);k?c.lineTo(X(u),Y(v,h)):c.moveTo(X(u),Y(v,h))}c.stroke()}
+const lim=-1+2*(r+1)/ROW;while(s<seg.length&&seg[s][2]<lim){const[A,B,,i]=seg[s++];c.beginPath();c.moveTo(X(A[0]),Y(A[1],A[2]+8));c.lineTo(X(B[0]),Y(B[1],B[2]+8));c.strokeStyle=i<at?'#fffaeb':'#8fb4ff';c.lineWidth=i<at?5:3.5;c.lineCap='round';c.stroke()}}
+const m=me[0],x=X(m[0]),y=Y(m[1],m[2]+8);c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-54);c.stroke();c.fillStyle='#fffaeb';c.fillRect(x-9,y-9,18,18);c.fillStyle='#2b59c3';c.fillRect(x-6,y-6,12,12);c.font='24px "Jersey 15",monospace';const l=`${R.ele[at]} m`,tw=c.measureText(l).width;const bx=Math.min(W-tw-22,Math.max(2,x-tw/2-10));c.fillStyle='#fff';c.fillRect(bx,y-82,tw+20,28);c.fillStyle='#17130e';c.fillText(l,bx+10,y-62)};
+const go=v=>{at=Math.min(T,Math.max(0,Math.round(v)));const t=R.t[at];$('rk').textContent=(R.km*at/T).toFixed(1)+' km';$('rt').textContent=t<60?t+' min':Math.floor(t/60)+' h '+t%60+' min';paint()};
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);paint()};
+const start=()=>{if(spin&&seen&&!on){on=true;requestAnimationFrame(run)}},lab=()=>{$('turn').textContent=spin?'Stop turning':'Turn'},stop=()=>{spin=false;lab()};
+$('turn').addEventListener('click',()=>{spin=!spin;lab();start()});
+$('walk').addEventListener('input',e=>go(+e.target.value));
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,yaw];stop();cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag){yaw=drag[1]-(e.clientX-drag[0])/220;paint()}});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(k){e.preventDefault();stop();yaw+=k;paint()}});
+let last=0;const run=t=>{if(!spin||!seen){on=false;return}if(t-last>40){last=t;yaw+=.0035;paint()}requestAnimationFrame(run)};const io=new IntersectionObserver(v=>{seen=v[0].isIntersecting;start()});io.observe(cv);
+const ro=new ResizeObserver(size);ro.observe(cv);size();go(62);lab();document.fonts.ready.then(paint)}
