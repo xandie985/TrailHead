@@ -1,6 +1,6 @@
 # Trailhead project report
 
-State of the code on 2026-12-24, version 0.3.1. For the reasoning and measurements behind the algorithms see [RESEARCH.md](RESEARCH.md); for future work see [ROADMAP.md](ROADMAP.md).
+State of the code on 2026-12-24, version 0.3.2. For the reasoning and measurements behind the algorithms see [RESEARCH.md](RESEARCH.md); for future work see [ROADMAP.md](ROADMAP.md).
 
 ## Status
 
@@ -14,7 +14,7 @@ State of the code on 2026-12-24, version 0.3.1. For the reasoning and measuremen
 | Local language model, speech recognition | Built, optional, **never run with the real models here** | Tests with stand-ins |
 | Offline basemap | Works for the example route (2.9 MB); other areas show the route alone or online tiles | Browser tests |
 | Journal and trek report | Works, for the visitor's session only | Tests and browser test |
-| Hugging Face Space [`sxandie/TrailHead`](https://huggingface.co/spaces/sxandie/TrailHead) | Deployed by hand on 2026-12-24 | Loads with route, chart and offline map; the other tabs were tested locally only |
+| Hugging Face Space [`sxandie/TrailHead`](https://huggingface.co/spaces/sxandie/TrailHead) | Deployed by hand on 2026-12-24 | Loads with route, height profile and offline map; the other tabs were tested locally only |
 | Android and web app ([`app/`](https://github.com/xandie985/TrailHead/tree/main/app)) | Foundations built: offline map, GPX import and export, route statistics. No recording or guidance yet | Unit, golden-fixture and browser tests; the APK is tested on an emulator in airplane mode. Also used without internet and on city trips on a Pixel 10, where the map ran at 120 frames per second. **Not tried on a low-end phone or on a hike** |
 
 ## Modules

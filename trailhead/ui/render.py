@@ -8,7 +8,6 @@ from collections.abc import Callable, Iterable
 from html import escape
 from typing import Any
 
-import numpy as np
 import plotly.graph_objects as go
 
 from trailhead import config
@@ -20,8 +19,6 @@ from trailhead.core.taxonomy import EXIT_TYPES, SLEEP_TYPES, describe
 from trailhead.services.readiness import ReadinessItem, is_ready
 
 ROUTE_COLOR = "#d2430b"
-# More would not be visible, and the chart is sent again as the hiker moves.
-CHART_POINTS = 600
 # Neighbouring stages stay apart for colour-blind readers too, also where the cycle restarts.
 STAGE_COLORS = ("#d2430b", "#6d3fc0", "#c98500", "#0b7f9e")
 
@@ -250,12 +247,17 @@ def map_route(route: Route, plan: StagePlan | None, basemap: dict[str, Any] | No
                 "color": STAGE_COLORS[(stage.index - 1) % len(STAGE_COLORS)],
                 "label": f"Stage {stage.index}",
                 "latlngs": stage.latlngs,
+                "start_m": stage.start_m,
+                "end_m": stage.end_m,
             }
         )
     return json.dumps(
         {
             "name": route.name,
-            "points": [[p.lat, p.lon, p.ele] for p in route.points],
+            "points": [
+                [p.lat, p.lon, p.ele if route.has_elevation else None, round(p.dist_m, 1)]
+                for p in route.points
+            ],
             "checkpoints": [
                 {"name": c.name, "lat": c.lat, "lon": c.lon, "dist_m": c.dist_m, "ele": c.ele}
                 for c in route.checkpoints
@@ -303,11 +305,6 @@ def style_chart(fig: go.Figure, x_unit: str, y_unit: str, height: int) -> None:
     )
 
 
-def _tint(color: str) -> str:
-    r, g, b = (int(color[i : i + 2], 16) for i in (1, 3, 5))
-    return f"rgba({r},{g},{b},.12)"
-
-
 def compare_bars(items: Iterable[tuple[str, float, str, str]]) -> str:
     """Horizontal bars on one scale, from (label, value, text, colour)."""
     items = list(items)
@@ -319,39 +316,3 @@ def compare_bars(items: Iterable[tuple[str, float, str, str]]) -> str:
         for label, value, text, color in items
     )
     return f'<ul class="th-compare">{rows}</ul>'
-
-
-def elevation_chart(route: Route, plan: StagePlan | None, dist_m: float | None = None) -> go.Figure:
-    fig = go.Figure()
-    style_chart(fig, "km", "m", height=190)
-    if not route.has_elevation:
-        fig.add_annotation(text="This route has no elevation data", showarrow=False)
-        return fig
-    spans = [(0.0, route.stats.distance_m, ROUTE_COLOR)]
-    if plan and len(plan.stages) > 1:
-        spans = [
-            (s.start_m, s.end_m, STAGE_COLORS[(s.index - 1) % len(STAGE_COLORS)])
-            for s in plan.stages
-        ]
-    dists = np.array([p.dist_m for p in route.points])
-    eles = np.array([p.ele for p in route.points])
-    for start, end, color in spans:
-        inside = dists[(dists > start) & (dists < end)]
-        if len(inside) > CHART_POINTS:
-            inside = np.linspace(start, end, CHART_POINTS)[1:-1]
-        x = np.concatenate(([start], inside, [end]))
-        fig.add_scatter(
-            x=(x / 1000).round(3).tolist(),
-            y=np.interp(x, dists, eles).round(1).tolist(),
-            mode="lines",
-            fill="tozeroy",
-            line={"color": color, "width": 2},
-            fillcolor=_tint(color),
-            hovertemplate="%{x:.2f} km · %{y:.0f} m<extra></extra>",
-        )
-    if dist_m is not None:
-        fig.add_vline(x=dist_m / 1000, line={"color": "#0b63ce", "width": 2.5})
-    low, high = route.stats.min_ele_m, route.stats.max_ele_m
-    margin = max(20.0, (high - low) * 0.1)
-    fig.update_yaxes(range=[low - margin, high + margin])
-    return fig

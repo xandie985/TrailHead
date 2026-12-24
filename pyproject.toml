@@ -1,6 +1,6 @@
 [project]
 name = "trailhead"
-version = "0.3.1"
+version = "0.3.2"
 description = "Offline-capable trail computer: route analysis, stage planning, navigation and first-aid lookup"
 readme = "README.md"
 requires-python = ">=3.11"

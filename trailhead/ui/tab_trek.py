@@ -28,8 +28,6 @@ from trailhead.ui.state import UserSession
 log = logging.getLogger(__name__)
 
 TICK_S = 0.5
-# Redraw the elevation chart when the hiker has covered this share of the route.
-CHART_STEP = 0.005
 MODELS = {
     "Tobler (slope-aware)": "tobler",
     "Naismith": "naismith",
@@ -133,7 +131,6 @@ def build(session: gr.State) -> dict[str, Any]:
                     reset = gr.Button("Restart", min_width=70)
                 alerts = gr.HTML(elem_id="nav-alerts", padding=False)
                 gr.HTML(f'<div id="{MAP_ID}" class="th-map"></div>', padding=False)
-                chart = gr.Plot(show_label=False, elem_classes="th-chart")
             with gr.Column(scale=2, min_width=300):
                 with gr.Accordion("Your route", open=True):
                     picker = gr.Dropdown(
@@ -192,10 +189,10 @@ def build(session: gr.State) -> dict[str, Any]:
     # "hidden" and not False: Gradio 6.18 does not bring a button back that started as False.
     walk_views = [timer, start, pause]
     route_views = [
-        session, stats, route_json, chart, alerts, stages, ready, checkpoints, sos, hiker_json,
+        session, stats, route_json, alerts, stages, ready, checkpoints, sos, hiker_json,
         *walk_views,
     ]  # fmt: skip
-    nav_views = [session, stats, alerts, hiker_json, speech_json, sos, chart]
+    nav_views = [session, stats, alerts, hiker_json, speech_json, sos]
 
     def walking(on: bool, start_label: str = "Start walk") -> tuple[Any, ...]:
         start_button = gr.update(visible=True if not on else "hidden", value=start_label)
@@ -205,12 +202,10 @@ def build(session: gr.State) -> dict[str, Any]:
         """Everything that depends on the route, its plan or its places."""
         route, plan, nav = user.route, user.plan, user.nav
         first = route.points[0]
-        user.chart_dist_m = None
         return (
             user,
             render.route_summary(route, nav.timer.total_s),
             render.map_route(route, plan, _basemap_for(route)),
-            render.elevation_chart(route, plan),
             render.IDLE,
             render.stages(plan),
             render.readiness(
@@ -228,12 +223,6 @@ def build(session: gr.State) -> dict[str, Any]:
 
     def show_nav(user: UserSession, update: NavUpdate) -> tuple[Any, ...]:
         cue = update.cue
-        dist_m, drawn_m = update.hud.dist_m, user.chart_dist_m
-        redraw_chart = (
-            drawn_m is None or abs(dist_m - drawn_m) >= CHART_STEP * user.route.stats.distance_m
-        )
-        if redraw_chart:
-            user.chart_dist_m = dist_m
         return (
             user,
             render.hud(update, user.route),
@@ -243,7 +232,6 @@ def build(session: gr.State) -> dict[str, Any]:
             if cue
             else gr.skip(),
             render.sos(update.lat, update.lon, update.hud.ele_m, user.route),
-            render.elevation_chart(user.route, user.plan, dist_m) if redraw_chart else gr.skip(),
         )
 
     @one_at_a_time

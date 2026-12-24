@@ -17,11 +17,13 @@
    * @typedef {{id: string, lat: number, lon: number, type: string, name: string,
    *   offset_m: number, source: "osm"|"gpx"|"user", icon: string, color: string,
    *   label: string}} Poi
-   * @typedef {{index: number, color: string, latlngs: LatLon[], label: string}} Stage
+   * @typedef {{index: number, color: string, latlngs: LatLon[], label: string, start_m: number,
+   *   end_m: number}} Stage
    * @typedef {{url: string, bbox: [number, number, number, number], minzoom: number,
    *   maxzoom: number, attribution: string}} Basemap  bbox is [west, south, east, north]
    * @typedef {{name: string, points: number[][], checkpoints: Checkpoint[], pois: Poi[],
-   *   stages: Stage[], basemap: ?Basemap}} RoutePayload  points are [lat, lon, ele]
+   *   stages: Stage[], basemap: ?Basemap}} RoutePayload  points are [lat, lon, ele, metres from
+   *   the start]; ele is null when the route has no heights
    * @typedef {{lat: number, lon: number, ele: ?number, dist_m: ?number, off_route: boolean,
    *   snap: ?LatLon, accuracy_m: ?number}} HikerPayload
    * @typedef {{lat: number, lon: number, ele: ?number, acc: number, heading: ?number,
@@ -41,7 +43,9 @@
   // view keeps the path ahead visible; on a whole-route overview only a near-exit should move it.
   const FOLLOW_MARGIN_RATIO = 0.25;
   const OVERVIEW_MARGIN_PX = 16;
-  const FIT_PADDING = [32, 32];
+  const FIT_PADDING_PX = 32;
+  /** Columns of the height profile: enough for a wide screen, few enough to redraw at once. */
+  const PROFILE_COLUMNS = 400;
   const GPS_INTERVAL_MS = 1000;
   const SOUND_KEY = "trailhead.sound";
   const ROUTE_COLOR = "#d2430b";
@@ -254,8 +258,10 @@
       routeBounds: null,
       pendingFit: false,
       hikerMarker: null,
+      profile: null,
     };
     addControls();
+    addProfile();
     pauseFollowOnUserMoves();
     map.on("moveend", drawGraticule);
     view.resizeObserver = new ResizeObserver(() => {
@@ -364,11 +370,12 @@
     const overview = view.routeBounds && map.getBounds().contains(view.routeBounds);
     const marginX = overview ? OVERVIEW_MARGIN_PX : size.x * FOLLOW_MARGIN_RATIO;
     const marginY = overview ? OVERVIEW_MARGIN_PX : size.y * FOLLOW_MARGIN_RATIO;
+    const bottom = size.y - profileHeight();
     const inside =
       point.x >= marginX &&
       point.x <= size.x - marginX &&
       point.y >= marginY &&
-      point.y <= size.y - marginY;
+      point.y <= bottom - marginY;
     if (!inside) map.panTo(hikerMarker.getLatLng(), { animate: !reducedMotion() });
   }
 
@@ -609,6 +616,7 @@
       addCheckpoints(state.route.checkpoints ?? []);
       addPois(state.route.pois ?? []);
     }
+    drawProfile();
     drawBasemap();
     showRecentreState();
   }
@@ -619,7 +627,12 @@
     const size = view.map.getSize();
     if (!size.x || !size.y) return;
     view.pendingFit = false;
-    view.map.fitBounds(view.routeBounds, { padding: FIT_PADDING, maxZoom: 17, animate: false });
+    view.map.fitBounds(view.routeBounds, {
+      paddingTopLeft: [FIT_PADDING_PX, FIT_PADDING_PX],
+      paddingBottomRight: [FIT_PADDING_PX, FIT_PADDING_PX + profileHeight()],
+      maxZoom: 17,
+      animate: false,
+    });
   }
 
   /** @param {RoutePayload|string} payload */
@@ -644,6 +657,168 @@
     drawHiker();
   }
 
+  // --- height profile --------------------------------------------------------
+
+  function svg(tag, attributes) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    return node;
+  }
+
+  /** Always kilometres here: "541 m" beside a height would read as another height. */
+  const inKm = (metres) => `${(metres / 1000).toFixed(1)} km`;
+
+  const profileHeight = () => view.profile.root.offsetHeight;
+
+  /** A translucent strip along the bottom of the map. */
+  function addProfile() {
+    const root = el("div", "th-profile");
+    root.hidden = true;
+    root.setAttribute("role", "img");
+    const plot = el("div", "th-profile-plot");
+    const cursor = el("div", "th-profile-cursor");
+    const readout = el("span", "th-profile-readout");
+    const total = el("span", "th-profile-total");
+    root.append(plot, cursor, readout, total);
+    view.container.appendChild(root);
+    window.L.DomEvent.disableClickPropagation(root);
+    view.profile = { root, plot, cursor, readout, total, samples: null, walked: null, spot: null };
+
+    root.addEventListener("pointermove", (event) => {
+      const box = root.getBoundingClientRect();
+      pointAtProfile(Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1));
+    });
+    for (const name of ["pointerleave", "pointercancel"]) {
+      root.addEventListener(name, () => pointAtProfile(null));
+    }
+  }
+
+  /** Position and height at evenly spaced distances, or null without heights. */
+  function sampleRoute() {
+    const points = (state.route?.points ?? []).filter((p) => isLatLon(p[0], p[1]));
+    if (points.length < 2 || !points.every((p) => Number.isFinite(p[2]) && Number.isFinite(p[3]))) {
+      return null;
+    }
+    const length = points[points.length - 1][3];
+    if (!(length > 0)) return null;
+    let i = 1;
+    return Array.from({ length: PROFILE_COLUMNS + 1 }, (_, column) => {
+      const dist = (length * column) / PROFILE_COLUMNS;
+      while (i < points.length - 1 && points[i][3] < dist) i += 1;
+      const [a, b] = [points[i - 1], points[i]];
+      const f = b[3] > a[3] ? Math.min(Math.max((dist - a[3]) / (b[3] - a[3]), 0), 1) : 0;
+      const [lat, lon, ele] = [0, 1, 2].map((k) => a[k] + f * (b[k] - a[k]));
+      return { lat, lon, ele, dist };
+    });
+  }
+
+  function drawProfile() {
+    const profile = view.profile;
+    const samples = sampleRoute();
+    profile.samples = samples;
+    profile.root.hidden = !samples;
+    view.container.classList.toggle("th-has-profile", Boolean(samples));
+    profile.plot.replaceChildren();
+    profile.walked = null;
+    pointAtProfile(null);
+    if (!samples) return;
+
+    const heights = samples.map((s) => s.ele);
+    const low = Math.min(...heights);
+    const high = Math.max(...heights);
+    // A nearly flat route must not look like a mountain.
+    const span = Math.max(high - low, 50);
+    const length = samples[samples.length - 1].dist;
+    const x = (s) => (s.dist / length) * 100;
+    const y = (s) => 94 - ((s.ele - low) / span) * 90;
+    const picture = svg("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none" });
+    const areas = [svg("g", { class: "th-profile-ahead" }), svg("g", { class: "th-profile-done" })];
+    for (const { from, to, color } of profileParts(length)) {
+      const part = samples.filter((s) => s.dist >= from && s.dist <= to);
+      if (part.length < 2) continue;
+      const line = part.map((s) => `${x(s).toFixed(2)},${y(s).toFixed(2)}`).join("L");
+      const area = `M${x(part[0]).toFixed(2)},100L${line}L${x(part[part.length - 1]).toFixed(2)},100Z`;
+      for (const group of areas) group.append(svg("path", { d: area, fill: color }));
+      picture.append(
+        svg("path", { d: `M${line}`, stroke: color, class: "th-profile-line" }),
+      );
+    }
+    picture.prepend(...areas);
+    profile.plot.append(picture);
+    profile.walked = areas[1];
+    profile.total.textContent = inKm(length);
+    profile.range = `Height ${Math.round(low)} to ${Math.round(high)} m`;
+    profile.root.setAttribute(
+      "aria-label",
+      `Height profile over ${formatDistance(length)}. ${profile.range}.`,
+    );
+    showProfilePosition();
+  }
+
+  /** The stages by distance, or the whole route as one part. */
+  function profileParts(length) {
+    const stages = state.route.stages ?? [];
+    if (!stages.length) return [{ from: 0, to: length, color: ROUTE_COLOR }];
+    return stages.map((stage, i) => ({
+      from: stage.start_m ?? (length * i) / stages.length,
+      // One column of overlap, so that no gap shows between two stages.
+      to: (stage.end_m ?? (length * (i + 1)) / stages.length) + length / PROFILE_COLUMNS,
+      color: stage.color || ROUTE_COLOR,
+    }));
+  }
+
+  function sampleAt(fraction) {
+    return view.profile.samples[Math.round(Math.min(Math.max(fraction, 0), 1) * PROFILE_COLUMNS)];
+  }
+
+  function hikerFraction() {
+    const { samples } = view.profile;
+    const dist = state.hiker?.dist_m;
+    return samples && Number.isFinite(dist) ? dist / samples[samples.length - 1].dist : null;
+  }
+
+  function showProfilePosition() {
+    const { walked, spot } = view.profile;
+    if (!walked) return;
+    const done = Math.min(Math.max(hikerFraction() ?? 0, 0), 1);
+    walked.style.clipPath = `inset(0 ${100 - done * 100}% 0 0)`;
+    walked.style.visibility = done ? "visible" : "hidden";
+    if (!spot) showProfileCursor(hikerFraction());
+  }
+
+  function showProfileCursor(fraction) {
+    const { cursor, readout, range } = view.profile;
+    cursor.hidden = fraction === null;
+    if (fraction === null) {
+      readout.textContent = range ?? "";
+      return;
+    }
+    const sample = sampleAt(fraction);
+    cursor.style.left = `${(sample.dist / view.profile.samples[PROFILE_COLUMNS].dist) * 100}%`;
+    readout.textContent = `${Math.round(sample.ele)} m high at ${inKm(sample.dist)}`;
+  }
+
+  /** Show the place on the route that belongs to this part of the profile. */
+  function pointAtProfile(fraction) {
+    const { profile } = view;
+    profile.spot?.remove();
+    profile.spot = null;
+    if (!profile.samples) return;
+    if (fraction !== null) {
+      const { lat, lon } = sampleAt(fraction);
+      profile.spot = window.L.circleMarker([lat, lon], {
+        radius: 8,
+        color: "#ffffff",
+        weight: 3,
+        fillColor: "#18221d",
+        fillOpacity: 1,
+        interactive: false,
+        className: "th-profile-spot",
+      }).addTo(view.map);
+    }
+    showProfileCursor(fraction ?? hikerFraction());
+  }
+
   // --- hiker -----------------------------------------------------------------
 
   function hikerPopup(hiker) {
@@ -662,6 +837,7 @@
     const hadPopup = view.hikerMarker?.isPopupOpen();
     view.hikerLayer.clearLayers();
     view.hikerMarker = null;
+    showProfilePosition();
     if (!hiker) {
       showRecentreState();
       return;

@@ -73,7 +73,8 @@ def test_map_payload_is_valid_json_with_the_whole_route(trento_route):
 def test_missing_elevation_is_not_shown_as_zero(trento_route):
     route = dataclasses.replace(trento_route, elevation_source="none")
     assert "unknown" in render.route_summary(route, 0)
-    assert render.elevation_chart(route, None).data == ()
+    points = json.loads(render.map_route(route, None, None))["points"]
+    assert all(ele is None for _, _, ele, _ in points)
 
 
 def test_lab_filter_beats_raw_gps():
@@ -82,17 +83,13 @@ def test_lab_filter_beats_raw_gps():
     assert [trace.name for trace in figure.data] == ["Raw GPS", "Filtered", "True path"]
 
 
-def test_chart_is_small_and_reaches_both_ends_of_every_stage():
-    coords = [(46.0, 11.0, 500.0), (46.4, 11.0, 900.0)]
-    sparse = build_route("Sparse", coords)
+def test_map_gets_the_distance_range_of_every_stage():
+    sparse = build_route("Sparse", [(46.0, 11.0, 500.0), (46.4, 11.0, 900.0)])
     plan = plan_stages(sparse)
-    assert len(plan.stages) > 1
-    traces = render.elevation_chart(sparse, plan).data
-    for trace, stage in zip(traces, plan.stages, strict=True):
-        assert trace.x[0] == pytest.approx(stage.start_m / 1000, abs=0.001)
-        assert trace.x[-1] == pytest.approx(stage.end_m / 1000, abs=0.001)
-    dense = build_route("Dense", [(46 + k * 1e-5, 11.0, 500.0 + k % 9) for k in range(5000)])
-    assert len(render.elevation_chart(dense, None).data[0].x) <= render.CHART_POINTS
+    payload = json.loads(render.map_route(sparse, plan, None))
+    assert len(payload["stages"]) == len(plan.stages) > 1
+    assert payload["stages"][0]["start_m"] == 0
+    assert payload["stages"][-1]["end_m"] == pytest.approx(payload["points"][-1][3], abs=1)
 
 
 def test_emergency_position_near_the_pole_leaves_out_utm(trento_route):

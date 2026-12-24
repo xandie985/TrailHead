@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from sample_route import BBOX, route_payload
 
@@ -332,3 +334,35 @@ def test_hidden_container_is_fitted_once_it_is_shown(open_page):
                 && top >= map.top && bottom <= map.bottom;
         }"""
     )
+
+
+def test_height_profile_links_to_the_route(open_page):
+    page = open_page()
+    show(page, route_payload())
+    strip = page.locator(".th-profile")
+    share = strip.bounding_box()["height"] / page.locator("#map").bounding_box()["height"]
+    assert 0.15 <= share <= 0.25
+    assert "300 to 900 m" in strip.inner_text()
+    # The route is fitted into the part of the map that the strip leaves free.
+    top = strip.bounding_box()["y"]
+    for line in page.locator(".th-route-line").all():
+        box = line.bounding_box()
+        assert box["y"] + box["height"] <= top
+
+    strip.hover()
+    assert page.locator(".th-profile-spot").count() == 1
+    assert re.search(r"at (6\.9|7\.0) km", strip.inner_text())
+    page.mouse.move(5, 5)
+    assert page.locator(".th-profile-spot").count() == 0
+
+    set_hiker(page, 46.07, 11.12, dist_m=3475)
+    assert "900 m high at 3.5 km" in strip.inner_text()
+
+
+def test_no_height_profile_without_heights(open_page):
+    page = open_page()
+    payload = route_payload()
+    payload["points"] = [[lat, lon, None, dist] for lat, lon, _, dist in payload["points"]]
+    show(page, payload)
+    page.wait_for_selector(".th-route-line")
+    assert not page.locator(".th-profile").is_visible()
