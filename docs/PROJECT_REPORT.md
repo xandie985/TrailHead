@@ -15,7 +15,7 @@ State of the code on 2026-12-23, version 0.2.0. For the reasoning and measuremen
 | Offline basemap | Works for the example route (2.9 MB); other areas show the route alone or online tiles | Browser tests |
 | Journal and trek report | Works, for the visitor's session only | Tests and browser test |
 | Hugging Face Space [`sxandie/TrailHead`](https://huggingface.co/spaces/sxandie/TrailHead) | Deployed by hand on 2026-12-23 | Loads with route, chart and offline map; the other tabs were tested locally only |
-| Android and web app ([`app/`](https://github.com/xandie985/TrailHead/tree/main/app)) | Foundations built: offline map, GPX import and export, route statistics. No recording or guidance yet | Unit, golden-fixture and browser tests; the APK is tested on an emulator in airplane mode. On a real phone, only installing it and the map speed test are confirmed |
+| Android and web app ([`app/`](https://github.com/xandie985/TrailHead/tree/main/app)) | Foundations built: offline map, GPX import and export, route statistics. No recording or guidance yet | Unit, golden-fixture and browser tests; the APK is tested on an emulator in airplane mode. Also used without internet on a Pixel 10 series phone, where the map ran at 120 frames per second. **Not tried on a low-end phone or on a hike** |
 
 ## Modules
 
