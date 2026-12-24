@@ -166,6 +166,7 @@ def run() -> dict:
         "old keyword scorer": old_ranker(sections),
         "BM25": bm25_ranker(plain),
         "BM25 + synonyms": bm25_ranker(expanded),
+        "as shipped": bm25_ranker(Bm25Index(sections)),
     }
     return {
         "queries_author_written": True,
@@ -175,7 +176,7 @@ def run() -> dict:
         "thresholds": {
             "BM25": [plain.min_score, plain.min_coverage],
             "BM25 + synonyms": [expanded.min_score, expanded.min_coverage],
-            "shipped": [MIN_SCORE, MIN_COVERAGE],
+            "as shipped": [MIN_SCORE, MIN_COVERAGE],
         },
         "test": {name: summarise(outcomes(rank, test)) for name, rank in systems.items()},
     }

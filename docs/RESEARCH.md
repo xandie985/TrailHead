@@ -141,6 +141,7 @@ Off-route alerts add hysteresis: beyond 50 m (widened by poor accuracy) for 15 s
 | Keyword overlap (first prototype) | 0.53 [0.41, 0.66] | 0.47 | 0.88 |
 | BM25 | 0.56 [0.44, 0.67] | 0.05 | 0.00 |
 | BM25 + synonyms | 0.72 [0.61, 0.83] | 0.05 | 0.00 |
+| As shipped (BM25 + synonyms, thresholds in `ai/retrieval.py`) | 0.72 | 0.03 | 0.06 |
 
 The main gain is the drop in wrong answers: when the new system fails, it says so. All queries were written by the project, and test totals were visible during tuning, so treat these numbers as optimistic.
 

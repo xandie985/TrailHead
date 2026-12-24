@@ -45,7 +45,7 @@ This repository holds the Python showcase. An offline-first Android and web app 
 | Mean progress error on a loop | 208 m | 7 m |
 | False off-route alarms per walk, open sky / poor signal | 18.6 / 72.5 (plain threshold) | 0 / 1.4 |
 | Change in total ascent when the same route is sampled differently | 9.0 % | 1.3 % |
-| First-aid question answered with the wrong section | 47 % | 5 % |
+| First-aid question answered with the wrong section | 47 % | 3 % |
 | Off-topic question answered anyway | 88 % | 6 % |
 
 **How to read these.** GPS noise is simulated over one real route, and the first-aid test questions were written for this project, not collected from users. The numbers compare methods; they do not predict accuracy outdoors. The new first-aid search declines about a quarter of valid questions instead of guessing. [docs/RESEARCH.md](docs/RESEARCH.md) has the full tables, and `benchmarks/` reproduces them.
