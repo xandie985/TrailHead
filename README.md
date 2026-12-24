@@ -19,7 +19,13 @@ short_description: Trail computer with stage planning and off-route alerts
 
 A trail computer for hikers. Load a GPX route, split it into days, walk it with live guidance and look up first aid. No accounts, no paywall and no cloud AI.
 
-**[Try the live demo](https://huggingface.co/spaces/sxandie/TrailHead)**
+**[▶ Try it live](https://huggingface.co/spaces/sxandie/TrailHead)** &nbsp;·&nbsp; **[Project page](https://xandie985.github.io/TrailHead/)** &nbsp;·&nbsp; [Local model results](docs/LOCAL_MODELS.md)
+
+[![The project page: a pixel-art mountain trail at sunset under the headline "Which small model can you trust on a mountain?"](docs/images/project-page.png)](https://xandie985.github.io/TrailHead/)
+
+## About
+
+Trailhead is an open-source trail computer. In a test of five small language models that run offline, Gemma 4 E2B picked the right first-aid section for 59 of 64 questions, against 46 for keyword search. The [project page](https://xandie985.github.io/TrailHead/) shows the results and their limits.
 
 ![Off-route alert with the direction back to the trail](docs/images/navigate.png)
 
