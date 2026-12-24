@@ -32,6 +32,7 @@ State of the code on 2026-12-24, version 0.3.2. For the reasoning and measuremen
 | `trailhead/ai/` | First-aid retrieval and answers, optional models, trek report |
 | `trailhead/storage/session.py` | One visitor's places and journal |
 | `trailhead/ui/` | Gradio tabs, HTML rendering, map script (`static/map.js`) |
+| `site/` | Static project page for GitHub Pages, published by `pages.yml` once Pages is switched on |
 | `spec/`, `benchmarks/`, `tests/` | Algorithm specification with fixtures, measurements, tests |
 
 All distances are metres, times seconds and coordinates WGS84 degrees until they are displayed.
