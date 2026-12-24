@@ -237,7 +237,7 @@ On Hugging Face, Space storage is ephemeral unless persistent storage is enabled
 |---|---|
 | Skeleton, CI, map, GPX, SQLite, `trailhead-core` | Built in `app/`. All golden fixtures pass in TypeScript |
 | Airplane mode | An automated test installs the debug APK on an Android 14 emulator, turns airplane mode on, opens the map, imports a GPX file and restarts the app |
-| Map speed on a low-end phone | **Open.** Needs a real phone: *Offline → Test map speed* in the app reports frames per second |
+| Map speed in the Android WebView | 120 frames per second with 0 % stuttered on the first real phone (model not recorded), using the 3 MB example map. MapLibre GL JS stays. **Open:** a low-end phone, and a full region pack. Use *Offline → Test map speed* |
 | Pack size | Measured below |
 | Routing engine | BRouter recommended, below |
 
