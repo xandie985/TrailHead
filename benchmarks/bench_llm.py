@@ -8,7 +8,8 @@ Needs requirements-ai.txt. Routing is scored against the same labelled questions
 bench_retrieval. Answers are saved as written, to be read by a person; the only automatic check
 on them is for numbers that the source section does not contain.
 
-Times are from the machine that runs this, not from a phone.
+Times are from the machine that runs this, not from a phone. Routing times reuse the list of
+sections from the question before, as an app that keeps the model loaded would.
 """
 
 from __future__ import annotations
@@ -121,6 +122,7 @@ def main() -> None:
         if query.split != "test" or query.expected is None:
             continue
         section = sections[query.expected]
+        model.reset()  # time each answer cold, without text reused from the last question
         started = time.perf_counter()
         first_s, text, tokens = None, "", 0
         for chunk in model.create_chat_completion(

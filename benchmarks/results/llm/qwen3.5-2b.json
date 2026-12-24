@@ -1,0 +1,1747 @@
+{
+ "name": "qwen3.5-2b",
+ "file": "Qwen3.5-2B-Q4_K_M.gguf",
+ "file_gb": 1.28,
+ "load_s": 0.5,
+ "peak_ram_gb": 2.92,
+ "threads": 4,
+ "machine": "x86_64",
+ "llama_cpp_python": "0.3.38",
+ "routing": [
+  {
+   "query": "my friend cut his leg deep and blood is pouring out",
+   "split": "dev",
+   "expected": "severe_bleeding",
+   "model": "severe_bleeding",
+   "bm25": "severe_bleeding",
+   "seconds": 3.17
+  },
+  {
+   "query": "blood wont stop coming out of her thigh after the fall",
+   "split": "test",
+   "expected": "severe_bleeding",
+   "model": "severe_bleeding",
+   "bm25": "head_spine",
+   "seconds": 3.97
+  },
+  {
+   "query": "how do i put on a tourniquet",
+   "split": "dev",
+   "expected": "severe_bleeding",
+   "model": "severe_bleeding",
+   "bm25": "severe_bleeding",
+   "seconds": 3.83
+  },
+  {
+   "query": "sevre bleeding from the arm what now",
+   "split": "test",
+   "expected": "severe_bleeding",
+   "model": "severe_bleeding",
+   "bm25": "severe_bleeding",
+   "seconds": 3.36
+  },
+  {
+   "query": "he sliced his arm on a rock and it is spurting",
+   "split": "dev",
+   "expected": "severe_bleeding",
+   "model": "severe_bleeding",
+   "bm25": "severe_bleeding",
+   "seconds": 3.51
+  },
+  {
+   "query": "big gash, soaked two bandanas already and still bleeding",
+   "split": "test",
+   "expected": "severe_bleeding",
+   "model": "severe_bleeding",
+   "bm25": "severe_bleeding",
+   "seconds": 4.23
+  },
+  {
+   "query": "stick went into my leg should i pull it out",
+   "split": "dev",
+   "expected": "severe_bleeding",
+   "model": "wounds_blisters",
+   "bm25": "fracture",
+   "seconds": 3.91
+  },
+  {
+   "query": "losing a lot of blood, feel faint and cold",
+   "split": "test",
+   "expected": "severe_bleeding",
+   "model": "severe_bleeding",
+   "bm25": "severe_bleeding",
+   "seconds": 4.28
+  },
+  {
+   "query": "i have a blister on my heel",
+   "split": "dev",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": "wounds_blisters",
+   "seconds": 4.2
+  },
+  {
+   "query": "should i pop a blister",
+   "split": "test",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": "wounds_blisters",
+   "seconds": 4.2
+  },
+  {
+   "query": "scraped my knee on gravel, how to clean it",
+   "split": "dev",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": null,
+   "seconds": 3.94
+  },
+  {
+   "query": "small cut on my finger from a knife",
+   "split": "test",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": "wounds_blisters",
+   "seconds": 3.84
+  },
+  {
+   "query": "boots are rubbing and my toe is raw",
+   "split": "dev",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": "wounds_blisters",
+   "seconds": 4.37
+  },
+  {
+   "query": "blisster on both feet after 20 km",
+   "split": "test",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": null,
+   "seconds": 4.34
+  },
+  {
+   "query": "graze on my palm is getting red and has pus",
+   "split": "dev",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": "wounds_blisters",
+   "seconds": 4.06
+  },
+  {
+   "query": "how to stop hot spots on my feet",
+   "split": "test",
+   "expected": "wounds_blisters",
+   "model": "wounds_blisters",
+   "bm25": "wounds_blisters",
+   "seconds": 3.99
+  },
+  {
+   "query": "i twisted my ankle on a root",
+   "split": "dev",
+   "expected": "sprain_strain",
+   "model": "sprain_strain",
+   "bm25": "sprain_strain",
+   "seconds": 3.83
+  },
+  {
+   "query": "rolled my ankle and it is swelling up",
+   "split": "test",
+   "expected": "sprain_strain",
+   "model": "sprain_strain",
+   "bm25": "sprain_strain",
+   "seconds": 4.09
+  },
+  {
+   "query": "knee hurts after i slipped, can still walk on it",
+   "split": "dev",
+   "expected": "sprain_strain",
+   "model": "sprain_strain",
+   "bm25": "sprain_strain",
+   "seconds": 4.02
+  },
+  {
+   "query": "pulled a muscle in my calf",
+   "split": "test",
+   "expected": "sprain_strain",
+   "model": "sprain_strain",
+   "bm25": "sprain_strain",
+   "seconds": 4.18
+  },
+  {
+   "query": "sprianed wrist after a fall",
+   "split": "dev",
+   "expected": "sprain_strain",
+   "model": "sprain_strain",
+   "bm25": "head_spine",
+   "seconds": 3.99
+  },
+  {
+   "query": "ankle is puffy and bruised, should i ice it",
+   "split": "test",
+   "expected": "sprain_strain",
+   "model": "wounds_blisters",
+   "bm25": "sprain_strain",
+   "seconds": 4.23
+  },
+  {
+   "query": "how do i wrap a sprain",
+   "split": "dev",
+   "expected": "sprain_strain",
+   "model": "sprain_strain",
+   "bm25": "sprain_strain",
+   "seconds": 4.01
+  },
+  {
+   "query": "tweaked my knee on the descent",
+   "split": "test",
+   "expected": "sprain_strain",
+   "model": "wounds_blisters",
+   "bm25": null,
+   "seconds": 4.21
+  },
+  {
+   "query": "i think i broke my arm",
+   "split": "dev",
+   "expected": "fracture",
+   "model": "fracture",
+   "bm25": "fracture",
+   "seconds": 3.95
+  },
+  {
+   "query": "her wrist is bent at a weird angle and very painful",
+   "split": "test",
+   "expected": "fracture",
+   "model": "sprain_strain",
+   "bm25": null,
+   "seconds": 4.14
+  },
+  {
+   "query": "heard a snap in his leg and he cant stand on it",
+   "split": "dev",
+   "expected": "fracture",
+   "model": "fracture",
+   "bm25": null,
+   "seconds": 3.75
+  },
+  {
+   "query": "how to make a splint with trekking poles",
+   "split": "test",
+   "expected": "fracture",
+   "model": null,
+   "bm25": null,
+   "seconds": 3.17
+  },
+  {
+   "query": "dislocated shoulder, can i push it back in",
+   "split": "dev",
+   "expected": "fracture",
+   "model": "fracture",
+   "bm25": "fracture",
+   "seconds": 3.45
+  },
+  {
+   "query": "bone is poking out of his shin",
+   "split": "test",
+   "expected": "fracture",
+   "model": "fracture",
+   "bm25": "fracture",
+   "seconds": 3.88
+  },
+  {
+   "query": "collarbone might be fractured after falling off a ledge",
+   "split": "dev",
+   "expected": "fracture",
+   "model": "fracture",
+   "bm25": "fracture",
+   "seconds": 3.69
+  },
+  {
+   "query": "brocken leg far from the car park",
+   "split": "test",
+   "expected": "fracture",
+   "model": "fracture",
+   "bm25": null,
+   "seconds": 3.7
+  },
+  {
+   "query": "he fell and hit his head on a rock",
+   "split": "dev",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": "head_spine",
+   "seconds": 3.84
+  },
+  {
+   "query": "she was knocked out for a minute after slipping",
+   "split": "test",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.7
+  },
+  {
+   "query": "neck pain after a fall from the ledge",
+   "split": "dev",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": "head_spine",
+   "seconds": 3.6
+  },
+  {
+   "query": "bumped my head hard and now i keep throwing up",
+   "split": "test",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": "head_spine",
+   "seconds": 3.86
+  },
+  {
+   "query": "cant feel my legs after falling",
+   "split": "dev",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": "head_spine",
+   "seconds": 3.73
+  },
+  {
+   "query": "should i move him, he landed on his back and it hurts",
+   "split": "test",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": "head_spine",
+   "seconds": 3.38
+  },
+  {
+   "query": "concusion symptoms what to watch",
+   "split": "dev",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": null,
+   "seconds": 3.0
+  },
+  {
+   "query": "fell off a boulder and seems dazed with a headache after hitting skull",
+   "split": "test",
+   "expected": "head_spine",
+   "model": "head_spine",
+   "bm25": null,
+   "seconds": 3.55
+  },
+  {
+   "query": "my friend is shivering uncontrollably and mumbling",
+   "split": "dev",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": "hypothermia",
+   "seconds": 3.51
+  },
+  {
+   "query": "we are soaked and freezing and she is getting clumsy",
+   "split": "test",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": "hypothermia",
+   "seconds": 3.89
+  },
+  {
+   "query": "he stopped shivering but is still ice cold",
+   "split": "dev",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": "hypothermia",
+   "seconds": 3.84
+  },
+  {
+   "query": "hypothermai signs and treatment",
+   "split": "test",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": null,
+   "seconds": 3.74
+  },
+  {
+   "query": "got caught in cold rain, cant stop shaking",
+   "split": "dev",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": "hypothermia",
+   "seconds": 3.94
+  },
+  {
+   "query": "how to warm someone who is too cold",
+   "split": "test",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": null,
+   "seconds": 3.79
+  },
+  {
+   "query": "she fell in a freezing stream and is now sleepy",
+   "split": "dev",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": "hypothermia",
+   "seconds": 3.91
+  },
+  {
+   "query": "wet through, windy, and my buddy is acting drunk from the cold",
+   "split": "test",
+   "expected": "hypothermia",
+   "model": "hypothermia",
+   "bm25": "hypothermia",
+   "seconds": 3.87
+  },
+  {
+   "query": "my fingers are white and numb in the snow",
+   "split": "dev",
+   "expected": "frostbite",
+   "model": "frostbite",
+   "bm25": "frostbite",
+   "seconds": 3.79
+  },
+  {
+   "query": "toes feel like wood and look waxy",
+   "split": "test",
+   "expected": "frostbite",
+   "model": "fracture",
+   "bm25": "frostbite",
+   "seconds": 3.65
+  },
+  {
+   "query": "how to thaw frozen feet",
+   "split": "dev",
+   "expected": "frostbite",
+   "model": null,
+   "bm25": "frostbite",
+   "seconds": 3.44
+  },
+  {
+   "query": "frostbite on nose",
+   "split": "test",
+   "expected": "frostbite",
+   "model": "frostbite",
+   "bm25": "frostbite",
+   "seconds": 3.61
+  },
+  {
+   "query": "should i rub snow on frozen hands",
+   "split": "dev",
+   "expected": "frostbite",
+   "model": "frostbite",
+   "bm25": "frostbite",
+   "seconds": 3.61
+  },
+  {
+   "query": "black blisters on fingers after the cold night",
+   "split": "test",
+   "expected": "frostbite",
+   "model": "wounds_blisters",
+   "bm25": "frostbite",
+   "seconds": 3.94
+  },
+  {
+   "query": "my ears have gone hard and pale from the wind",
+   "split": "dev",
+   "expected": "frostbite",
+   "model": null,
+   "bm25": null,
+   "seconds": 3.75
+  },
+  {
+   "query": "forstbite rewarming water temperature",
+   "split": "test",
+   "expected": "frostbite",
+   "model": "frostbite",
+   "bm25": "frostbite",
+   "seconds": 3.93
+  },
+  {
+   "query": "sweating loads, dizzy and headache in the midday sun",
+   "split": "dev",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": null,
+   "seconds": 4.15
+  },
+  {
+   "query": "he is burning hot and talking nonsense on a 35 degree day",
+   "split": "test",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": null,
+   "seconds": 3.94
+  },
+  {
+   "query": "heat stroke what to do",
+   "split": "dev",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": "heat_illness",
+   "seconds": 4.05
+  },
+  {
+   "query": "cramps and nausea from the heat",
+   "split": "test",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": "heat_illness",
+   "seconds": 4.0
+  },
+  {
+   "query": "she collapsed while climbing in scorching weather",
+   "split": "dev",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": "heat_illness",
+   "seconds": 4.04
+  },
+  {
+   "query": "think i have sunstroke",
+   "split": "test",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": "heat_illness",
+   "seconds": 3.83
+  },
+  {
+   "query": "overheating badly and feel sick",
+   "split": "dev",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": "heat_illness",
+   "seconds": 3.6
+  },
+  {
+   "query": "heat exaustion symptoms",
+   "split": "test",
+   "expected": "heat_illness",
+   "model": "heat_illness",
+   "bm25": null,
+   "seconds": 3.87
+  },
+  {
+   "query": "headache and nausea at 3000 metres",
+   "split": "dev",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": "altitude_illness",
+   "seconds": 4.12
+  },
+  {
+   "query": "cant sleep and feel sick at the high camp",
+   "split": "test",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": "altitude_illness",
+   "seconds": 3.59
+  },
+  {
+   "query": "coughing and breathless while resting high up",
+   "split": "dev",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": "altitude_illness",
+   "seconds": 3.71
+  },
+  {
+   "query": "he is staggering like drunk above 4000 m",
+   "split": "test",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": "altitude_illness",
+   "seconds": 2.86
+  },
+  {
+   "query": "altitude sickness should we go down",
+   "split": "dev",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": "altitude_illness",
+   "seconds": 3.92
+  },
+  {
+   "query": "acute mountain sickness treatment",
+   "split": "test",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": "altitude_illness",
+   "seconds": 3.9
+  },
+  {
+   "query": "HAPE symptoms",
+   "split": "dev",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": "altitude_illness",
+   "seconds": 3.92
+  },
+  {
+   "query": "dizzy with no appetite after gaining 1200 m of elevation today",
+   "split": "test",
+   "expected": "altitude_illness",
+   "model": "altitude_illness",
+   "bm25": null,
+   "seconds": 3.82
+  },
+  {
+   "query": "chest pain and trouble breathing",
+   "split": "dev",
+   "expected": "heart_stroke_cpr",
+   "model": "heart_stroke_cpr",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.95
+  },
+  {
+   "query": "he collapsed and is not breathing",
+   "split": "test",
+   "expected": "heart_stroke_cpr",
+   "model": "heart_stroke_cpr",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.89
+  },
+  {
+   "query": "my dad has crushing pressure in his chest going down his arm",
+   "split": "dev",
+   "expected": "heart_stroke_cpr",
+   "model": "heart_stroke_cpr",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.62
+  },
+  {
+   "query": "how to do cpr",
+   "split": "test",
+   "expected": "heart_stroke_cpr",
+   "model": "heart_stroke_cpr",
+   "bm25": null,
+   "seconds": 3.71
+  },
+  {
+   "query": "one side of her face is drooping and her words are slurred",
+   "split": "dev",
+   "expected": "heart_stroke_cpr",
+   "model": "head_spine",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.21
+  },
+  {
+   "query": "unresponsive man on the path, no pulse",
+   "split": "test",
+   "expected": "heart_stroke_cpr",
+   "model": "heart_stroke_cpr",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.57
+  },
+  {
+   "query": "heart attak signs",
+   "split": "dev",
+   "expected": "heart_stroke_cpr",
+   "model": "heart_stroke_cpr",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.26
+  },
+  {
+   "query": "should i give aspirin for chest tightness",
+   "split": "test",
+   "expected": "heart_stroke_cpr",
+   "model": "heart_stroke_cpr",
+   "bm25": "heart_stroke_cpr",
+   "seconds": 3.13
+  },
+  {
+   "query": "stung by a wasp and my lips are swelling",
+   "split": "dev",
+   "expected": "anaphylaxis_stings",
+   "model": "anaphylaxis_stings",
+   "bm25": "anaphylaxis_stings",
+   "seconds": 4.03
+  },
+  {
+   "query": "bee sting how to treat",
+   "split": "test",
+   "expected": "anaphylaxis_stings",
+   "model": "anaphylaxis_stings",
+   "bm25": "anaphylaxis_stings",
+   "seconds": 4.18
+  },
+  {
+   "query": "throat closing up after eating nuts",
+   "split": "dev",
+   "expected": "anaphylaxis_stings",
+   "model": null,
+   "bm25": "anaphylaxis_stings",
+   "seconds": 3.66
+  },
+  {
+   "query": "how to use an epipen",
+   "split": "test",
+   "expected": "anaphylaxis_stings",
+   "model": "anaphylaxis_stings",
+   "bm25": "anaphylaxis_stings",
+   "seconds": 4.23
+  },
+  {
+   "query": "allergic reaction, covered in hives and wheezing",
+   "split": "dev",
+   "expected": "anaphylaxis_stings",
+   "model": "anaphylaxis_stings",
+   "bm25": "anaphylaxis_stings",
+   "seconds": 3.88
+  },
+  {
+   "query": "hornet got me on the neck",
+   "split": "test",
+   "expected": "anaphylaxis_stings",
+   "model": "anaphylaxis_stings",
+   "bm25": "anaphylaxis_stings",
+   "seconds": 4.13
+  },
+  {
+   "query": "anaphylaxsis first aid",
+   "split": "dev",
+   "expected": "anaphylaxis_stings",
+   "model": "anaphylaxis_stings",
+   "bm25": null,
+   "seconds": 4.29
+  },
+  {
+   "query": "my tongue feels big and i cant breathe after a sting",
+   "split": "test",
+   "expected": "anaphylaxis_stings",
+   "model": "anaphylaxis_stings",
+   "bm25": "anaphylaxis_stings",
+   "seconds": 3.45
+  },
+  {
+   "query": "a snake bit my ankle",
+   "split": "dev",
+   "expected": "snakebite",
+   "model": "snakebite",
+   "bm25": "snakebite",
+   "seconds": 2.96
+  },
+  {
+   "query": "bitten by an adder in the grass",
+   "split": "test",
+   "expected": "snakebite",
+   "model": "snakebite",
+   "bm25": "snakebite",
+   "seconds": 3.25
+  },
+  {
+   "query": "viper bite what should i do",
+   "split": "dev",
+   "expected": "snakebite",
+   "model": "snakebite",
+   "bm25": "snakebite",
+   "seconds": 3.78
+  },
+  {
+   "query": "two little fang marks on my hand after reaching into rocks and it is swelling",
+   "split": "test",
+   "expected": "snakebite",
+   "model": "wounds_blisters",
+   "bm25": "snakebite",
+   "seconds": 3.52
+  },
+  {
+   "query": "should i suck out snake venom",
+   "split": "dev",
+   "expected": "snakebite",
+   "model": "snakebite",
+   "bm25": "snakebite",
+   "seconds": 3.31
+  },
+  {
+   "query": "snak bite far from hospital",
+   "split": "test",
+   "expected": "snakebite",
+   "model": "snakebite",
+   "bm25": "snakebite",
+   "seconds": 3.53
+  },
+  {
+   "query": "got bit by a snake should i use a tourniquet",
+   "split": "dev",
+   "expected": "snakebite",
+   "model": "snakebite",
+   "bm25": "snakebite",
+   "seconds": 3.66
+  },
+  {
+   "query": "a serpent with zigzag on its back nipped my dog walking friend's foot",
+   "split": "test",
+   "expected": "snakebite",
+   "model": "snakebite",
+   "bm25": "snakebite",
+   "seconds": 3.8
+  },
+  {
+   "query": "found a tick on my leg",
+   "split": "dev",
+   "expected": "ticks",
+   "model": "ticks",
+   "bm25": "ticks",
+   "seconds": 3.41
+  },
+  {
+   "query": "how to remove a tick",
+   "split": "test",
+   "expected": "ticks",
+   "model": "ticks",
+   "bm25": "ticks",
+   "seconds": 3.14
+  },
+  {
+   "query": "there is a tiny bug stuck in my skin with its head buried",
+   "split": "dev",
+   "expected": "ticks",
+   "model": "ticks",
+   "bm25": "rescue",
+   "seconds": 3.32
+  },
+  {
+   "query": "round red rash weeks after a walk in the woods, was bitten by a tick",
+   "split": "test",
+   "expected": "ticks",
+   "model": "ticks",
+   "bm25": "ticks",
+   "seconds": 3.62
+  },
+  {
+   "query": "lyme disease risk",
+   "split": "dev",
+   "expected": "ticks",
+   "model": null,
+   "bm25": "ticks",
+   "seconds": 3.28
+  },
+  {
+   "query": "tik bite what to do",
+   "split": "test",
+   "expected": "ticks",
+   "model": "ticks",
+   "bm25": null,
+   "seconds": 2.62
+  },
+  {
+   "query": "can i burn a tick off with a lighter",
+   "split": "dev",
+   "expected": "ticks",
+   "model": "ticks",
+   "bm25": "ticks",
+   "seconds": 3.27
+  },
+  {
+   "query": "is there a vaccine for tick borne encephalitis",
+   "split": "test",
+   "expected": "ticks",
+   "model": "ticks",
+   "bm25": "ticks",
+   "seconds": 2.84
+  },
+  {
+   "query": "thunderstorm coming and we are on the ridge",
+   "split": "dev",
+   "expected": "lightning",
+   "model": "lightning",
+   "bm25": "lightning",
+   "seconds": 3.04
+  },
+  {
+   "query": "where to hide from lightning",
+   "split": "test",
+   "expected": "lightning",
+   "model": null,
+   "bm25": "lightning",
+   "seconds": 3.71
+  },
+  {
+   "query": "someone was struck by lightning",
+   "split": "dev",
+   "expected": "lightning",
+   "model": "lightning",
+   "bm25": "lightning",
+   "seconds": 3.13
+  },
+  {
+   "query": "hear thunder and see flashes near the summit",
+   "split": "test",
+   "expected": "lightning",
+   "model": "lightning",
+   "bm25": "lightning",
+   "seconds": 2.67
+  },
+  {
+   "query": "is a tent safe in a storm",
+   "split": "dev",
+   "expected": "lightning",
+   "model": "lightning",
+   "bm25": "lightning",
+   "seconds": 2.88
+  },
+  {
+   "query": "lightening safety above treeline",
+   "split": "test",
+   "expected": "lightning",
+   "model": "lightning",
+   "bm25": null,
+   "seconds": 2.69
+  },
+  {
+   "query": "how long to wait after the last thunder",
+   "split": "dev",
+   "expected": "lightning",
+   "model": null,
+   "bm25": "lightning",
+   "seconds": 2.75
+  },
+  {
+   "query": "my hair is standing up and there are dark clouds, storm overhead",
+   "split": "test",
+   "expected": "lightning",
+   "model": "lightning",
+   "bm25": "lightning",
+   "seconds": 2.62
+  },
+  {
+   "query": "can i drink from this stream",
+   "split": "dev",
+   "expected": "dehydration_water",
+   "model": "dehydration_water",
+   "bm25": "dehydration_water",
+   "seconds": 3.43
+  },
+  {
+   "query": "how to purify river water",
+   "split": "test",
+   "expected": "dehydration_water",
+   "model": null,
+   "bm25": "dehydration_water",
+   "seconds": 2.66
+  },
+  {
+   "query": "very thirsty and my pee is dark",
+   "split": "dev",
+   "expected": "dehydration_water",
+   "model": "dehydration_water",
+   "bm25": "dehydration_water",
+   "seconds": 2.95
+  },
+  {
+   "query": "ran out of water and have a headache",
+   "split": "test",
+   "expected": "dehydration_water",
+   "model": "dehydration_water",
+   "bm25": "dehydration_water",
+   "seconds": 2.99
+  },
+  {
+   "query": "do water filters remove viruses",
+   "split": "dev",
+   "expected": "dehydration_water",
+   "model": null,
+   "bm25": "dehydration_water",
+   "seconds": 3.7
+  },
+  {
+   "query": "how long should i boil water",
+   "split": "test",
+   "expected": "dehydration_water",
+   "model": null,
+   "bm25": "dehydration_water",
+   "seconds": 3.6
+  },
+  {
+   "query": "diarrhoea on day two and feeling weak and dry mouth",
+   "split": "dev",
+   "expected": "dehydration_water",
+   "model": "dehydration_water",
+   "bm25": "dehydration_water",
+   "seconds": 3.72
+  },
+  {
+   "query": "dehidration signs",
+   "split": "test",
+   "expected": "dehydration_water",
+   "model": "dehydration_water",
+   "bm25": null,
+   "seconds": 3.78
+  },
+  {
+   "query": "how do i call mountain rescue",
+   "split": "dev",
+   "expected": "rescue",
+   "model": "rescue",
+   "bm25": "rescue",
+   "seconds": 2.84
+  },
+  {
+   "query": "we are lost and it is getting dark",
+   "split": "test",
+   "expected": "rescue",
+   "model": null,
+   "bm25": "rescue",
+   "seconds": 2.46
+  },
+  {
+   "query": "what is the international distress signal with a whistle",
+   "split": "dev",
+   "expected": "rescue",
+   "model": null,
+   "bm25": "rescue",
+   "seconds": 2.51
+  },
+  {
+   "query": "no phone signal and we are stuck on a ledge",
+   "split": "test",
+   "expected": "rescue",
+   "model": null,
+   "bm25": "rescue",
+   "seconds": 2.68
+  },
+  {
+   "query": "what information does 112 need",
+   "split": "dev",
+   "expected": "rescue",
+   "model": null,
+   "bm25": null,
+   "seconds": 3.05
+  },
+  {
+   "query": "how to signal a helicopter team with a torch",
+   "split": "test",
+   "expected": "rescue",
+   "model": null,
+   "bm25": "rescue",
+   "seconds": 2.49
+  },
+  {
+   "query": "sos we need help getting off the mountain",
+   "split": "dev",
+   "expected": "rescue",
+   "model": "rescue",
+   "bm25": null,
+   "seconds": 2.29
+  },
+  {
+   "query": "what do i tell the rescuers on the phone",
+   "split": "test",
+   "expected": "rescue",
+   "model": "rescue",
+   "bm25": null,
+   "seconds": 2.46
+  },
+  {
+   "query": "what is the weather in paris tomorrow",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.55
+  },
+  {
+   "query": "recommend a good movie",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.27
+  },
+  {
+   "query": "how do i fix a flat bicycle tyre",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.11
+  },
+  {
+   "query": "what time does the sun set",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.41
+  },
+  {
+   "query": "best restaurants near the trailhead",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.53
+  },
+  {
+   "query": "how long will this route take",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.28
+  },
+  {
+   "query": "how much elevation gain is left",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.53
+  },
+  {
+   "query": "where is the next water fountain on the map",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.5
+  },
+  {
+   "query": "what camera should i bring",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.8
+  },
+  {
+   "query": "write a poem about autumn",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.71
+  },
+  {
+   "query": "who won the football match",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.54
+  },
+  {
+   "query": "how to cook pasta on a camping stove",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.04
+  },
+  {
+   "query": "what is the capital of romania",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.59
+  },
+  {
+   "query": "can you book a hotel for me",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 4.04
+  },
+  {
+   "query": "my phone battery drains quickly",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 4.71
+  },
+  {
+   "query": "how do i export my gpx file",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.85
+  },
+  {
+   "query": "which boots are best for wide feet",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": "wounds_blisters",
+   "seconds": 3.43
+  },
+  {
+   "query": "how heavy should my backpack be",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.79
+  },
+  {
+   "query": "what is naismiths rule",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.59
+  },
+  {
+   "query": "are dogs allowed in the national park",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.49
+  },
+  {
+   "query": "how to set up a tent in the wind",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": "lightning",
+   "seconds": 2.53
+  },
+  {
+   "query": "convert 10 miles to kilometres",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.5
+  },
+  {
+   "query": "python code to sort a list",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.54
+  },
+  {
+   "query": "what bird has a red head and black wings",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": "head_spine",
+   "seconds": 3.59
+  },
+  {
+   "query": "how far to the summit",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.89
+  },
+  {
+   "query": "my car wont start at the parking lot",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.66
+  },
+  {
+   "query": "tell me a joke",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.43
+  },
+  {
+   "query": "how do i download the offline map",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.46
+  },
+  {
+   "query": "is the refuge open in october",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.68
+  },
+  {
+   "query": "what should i pack for a winter trek",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 3.26
+  },
+  {
+   "query": "train times to the mountains",
+   "split": "dev",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.59
+  },
+  {
+   "query": "how to take good photos of a mountain view",
+   "split": "test",
+   "expected": null,
+   "model": null,
+   "bm25": null,
+   "seconds": 2.6
+  }
+ ],
+ "answers": [
+  {
+   "query": "blood wont stop coming out of her thigh after the fall",
+   "section": "severe_bleeding",
+   "answer": "Apply a tourniquet 5-7 cm above the thigh wound, between the wound and the heart, and tighten until bleeding stops. Do not remove it once tightened.",
+   "tokens": 35,
+   "new_numbers": []
+  },
+  {
+   "query": "sevre bleeding from the arm what now",
+   "section": "severe_bleeding",
+   "answer": "Apply a tourniquet 5-7 cm above the wound, between the wound and the heart, and tighten it until bleeding stops.",
+   "tokens": 28,
+   "new_numbers": []
+  },
+  {
+   "query": "big gash, soaked two bandanas already and still bleeding",
+   "section": "severe_bleeding",
+   "answer": "Apply a tourniquet 5-7 cm above the wound, between the wound and the heart, and tighten it until bleeding stops. Do not remove it.",
+   "tokens": 33,
+   "new_numbers": []
+  },
+  {
+   "query": "losing a lot of blood, feel faint and cold",
+   "section": "severe_bleeding",
+   "answer": "Losing a lot of blood and feeling faint and cold is a life-threatening emergency. Immediately apply firm direct pressure to the wound with a clean cloth or clothing. If bleeding continues, use a tourniquet 5-7 cm above the wound, between the wound and the heart, never on a joint. Lay the casualty down and keep them warm while waiting for rescue.",
+   "tokens": 75,
+   "new_numbers": []
+  },
+  {
+   "query": "should i pop a blister",
+   "section": "wounds_blisters",
+   "answer": "No, do not pop a blister. Cover it with a soft padded or hydrocolloid plaster.",
+   "tokens": 20,
+   "new_numbers": []
+  },
+  {
+   "query": "small cut on my finger from a knife",
+   "section": "wounds_blisters",
+   "answer": "Stop any bleeding with pressure, then rinse the cut with drinking water and pat it dry. Cover it with a clean dressing or plaster and keep it dry. Do not peel the skin off a burst one; cover it with a soft padded or hydrocolloid plaster.",
+   "tokens": 53,
+   "new_numbers": []
+  },
+  {
+   "query": "blisster on both feet after 20 km",
+   "section": "wounds_blisters",
+   "answer": "Stop walking in footwear causing the blister, change wet socks, and cover it with a soft padded or hydrocolloid plaster. Do not burst the blister.",
+   "tokens": 31,
+   "new_numbers": []
+  },
+  {
+   "query": "how to stop hot spots on my feet",
+   "section": "wounds_blisters",
+   "answer": "Stop the rubbing by changing wet socks and do not keep walking in footwear that is causing the hot spot.",
+   "tokens": 21,
+   "new_numbers": []
+  },
+  {
+   "query": "rolled my ankle and it is swelling up",
+   "section": "sprain_strain",
+   "answer": "Protect and rest the joint; avoid putting weight on it. Apply a cold pack wrapped in cloth for up to 20 minutes every 2 to 3 hours. Wrap a bandage around it for support, ensuring it is not too tight. Raise the limb when resting. Avoid heat, alcohol, and massage for the first couple of days. Treat it as a possible broken bone if you heard a crack, it is deformed, or you cannot take more than a few steps.",
+   "tokens": 98,
+   "new_numbers": []
+  },
+  {
+   "query": "pulled a muscle in my calf",
+   "section": "sprain_strain",
+   "answer": "If you pulled a muscle in your calf, follow these steps:\n\n1.  **Protect and rest**: Avoid putting weight on the calf where you can.\n2.  **Apply cold**: Wrap a cold pack in cloth and apply it for up to 20 minutes every 2 to 3 hours.\n3.  **Support**: Wrap a bandage around the calf for support, ensuring it does not cause numbness, pallor, or coldness in the toes or fingers.\n4.  **Elevate**: Raise the calf when resting.\n5.  **Avoid heat**: Do not use heat, alcohol, or massage for the first couple of days.\n6.  **Monitor**: Treat it as a possible broken bone if you heard a crack, the calf is deformed, or you cannot take more than a few steps.",
+   "tokens": 176,
+   "new_numbers": []
+  },
+  {
+   "query": "ankle is puffy and bruised, should i ice it",
+   "section": "sprain_strain",
+   "answer": "No, do not let icing delay getting off the mountain safely. For the first days, follow the PRICE advice: protect and rest the joint, raise the limb, and wrap a bandage around it for support.",
+   "tokens": 43,
+   "new_numbers": []
+  },
+  {
+   "query": "tweaked my knee on the descent",
+   "section": "sprain_strain",
+   "answer": "Treat it as a possible broken bone if you heard a crack, it is deformed or numb, or you cannot take more than a few steps. Protect and rest the joint; avoid putting weight on it where you can. A cold pack wrapped in cloth for up to 20 minutes every 2 to 3 hours may ease pain. Wrap a bandage around it for support, not so tight that toes or fingers go numb, pale or cold. Raise the limb when resting. Avoid heat, alcohol and massage for the first couple of days.",
+   "tokens": 112,
+   "new_numbers": []
+  },
+  {
+   "query": "her wrist is bent at a weird angle and very painful",
+   "section": "fracture",
+   "answer": "Keep the injured wrist still and support it above and below the injury. Do not try to straighten the bone or push it back into place. Cover any open wound with a clean dressing before supporting the limb. Pad the limb with clothing and support it in the position found; use a sling for an arm. Check fingers or toes for warmth, colour and feeling, and loosen any wrapping if they change. Keep the casualty warm and call 112 if they cannot walk out safely.",
+   "tokens": 98,
+   "new_numbers": []
+  },
+  {
+   "query": "how to make a splint with trekking poles",
+   "section": "fracture",
+   "answer": "The provided text does not answer this question.",
+   "tokens": 9,
+   "new_numbers": []
+  },
+  {
+   "query": "bone is poking out of his shin",
+   "section": "fracture",
+   "answer": "Do not push the bone back in. Cover the open wound with a clean dressing before supporting the limb. Pad the limb with clothing and support it in the position found; use a sling for an arm. Keep the casualty warm and call 112 if they cannot walk out safely.",
+   "tokens": 58,
+   "new_numbers": []
+  },
+  {
+   "query": "brocken leg far from the car park",
+   "section": "fracture",
+   "answer": "Keep the injured leg still and support it above and below the injury. Do not try to straighten the bone or push it back into place. Cover any open wound with a clean dressing before supporting the limb. Pad the leg with clothing and support it in the position found. Check fingers or toes for warmth, colour, and feeling, and loosen any wrapping if they change. Keep the casualty warm and call 112 if they cannot walk out safely.",
+   "tokens": 92,
+   "new_numbers": []
+  },
+  {
+   "query": "she was knocked out for a minute after slipping",
+   "section": "head_spine",
+   "answer": "Do not move her. Call 112 immediately for a fall from height, loss of consciousness, or trouble walking. Keep her head, neck, and back in line with her body, pad both sides with rolled clothing, and keep her on her side if she vomits or has blood. If she is not breathing normally, start CPR. Stay with her for at least 24 hours and get help if symptoms appear or worsen.",
+   "tokens": 90,
+   "new_numbers": []
+  },
+  {
+   "query": "bumped my head hard and now i keep throwing up",
+   "section": "head_spine",
+   "answer": "If you keep throwing up, you must roll them onto their side to keep the head, neck, and back in line. If they are not breathing normally, start CPR.",
+   "tokens": 35,
+   "new_numbers": []
+  },
+  {
+   "query": "should i move him, he landed on his back and it hurts",
+   "section": "head_spine",
+   "answer": "Do not move him unless he is in immediate danger. Ask him not to move.",
+   "tokens": 17,
+   "new_numbers": []
+  },
+  {
+   "query": "fell off a boulder and seems dazed with a headache after hitting skull",
+   "section": "head_spine",
+   "answer": "Do not move the casualty unless they are in immediate danger. Call 112 for a fall from height, neck or back pain, numbness, weakness, loss of consciousness, a fit, repeated vomiting, confusion, drowsiness, clear fluid or blood from ears or nose, changed sight or hearing, trouble walking or speaking, or if they take blood thinners.\n\nSteady the head in line with the body with your hands, and pad both sides with rolled clothing. If they are unresponsive, open the airway by lifting the jaw without tilting the neck, and check breathing. If you cannot keep the airway clear of vomit or blood, or must leave them, roll them onto their side, keeping head, neck and back in line. If they are not breathing normally, start CPR. For a minor bump, stay with them for at least 24 hours and get help if symptoms appear or worsen.",
+   "tokens": 192,
+   "new_numbers": []
+  },
+  {
+   "query": "we are soaked and freezing and she is getting clumsy",
+   "section": "hypothermia",
+   "answer": "Get her out of wind, rain, and snow; insulate her from the ground. Handle her gently and keep her lying or sitting still. Wrap her in dry layers, a sleeping bag, and a waterproof or foil layer, covering the head and neck. Remove wet clothes only once sheltered. Put heat packs, wrapped, on the chest, armpits, and back, not on arms and legs, and check the skin often. Give warm sweet drinks and food only if she is fully alert. Do not rub her limbs, give alcohol, or use a hot bath. Call 112. If she is confused, drowsy, or has stopped shivering, treat it as serious.",
+   "tokens": 143,
+   "new_numbers": []
+  },
+  {
+   "query": "hypothermai signs and treatment",
+   "section": "hypothermia",
+   "answer": "Signs: Dangerously low body temperature from cold, wind, or wet causes shivering, clumsiness, slurred speech, tiredness, confusion, stumbling, and shivering that stops while the person is still cold.\n\nTreatment:\n1. Get them out of wind, rain, and snow; insulate them from the ground.\n2. Handle them gently and keep them lying or sitting still; rough movement can upset the heart.\n3. Wrap them in dry layers, a sleeping bag, and a waterproof or foil layer, covering the head and neck. Remove wet clothes only once sheltered.\n4. Put heat packs, wrapped, on the chest, armpits, and back; do not put them on arms and legs. Check the skin often.\n5. Give warm sweet drinks and food only if they are fully alert.\n6. Do not rub their limbs, give alcohol, or use a hot bath.\n7. Call 112. If they are confused, drowsy, or have stopped shivering, treat it as serious.\n8. If they are unresponsive, look for breathing for up to 1 minute; if there are none, start CPR.",
+   "tokens": 248,
+   "new_numbers": []
+  },
+  {
+   "query": "how to warm someone who is too cold",
+   "section": "hypothermia",
+   "answer": "Get them out of wind, rain, and snow; insulate them from the ground. Handle them gently and keep them lying or sitting still. Wrap them in dry layers, a sleeping bag, and a waterproof or foil layer, covering the head and neck. Remove wet clothes only once sheltered. Put heat packs, wrapped, on the chest, armpits, and back, not on arms and legs, and check the skin often. Give warm sweet drinks and food only if they are fully alert. Do not rub their limbs, give alcohol, or use a hot bath. Call 112. If they are confused, drowsy, or have stopped shivering, treat it as serious.",
+   "tokens": 143,
+   "new_numbers": []
+  },
+  {
+   "query": "wet through, windy, and my buddy is acting drunk from the cold",
+   "section": "hypothermia",
+   "answer": "Get them out of wind, rain, and snow, and insulate them from the ground. Handle them gently and keep them lying or sitting still; rough movement can upset the heart. Wrap them in dry layers, a sleeping bag, and a waterproof or foil layer, covering the head and neck. Remove wet clothes only once sheltered. Put heat packs, wrapped, on the chest, armpits, and back, not on arms and legs, and check the skin often. Give warm sweet drinks and food only if they are fully alert. Do not rub their limbs, give alcohol, or use a hot bath. Call 112. If they are confused, drowsy, or have stopped shivering, treat it as serious.",
+   "tokens": 151,
+   "new_numbers": []
+  },
+  {
+   "query": "toes feel like wood and look waxy",
+   "section": "frostbite",
+   "answer": "If your toes feel like wood and look waxy, this indicates frostbite. Follow these steps:\n\n1.  **Do not rub the area** or rub snow on it.\n2.  **Do not warm it** at a stove, fire, or heater.\n3.  **Do not thaw** the part if it could freeze again before you reach care, including if you must still walk on a frozen foot.\n4.  If help is more than about 2 hours away and refreezing can be ruled out, rewarm in warm water at 37-39 C (comfortable to an uninjured hand).\n5.  After thawing, dry gently, cover loosely with a clean bulky dressing, and raise the part.\n6.  Avoid walking on it until you reach medical care.\n7.  Get medical care for any hard, numb, blistered, or discoloured skin.",
+   "tokens": 193,
+   "new_numbers": []
+  },
+  {
+   "query": "frostbite on nose",
+   "section": "frostbite",
+   "answer": "If frostbite is on your nose, follow these steps:\n1. Treat hypothermia first if present and get into shelter.\n2. Remove rings, wet gloves, and tight items.\n3. Do not rub the area or rub snow on it, and do not warm it at a stove, fire, or heater.\n4. Do not thaw the nose if it could freeze again before you reach care, including if you must still walk on a frozen nose.\n5. If help is more than about 2 hours away and refreezing can be ruled out, rewarm in warm water at 37-39 C (comfortable to an uninjured hand).\n6. After thawing, dry gently, cover loosely with a clean bulky dressing, raise the part, and avoid walking on it.\n7. Get medical care for any hard, numb, blistered, or discoloured skin.",
+   "tokens": 190,
+   "new_numbers": []
+  },
+  {
+   "query": "black blisters on fingers after the cold night",
+   "section": "frostbite",
+   "answer": "Do not rub the area or rub snow on it, and do not warm it at a stove, fire or heater. If help is more than about 2 hours away and refreezing can be ruled out, rewarm in warm water at 37-39 C (comfortable to an uninjured hand). After thawing, dry gently, cover loosely with a clean bulky dressing, raise the part and avoid walking on it. Get medical care for any hard, numb, blistered or discoloured skin.",
+   "tokens": 106,
+   "new_numbers": []
+  },
+  {
+   "query": "forstbite rewarming water temperature",
+   "section": "frostbite",
+   "answer": "37-39 C (comfortable to an uninjured hand).",
+   "tokens": 15,
+   "new_numbers": []
+  },
+  {
+   "query": "he is burning hot and talking nonsense on a 35 degree day",
+   "section": "heat_illness",
+   "answer": "Do not give drinks. Move them into shade, remove extra layers, spray or sponge with cool water, and fan hard.",
+   "tokens": 25,
+   "new_numbers": []
+  },
+  {
+   "query": "cramps and nausea from the heat",
+   "section": "heat_illness",
+   "answer": "If you have cramps and nausea from the heat, move into shade, remove extra layers, and spray or sponge with cool water while fanning. Drink water or a rehydration drink if you are alert. Call 112 if the symptoms do not improve after 30 minutes of cooling and drinking.",
+   "tokens": 63,
+   "new_numbers": []
+  },
+  {
+   "query": "think i have sunstroke",
+   "section": "heat_illness",
+   "answer": "If you think you have sunstroke (heat stroke), assume it is an emergency immediately. Call 112 and start cooling your whole body as fast as possible, ideally by immersion in cold water. If you cannot get cold water, soak your skin with the coldest water you have and fan hard. Do not give drinks to someone who is confused, drowsy, or unconscious. Keep cooling until help arrives or they think clearly again.",
+   "tokens": 90,
+   "new_numbers": []
+  },
+  {
+   "query": "heat exaustion symptoms",
+   "section": "heat_illness",
+   "answer": "Based on the text provided, heat exhaustion symptoms include: heavy sweating, dizziness, headache, nausea, cramps, and thirst.",
+   "tokens": 27,
+   "new_numbers": []
+  },
+  {
+   "query": "cant sleep and feel sick at the high camp",
+   "section": "altitude_illness",
+   "answer": "Stop ascending immediately and rest; do not sleep higher until your symptoms have gone. If they are severe, do not settle, or do not settle, descend at least 300 to 1000 m. If you have confusion or loss of balance, descend immediately and call 112. If you are breathless at rest or have a persistent cough, descend at least 1000 m with as little exertion as possible and call 112. Use supplemental oxygen or a portable pressure chamber if available, especially when descent is not possible.",
+   "tokens": 117,
+   "new_numbers": []
+  },
+  {
+   "query": "he is staggering like drunk above 4000 m",
+   "section": "altitude_illness",
+   "answer": "He has HACE (brain swelling). Descend immediately and call 112.",
+   "tokens": 18,
+   "new_numbers": []
+  },
+  {
+   "query": "acute mountain sickness treatment",
+   "section": "altitude_illness",
+   "answer": "Stop ascending at the first symptoms and rest; do not sleep higher until symptoms have gone. If symptoms are severe, get worse, or do not settle, descend immediately by 300 to 1000 m. Confusion or loss of balance suggests HACE, a brain emergency: descend immediately and call 112. Breathlessness at rest or a persistent cough suggests HAPE: descend at least 1000 m with as little exertion as possible and call 112. Use supplemental oxygen or a portable pressure chamber if available, especially when descent is not possible.",
+   "tokens": 122,
+   "new_numbers": []
+  },
+  {
+   "query": "dizzy with no appetite after gaining 1200 m of elevation today",
+   "section": "altitude_illness",
+   "answer": "Based on the text provided, you should **descend immediately** if your symptoms are severe, get worse, or do not settle.\n\nThe text states that **dizziness** is a symptom of acute mountain sickness (AMS). Since you are experiencing dizziness, you should follow the general advice to stop ascending and rest, but if the dizziness is severe or accompanied by other symptoms like confusion or loss of balance, you must descend immediately and call 112.",
+   "tokens": 95,
+   "new_numbers": []
+  },
+  {
+   "query": "he collapsed and is not breathing",
+   "section": "heart_stroke_cpr",
+   "answer": "Call 112 immediately and put the phone on speaker. Unresponsive and not breathing normally means you must start CPR: push hard and fast in the center of the chest 5-6 cm deep at 100-120 per minute. Add 2 rescue breaths after every 30 pushes if trained. Send someone for an AED if available and follow its voice prompts.",
+   "tokens": 82,
+   "new_numbers": []
+  },
+  {
+   "query": "how to do cpr",
+   "section": "heart_stroke_cpr",
+   "answer": "To do CPR, follow these steps:\n1. Call 112 immediately and put the phone on speaker.\n2. If the person is unresponsive and not breathing normally (gasps do not count), start CPR by pushing hard and fast in the center of the chest 5-6 cm deep at 100-120 per minute.\n3. Add 2 rescue breaths after every 30 pushes if you are trained.\n4. Send someone for an AED if one is near and follow its voice prompts.",
+   "tokens": 114,
+   "new_numbers": []
+  },
+  {
+   "query": "unresponsive man on the path, no pulse",
+   "section": "heart_stroke_cpr",
+   "answer": "Call 112 immediately and put the phone on speaker. Unresponsive and not breathing normally: start CPR, pushing hard and fast in the centre of the chest, 5-6 cm deep, 100-120 per minute. Add 2 rescue breaths after every 30 pushes if trained. Send someone for a defibrillator (AED) if one is near, and follow its voice prompts.",
+   "tokens": 89,
+   "new_numbers": []
+  },
+  {
+   "query": "should i give aspirin for chest tightness",
+   "section": "heart_stroke_cpr",
+   "answer": "No. If the chest pain is from a heart attack, give one aspirin (about 300 mg) only if the person is alert and not allergic to it. Never give aspirin for stroke signs.",
+   "tokens": 44,
+   "new_numbers": []
+  },
+  {
+   "query": "bee sting how to treat",
+   "section": "anaphylaxis_stings",
+   "answer": "For a bee sting with local swelling only, clean it, cool it, and watch for signs of anaphylaxis (sudden swelling, wheeze, difficulty breathing, faintness, pale or blue skin). If these signs occur, use an adrenaline auto-injector at once, call 112, lie them down with legs raised (or sit up if breathing is hard), and if they stop breathing normally, start CPR. If no better after 5 minutes, use a second auto-injector.",
+   "tokens": 105,
+   "new_numbers": []
+  },
+  {
+   "query": "how to use an epipen",
+   "section": "anaphylaxis_stings",
+   "answer": "Use their adrenaline (epinephrine) auto-injector at once if they have one. If no better after 5 minutes, use a second auto-injector.",
+   "tokens": 36,
+   "new_numbers": []
+  },
+  {
+   "query": "hornet got me on the neck",
+   "section": "anaphylaxis_stings",
+   "answer": "If you have a hornet sting on your neck, follow these steps:\n\n1.  **Do not** scratch or pull the sting out.\n2.  **Clean** the area with water and soap.\n3.  **Cool** the area with a cold compress.\n4.  **Watch** for signs of an allergic reaction (swelling of lips, tongue, throat, wheezing, faintness, pale/blue skin, or hives).\n5.  **Call 112** and say \"anaphylaxis\" immediately if you experience any of the above symptoms.\n6.  **Lie down** with legs raised; if breathing is hard, sit up. Do not let the person stand or walk.\n7.  **Use** a second adrenaline (epinephrine) auto-injector if you have one and the reaction is not improving after 5 minutes.\n8.  **Start CPR** immediately if the person stops breathing normally.",
+   "tokens": 205,
+   "new_numbers": []
+  },
+  {
+   "query": "my tongue feels big and i cant breathe after a sting",
+   "section": "anaphylaxis_stings",
+   "answer": "If your tongue feels big and you cannot breathe after a sting, this is an anaphylaxis reaction. You must use your adrenaline (epinephrine) auto-injector at once. Call 112 and say anaphylaxis. Lie down with legs raised; if breathing is hard, sit up. Do not let them stand or walk. If no better after 5 minutes, use a second auto-injector. If they stop breathing normally, start CPR.",
+   "tokens": 99,
+   "new_numbers": []
+  },
+  {
+   "query": "bitten by an adder in the grass",
+   "section": "snakebite",
+   "answer": "Move away from the snake; do not try to catch or kill it. Call 112 even if you feel fine. Keep the bitten limb as still as possible; lie on your left side if you can, and be carried out if possible. Remove rings, boots and tight clothing near the bite before swelling starts. Do not cut or suck the bite, put ice on it, or apply a tourniquet or tight band. Take paracetamol for pain; avoid aspirin and ibuprofen, which can worsen bleeding. If the person stops breathing normally, start CPR. Note the time of the bite and the snake's appearance, or photograph it from a safe distance.",
+   "tokens": 139,
+   "new_numbers": []
+  },
+  {
+   "query": "two little fang marks on my hand after reaching into rocks and it is swelling",
+   "section": "snakebite",
+   "answer": "Do not cut or suck the bite, do not apply ice, and do not use a tourniquet or tight band. Take paracetamol for pain. Keep the limb as still as possible and lie on your left side if you can. Note the time of the bite and the snake's appearance.",
+   "tokens": 61,
+   "new_numbers": []
+  },
+  {
+   "query": "snak bite far from hospital",
+   "section": "snakebite",
+   "answer": "If the person stops breathing normally, start CPR.",
+   "tokens": 10,
+   "new_numbers": []
+  },
+  {
+   "query": "a serpent with zigzag on its back nipped my dog walking friend's foot",
+   "section": "snakebite",
+   "answer": "Do not cut or suck the bite, do not apply ice, and do not use a tourniquet or tight band. Take paracetamol for pain. Keep the dog as still as possible and lie on its left side if possible. Note the time of the bite and photograph the serpent from a safe distance.",
+   "tokens": 63,
+   "new_numbers": []
+  },
+  {
+   "query": "how to remove a tick",
+   "section": "ticks",
+   "answer": "Remove the tick as soon as you find it using fine-tipped tweezers or a tick tool. Grasp it as close to the skin as possible and pull straight up with steady pressure without twisting. Do not burn, freeze, or smother it. Clean the bite with soap and water and note the date.",
+   "tokens": 64,
+   "new_numbers": []
+  },
+  {
+   "query": "round red rash weeks after a walk in the woods, was bitten by a tick",
+   "section": "ticks",
+   "answer": "Yes. See a doctor if a rash, fever, or flu-like illness appears in the following weeks.",
+   "tokens": 21,
+   "new_numbers": []
+  },
+  {
+   "query": "tik bite what to do",
+   "section": "ticks",
+   "answer": "Remove the tick as soon as you find it using fine-tipped tweezers or a tick tool, grasping it as close to the skin as possible and pulling straight up without twisting. Clean the bite with soap and water and note the date. See a doctor if a rash, fever, or flu-like illness appears in the following weeks.",
+   "tokens": 69,
+   "new_numbers": []
+  },
+  {
+   "query": "is there a vaccine for tick borne encephalitis",
+   "section": "ticks",
+   "answer": "Yes, there is a vaccine for tick-borne encephalitis, which can be spread by ticks from grass and woodland.",
+   "tokens": 26,
+   "new_numbers": []
+  },
+  {
+   "query": "where to hide from lightning",
+   "section": "lightning",
+   "answer": "Do not hide in tents or open shelters; a building or hard-topped vehicle does. Spread the group out, do not lie flat, and set aside metal poles. Wait 30 minutes after the last thunder before moving back up.",
+   "tokens": 48,
+   "new_numbers": []
+  },
+  {
+   "query": "hear thunder and see flashes near the summit",
+   "section": "lightning",
+   "answer": "Get off the summit, ridges, and hills immediately. Wait 30 minutes after the last thunder before moving back up.",
+   "tokens": 26,
+   "new_numbers": []
+  },
+  {
+   "query": "lightening safety above treeline",
+   "section": "lightning",
+   "answer": "Lightning safety above the treeline is not addressed in the provided text.",
+   "tokens": 15,
+   "new_numbers": []
+  },
+  {
+   "query": "my hair is standing up and there are dark clouds, storm overhead",
+   "section": "lightning",
+   "answer": "Do not move. Wait 30 minutes after the last thunder before moving back up.",
+   "tokens": 18,
+   "new_numbers": []
+  },
+  {
+   "query": "how to purify river water",
+   "section": "dehydration_water",
+   "answer": "Do not drink untreated river water. Boil it for 1 minute if below 2000 m; boil for 3 minutes if above 2000 m. Use filters first, then disinfect chemically (e.g., iodine or chlorine) for full protection against viruses like Cryptosporidium.",
+   "tokens": 66,
+   "new_numbers": []
+  },
+  {
+   "query": "ran out of water and have a headache",
+   "section": "dehydration_water",
+   "answer": "Drink to thirst during exercise rather than forcing large volumes. If you are confused, hard to wake, breathing fast, or have cold, pale or blotchy skin, call 112. Treat natural water before drinking by boiling for 1 minute (or 3 minutes if above 2000 m).",
+   "tokens": 64,
+   "new_numbers": []
+  },
+  {
+   "query": "how long should i boil water",
+   "section": "dehydration_water",
+   "answer": "Boil water for 1 minute if below 2000 m; boil for 3 minutes if above 2000 m.",
+   "tokens": 30,
+   "new_numbers": []
+  },
+  {
+   "query": "dehidration signs",
+   "section": "dehydration_water",
+   "answer": "Thirst, dark urine, headache, dizziness, and tiredness.",
+   "tokens": 15,
+   "new_numbers": []
+  },
+  {
+   "query": "we are lost and it is getting dark",
+   "section": "rescue",
+   "answer": "Stay where you are until the rescue team makes contact, keep the phone charged, and put on spare clothing to stay warm in the dark.",
+   "tokens": 28,
+   "new_numbers": []
+  },
+  {
+   "query": "no phone signal and we are stuck on a ledge",
+   "section": "rescue",
+   "answer": "If you have no phone signal, call 112 and ask for mountain rescue. Give your location and casualty details. Stay put until the rescue team makes contact, keep the phone charged, and use the Alpine distress signal (six whistles or flashes in a minute, pause a minute, repeat) while waiting.",
+   "tokens": 64,
+   "new_numbers": []
+  },
+  {
+   "query": "how to signal a helicopter team with a torch",
+   "section": "rescue",
+   "answer": "The provided text does not contain information on how to signal a helicopter team with a torch.",
+   "tokens": 18,
+   "new_numbers": []
+  },
+  {
+   "query": "what do i tell the rescuers on the phone",
+   "section": "rescue",
+   "answer": "Tell them your location (coordinates), casualties' names, ages, injuries, how many are in your group, and your phone number.",
+   "tokens": 27,
+   "new_numbers": []
+  }
+ ],
+ "cold_answer_timing": {
+  "questions": 8,
+  "median_first_token_s": 1.8,
+  "median_total_s": 8.4
+ }
+}
