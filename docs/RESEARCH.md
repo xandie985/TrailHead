@@ -163,6 +163,14 @@ The main gain is the drop in wrong answers: when the new system fails, it says s
 
 **Limitation.** No fall detection, no message sending, no daylight or weather warnings. Trailhead is not a safety device.
 
+## 11. Small models on the device
+
+**Finding.** Weights can be stored in 4 bits, either after training [52] or with quantisation in the training loop [53], and models can be designed or trained for phone budgets [54] [55]. Weights can also be streamed from flash storage to save memory [56]. A model's reply can be forced into a given shape during decoding [57].
+
+**What we did.** Compared six small models on the first-aid questions, constraining the choice of section with a grammar. See [LOCAL_MODELS.md](LOCAL_MODELS.md). We used published quantised files and did no quantisation or training ourselves.
+
+**Limitation.** Measured on a cloud processor, not a phone.
+
 ## Future scope
 
 Effort: S (days), M (one to three weeks), L (a month or more).
@@ -245,3 +253,9 @@ Effort: S (days), M (one to three weeks), L (a month or more).
 49. Faulhaber et al. "Fall-related accidents among hikers in the Austrian Alps: a 9-year retrospective study." BMJ Open Sport & Exercise Medicine 3(1):e000304, 2017. https://doi.org/10.1136/bmjsem-2017-000304 (abstract)
 50. Faulhaber et al. "Characteristics of victims of fall-related accidents during mountain hiking." Int. J. Environmental Research and Public Health 17(3):1115, 2020. https://doi.org/10.3390/ijerph17031115 (partial)
 51. The Guardian. "Social media and map apps blamed for record rise in mountain rescue callouts." 2025. https://www.theguardian.com/world/2025/apr/16/record-high-british-mountain-rescue-callouts-social-media-map-apps (full)
+52. Frantar, Ashkboos, Hoefler, Alistarh. "GPTQ: accurate post-training quantization for generative pre-trained transformers." ICLR 2023. https://arxiv.org/abs/2210.17323 (metadata only)
+53. Jacob et al. "Quantization and training of neural networks for efficient integer-arithmetic-only inference." CVPR 2018. https://arxiv.org/abs/1712.05877 (metadata only)
+54. Liu et al. "MobileLLM: optimizing sub-billion parameter language models for on-device use cases." ICML 2024. https://arxiv.org/abs/2402.14905 (metadata only)
+55. Abdin et al. "Phi-3 technical report: a highly capable language model locally on your phone." 2024. https://arxiv.org/abs/2404.14219 (metadata only)
+56. Alizadeh et al. "LLM in a flash: efficient large language model inference with limited memory." ACL 2024. https://arxiv.org/abs/2312.11514 (metadata only)
+57. Willard, Louf. "Efficient guided generation for large language models." 2023. https://arxiv.org/abs/2307.09702 (metadata only)

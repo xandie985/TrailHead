@@ -52,7 +52,7 @@ This repository holds the Python showcase. An offline-first Android and web app 
 
 ## Research behind it
 
-[docs/RESEARCH.md](docs/RESEARCH.md) covers 51 papers, articles and technical documents: what each one found, which ideas are implemented, what I changed, and what is left. The main ones in the code:
+[docs/RESEARCH.md](docs/RESEARCH.md) covers 57 papers, articles and technical documents: what each one found, which ideas are implemented, what I changed, and what is left. The main ones in the code:
 
 - **Map matching:** the cost terms of Newson & Krumm (2009), reduced to one known route
 - **GPS filtering:** Kalman (1960) with a Rauch–Tung–Striebel smoother, motivated by Ranacher et al. (2016) on why GPS overstates distance
