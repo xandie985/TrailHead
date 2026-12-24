@@ -1,0 +1,461 @@
+@font-face {
+  font-family: Outfit;
+  src: url("/fonts/outfit-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("/fonts/outfit-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("/fonts/share-tech-mono-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #f4f6f1;
+  --panel: #ffffff;
+  --line: #cdd5cb;
+  --text: #18221d;
+  --muted: #55625a;
+  --bar: #1f4a38;
+  --bar-text: #ffffff;
+  --accent: #1f5a41;
+  --accent-text: #ffffff;
+  --route: #d2430b;
+  --warn-bg: #fff1d6;
+  --warn-line: #b26a00;
+  --bad: #a3231a;
+  --bad-bg: #fde8e5;
+  --good: #1f6b45;
+  font-family: Outfit, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #12181a;
+    --panel: #1a2224;
+    --line: #35423f;
+    --text: #eaf0eb;
+    --muted: #a5b3ab;
+    --bar: #12181a;
+    --bar-text: #eaf0eb;
+    --accent: #ffb020;
+    --accent-text: #1b1300;
+    --route: #ffb020;
+    --warn-bg: #33270d;
+    --warn-line: #ffb020;
+    --bad: #ff9a8d;
+    --bad-bg: #3a1714;
+    --good: #7fd6a4;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+}
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+h1,
+h2 {
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 1.6rem;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 1.15rem;
+}
+p,
+dl,
+ul,
+figure {
+  margin: 0;
+}
+a {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--route);
+  outline-offset: 2px;
+}
+.muted {
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+button.danger {
+  color: var(--bad);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: env(safe-area-inset-top) max(1rem, env(safe-area-inset-right)) 0
+    max(1rem, env(safe-area-inset-left));
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.bar a {
+  color: var(--bar-text);
+  text-decoration: none;
+}
+.brand {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+.bar nav {
+  display: flex;
+}
+.bar nav a {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 0 0.8rem;
+  border-bottom: 3px solid transparent;
+}
+.bar nav a[aria-current] {
+  border-color: #ffb020;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.notice-error {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.warning {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  background: var(--warn-bg);
+}
+
+.page {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem calc(2rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1.1rem;
+}
+.page section {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+}
+.prose {
+  gap: 0.8rem;
+}
+.prose h2 {
+  margin-top: 0.8rem;
+}
+.prose ul {
+  padding-left: 1.2rem;
+}
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.trek-list,
+.rows {
+  list-style: none;
+  padding: 0;
+}
+.trek-list {
+  display: grid;
+  gap: 0.7rem;
+}
+.trek-row {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: inherit;
+  text-decoration: none;
+}
+.trek-row:hover {
+  border-color: var(--accent);
+}
+.trek-row strong {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rows {
+  width: 100%;
+}
+.row-main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.row-end {
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  flex: 0 0 5.6rem;
+  text-align: center;
+  font-weight: 600;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid currentcolor;
+  border-radius: 6px;
+}
+.status-ok {
+  color: var(--good);
+}
+.status-wait {
+  color: var(--muted);
+}
+.status-missing {
+  color: var(--bad);
+}
+.speed-map {
+  width: 100%;
+  height: 16rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.speed-map.idle {
+  display: none;
+}
+
+.trek {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.map-panel {
+  position: relative;
+  height: 46dvh;
+  min-height: 15rem;
+  background: var(--panel);
+}
+.map {
+  position: absolute;
+  inset: 0;
+}
+.map-note {
+  position: absolute;
+  z-index: 2;
+  top: 0.6rem;
+  left: 0.6rem;
+  max-width: calc(100% - 4.5rem);
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.trek-details {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  padding: 1.2rem 1rem calc(2rem + env(safe-area-inset-bottom));
+}
+.trek-details section {
+  display: grid;
+  gap: 0.5rem;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.8rem 1.2rem;
+}
+.stat dt {
+  color: var(--muted);
+}
+.stat dd {
+  margin: 0;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.readout {
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-plot {
+  position: relative;
+  height: 8.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.profile-plot:focus-within {
+  outline: 3px solid var(--route);
+  outline-offset: 2px;
+}
+.profile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.profile polygon {
+  fill: color-mix(in srgb, var(--route) 18%, transparent);
+}
+.profile polyline,
+.profile line {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+.profile line {
+  stroke: #0b63ce;
+}
+.profile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  /* Lets a vertical swipe that starts on the chart scroll the page. */
+  touch-action: pan-y;
+}
+.profile figcaption {
+  margin-top: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-pin,
+.pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  flex: none;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #616161;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+}
+.pin-water {
+  background: #1d6fb8;
+}
+.pin-sleep {
+  background: #2e7d32;
+}
+.pin-exit {
+  background: #c62828;
+}
+.pin-view {
+  background: #6a4c93;
+}
+.pin-hazard {
+  background: #ef6c00;
+}
+.pin-start {
+  background: #1f6b45;
+}
+.pin-end {
+  background: #18221d;
+}
+.maplibregl-popup {
+  color: #18221d;
+  font: inherit;
+}
+.maplibregl-ctrl-scale {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--text);
+}
+/* The library's 29 px buttons are too small for a gloved finger. */
+.maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  border-radius: 0;
+}
+
+@media (min-width: 60rem) {
+  .trek {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27rem;
+  }
+  .map-panel {
+    position: sticky;
+    top: 0;
+    height: calc(100dvh - 53px);
+  }
+}

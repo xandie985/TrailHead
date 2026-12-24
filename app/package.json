@@ -1,0 +1,49 @@
+{
+  "name": "trailhead-app",
+  "version": "0.1.0",
+  "description": "Offline-first trail computer for Android and the web",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
+    "@preact/signals": "^2.12.0",
+    "@protomaps/basemaps": "^5.7.2",
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
+    "maplibre-gl": "^6.23.1",
+    "pmtiles": "^4.5.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@capacitor/cli": "^9.2.1",
+    "@playwright/test": "1.63.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-assets.ts",
+    "dev": "npm run prepare:assets && vite",
+    "build": "npm run prepare:assets && tsc && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "check": "biome check . && tsc",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "android:sync": "npm run build && cap sync android",
+    "test:android": "node -e \"require('node:fs').mkdirSync('test-results', { recursive: true })\" && node tests/android/airplane-mode.ts",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  }
+}
