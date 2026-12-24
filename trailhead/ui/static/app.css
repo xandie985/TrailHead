@@ -184,8 +184,8 @@ gradio-app {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
+  /* Links stay on the left: Hugging Face puts its own badge over the top right corner. */
+  gap: 8px 56px;
   padding: 12px 0;
   background: var(--th-forest);
   box-shadow: 0 0 0 100vmax var(--th-forest);

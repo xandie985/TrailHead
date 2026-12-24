@@ -1,6 +1,6 @@
 # Trailhead project report
 
-State of the code on 2026-12-24, version 0.3.0. For the reasoning and measurements behind the algorithms see [RESEARCH.md](RESEARCH.md); for future work see [ROADMAP.md](ROADMAP.md).
+State of the code on 2026-12-24, version 0.3.1. For the reasoning and measurements behind the algorithms see [RESEARCH.md](RESEARCH.md); for future work see [ROADMAP.md](ROADMAP.md).
 
 ## Status
 
