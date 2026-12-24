@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+# Copied from the showcase by scripts/prepare-assets.ts
+public/packs/
+public/fonts/
+public/examples/

@@ -23,7 +23,7 @@ A trail computer for hikers. Load a GPX route, split it into days, walk it with 
 
 ![Off-route alert with the direction back to the trail](docs/images/navigate.png)
 
-This repository holds the Python showcase. An offline-first Android and web app built on the same algorithms is [planned here too](docs/ROADMAP.md).
+This repository holds the Python showcase. An offline-first Android and web app built on the same algorithms is in [`app/`](https://github.com/xandie985/TrailHead/tree/main/app), as an early preview. It works without internet on a real phone, and draws its map at 120 frames per second on a Pixel 10.
 
 ## What it does
 
@@ -129,7 +129,7 @@ Set the repository variable `HF_SPACE` (`user/space-name`) and the secret `HF_TO
 
 1. Record real walks against a measured reference, and tune the filter on them
 2. A clinician's review of the first-aid guide
-3. The Android and web app: offline map packs, background tracking, on-device storage
+3. The Android and web app: downloadable maps, background tracking, live guidance
 
 Details are in the [roadmap](docs/ROADMAP.md) and [future scope](docs/RESEARCH.md#future-scope).
 
