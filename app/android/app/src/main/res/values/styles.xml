@@ -6,6 +6,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Shows behind the status bar where an older WebView does not draw there. -->
+        <item name="android:windowBackground">@color/header</item>
     </style>
 
 

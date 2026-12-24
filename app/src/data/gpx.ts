@@ -57,7 +57,8 @@ const children = (parent: Element, name: string): Element[] =>
 const childText = (parent: Element, name: string): string =>
   children(parent, name)[0]?.textContent ?? '';
 
-const NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+// Each digit can match in one place only, so a hostile megabyte of digits cannot stall the app.
+const NUMBER = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
 
 function toNumber(text: string | null, what: string): number {
   const trimmed = text?.trim() ?? '';

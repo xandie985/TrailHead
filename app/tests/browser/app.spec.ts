@@ -147,6 +147,28 @@ test('shows the position on the route from the keyboard', async ({ page }) => {
   );
 });
 
+test('opens a place on the map from the keyboard', async ({ page }) => {
+  await openExample(page);
+  await page.getByRole('button', { name: 'Celvet, peak' }).press('Enter');
+  await expect(page.locator('.maplibregl-popup')).toHaveText('Celvet, peak');
+});
+
+test('stays on the screen someone moved to during an import', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Trento loop/ })).toBeVisible();
+  const line = Array.from({ length: 20_000 }, (_, i): [number, number, number] => [
+    46 + i * 1e-5,
+    11,
+    500,
+  ]);
+  await importFile(page, gpx('Long walk', line));
+  await page.getByRole('link', { name: 'About' }).click();
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole('heading', { name: 'About Trailhead' })).toBeVisible();
+  await page.getByRole('link', { name: 'Treks' }).click();
+  await expect(page.getByRole('link', { name: /Long walk/ })).toBeVisible();
+});
+
 test('exports a GPX file that imports again', async ({ page }) => {
   await openExample(page);
   const download = page.waitForEvent('download');

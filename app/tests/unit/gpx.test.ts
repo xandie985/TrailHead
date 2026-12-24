@@ -104,6 +104,12 @@ describe('routeToGpx', () => {
     expect(again.waypoints[0]).toMatchObject({ name: '<b>&', type: 'spring', source: 'osm' });
   });
 
+  it('refuses a huge malformed number at once', () => {
+    const digits = '1'.repeat(1_000_000);
+    const file = `<gpx><trk><trkseg><trkpt lat="${digits}x" lon="1"/></trkseg></trk></gpx>`;
+    expect(() => parseGpx(new TextEncoder().encode(file))).toThrow('non-numeric latitude');
+  });
+
   it('writes no heights when none are known', () => {
     const route = buildRoute('Flat', [
       [46, 11, null],

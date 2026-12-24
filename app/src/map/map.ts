@@ -1,4 +1,5 @@
 /** MapLibre set up for offline use: tiles come from the verified pack, never from the network. */
+import type { FeatureCollection, GeoJSON } from 'geojson';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -13,7 +14,7 @@ const protocol = new Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
 
 const darkMode = matchMedia('(prefers-color-scheme: dark)');
-const EMPTY = { type: 'FeatureCollection', features: [] } as const;
+const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
 
 export function createMap(container: HTMLElement, pack: Pack | null): maplibregl.Map {
   if (pack) protocol.add(new PMTiles(new BlobSource(pack.id, pack.data)));
@@ -43,6 +44,9 @@ function markerElement(className: string, text: string, label: string): HTMLElem
   element.className = `map-pin ${className}`;
   element.textContent = text;
   element.setAttribute('aria-label', label);
+  // A key press also makes a button click. MapLibre would open the popup on one and close it on
+  // the other.
+  element.addEventListener('keypress', (event) => event.stopImmediatePropagation());
   return element;
 }
 
@@ -61,6 +65,7 @@ export function showRoute(container: HTMLElement, pack: Pack | null, route: Rout
     maxZoom: 16,
   });
 
+  let marked: GeoJSON = EMPTY;
   const drawRoute = () => {
     const line = {
       type: 'Feature',
@@ -68,7 +73,7 @@ export function showRoute(container: HTMLElement, pack: Pack | null, route: Rout
       geometry: { type: 'LineString', coordinates: route.points.map((p) => [p.lon, p.lat]) },
     } as const;
     map.addSource('route', { type: 'geojson', data: line });
-    map.addSource('position', { type: 'geojson', data: EMPTY });
+    map.addSource('position', { type: 'geojson', data: marked });
     const round = { 'line-cap': 'round', 'line-join': 'round' } as const;
     map.addLayer({
       id: 'route-casing',
@@ -118,17 +123,14 @@ export function showRoute(container: HTMLElement, pack: Pack | null, route: Rout
 
   return {
     showPosition(position) {
-      const source = map.getSource<maplibregl.GeoJSONSource>('position');
-      if (!source) return;
-      void source.setData(
-        position
-          ? {
-              type: 'Feature',
-              properties: {},
-              geometry: { type: 'Point', coordinates: [position.lon, position.lat] },
-            }
-          : EMPTY,
-      );
+      marked = position
+        ? {
+            type: 'Feature',
+            properties: {},
+            geometry: { type: 'Point', coordinates: [position.lon, position.lat] },
+          }
+        : EMPTY;
+      void map.getSource<maplibregl.GeoJSONSource>('position')?.setData(marked);
     },
     destroy() {
       darkMode.removeEventListener('change', restyle);

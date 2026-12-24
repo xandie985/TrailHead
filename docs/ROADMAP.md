@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Date** | 2026-12-23 (first version 2026-10-09) |
+| **Date** | 2026-12-24 (first version 2026-10-09) |
 | **Scope** | Future work for (S) the Hugging Face **showcase** and (A) an open-source **Android + web app**, both in this repository |
-| **Status** | S0, S1 and most of S2 are done (§6.1). The app (A0) is next. |
+| **Status** | S0, S1 and most of S2 are done (§6.1). The app foundations (A0) are built; what is left of A0 is in §6.3. |
 | **Inputs** | A code audit of the first prototype. Market research on drawbacks of current trekking apps (AllTrails, Gaia GPS, Komoot, …), supplied by the project owner; its sources are listed in §10 and were not re-verified here. Data-provider usage policies, checked on 2026-10-09 (§4). |
 
 ---
@@ -150,7 +150,7 @@ graph TD
     subgraph Native["Native Android plugins"]
       GPS["Tracking foreground service<br/>adaptive polling · drift filter"]
       DL["Pack download manager<br/>resume · retry · checksums"]
-      RT["Offline router<br/>(BRouter / GraphHopper — A0 spike)"]
+      RT["Offline router<br/>(BRouter)"]
       TTS["TextToSpeech + haptics"]
       AI["Optional AI pack<br/>llama.cpp · whisper.cpp"]
     end
@@ -192,7 +192,7 @@ trentino-2026-10-05/
   trails.sqlite     trail network + provenance + hiking route relations
   routing/          routing-engine data for the chosen engine
 ```
-Sizes per region are not estimated yet; measure them in the A0 spike.
+Measured sizes are in §6.3.
 
 ---
 
@@ -231,6 +231,35 @@ On Hugging Face, Space storage is ephemeral unless persistent storage is enabled
 | **A5 Trek-mode UX** (~2 wks) | <ul><li>Progressive-disclosure HUD.</li><li>Follow-mode trail filtering.</li><li>Glove-friendly controls.</li><li>High-contrast sunlight theme.</li><li>Units and i18n.</li></ul> | A usability test with ≥ 5 hikers, with findings fixed. |
 | **A6 AI packs & release** (~2–3 wks) | <ul><li>Optional AI pack: on-device LLM for grounded first aid and a voice journal with ASR, downloaded with a checksum.</li><li>Trek story.</li><li>Signing.</li><li>F-Droid metadata and GitHub Releases; Play Store later.</li></ul> | <ul><li>Signed release.</li><li>The F-Droid build passes.</li><li>The store listing includes the background-location declaration.</li></ul> |
 
+### 6.3 A0 results
+
+| Item | Result |
+|---|---|
+| Skeleton, CI, map, GPX, SQLite, `trailhead-core` | Built in `app/`. All golden fixtures pass in TypeScript |
+| Airplane mode | An automated test installs the debug APK on an Android 14 emulator, turns airplane mode on, opens the map, imports a GPX file and restarts the app |
+| Map speed on a low-end phone | **Open.** Needs a real phone: *Offline → Test map speed* in the app reports frames per second |
+| Pack size | Measured below |
+| Routing engine | BRouter recommended, below |
+
+**Map pack sizes**, from `pmtiles extract --dry-run` on the Protomaps build of 2026-12-23:
+
+| Area | Up to zoom 15 | Smaller option |
+|---|---|---|
+| Trentino | 139 MB | 77 MB at zoom 14 |
+| Dolomites (11.3–12.6° E, 46.05–46.85° N) | 88 MB | 29 MB at zoom 13 |
+
+This is the basemap only. Contours, hillshade and heights come on top and are not measured yet. The app now loads a pack into memory, which suits the 3 MB example but not these, so A1 must read packs from disk in ranges.
+
+**Routing engine**
+
+| | Offline on Android | Licence |
+|---|---|---|
+| BRouter | Yes, as an app of its own that Locus and OsmAnd use. Aware of elevation, with editable profiles | MIT |
+| GraphHopper | [Not officially supported since 1.0](https://discuss.graphhopper.com/t/offlne-routing-on-android/9176); forum users report getting later versions to run | Apache-2.0 |
+| Valhalla | A C++ library that we would have to build and maintain for Android | MIT |
+
+BRouter's cost is its data: files cover 5° × 5°, and [the one with the Dolomites](https://brouter.de/brouter/segments4/) was 200 MB on 2026-12-22. A3 should try cutting smaller files per region with BRouter's own map creator. BRouter is written in Java, so the web version would need another router or none.
+
 **Ordering rationale**
 - Reliability before features, following the positioning in §2: offline data (A1) and tracking (A2) come before planning extras.
 - A4 needs a backend and moderation, so it waits until the offline core has proven itself.
@@ -243,7 +272,7 @@ On Hugging Face, Space storage is ephemeral unless persistent storage is enabled
 ## 7. Pricing and sustainability
 
 - **Free forever, no account required:** offline maps and packs, navigation, tracking, route and stage planning, the first-aid manual, GPX import/export, and condition reports.
-- **Licences:** app code is permissive (MIT, matching this repo) or copyleft (GPL/AGPL, to keep forks open); decide in A0. Data packs are ODbL.
+- **Licences:** app code is permissive (MIT, matching this repo) or copyleft (GPL/AGPL, to keep forks open); §9 X2. Data packs are ODbL.
 - **Real costs:** pack hosting bandwidth, the reports/sync server, and CI. Fund them through GitHub Sponsors or Open Collective and an optional supporter contribution. Hosted sync may be offered to people who don't self-host. **Core offline features are never gated.**
 - **"Premium layers":** acceptable only where the layer itself costs money to provide (e.g. licensed imagery). Everything else stays free.
 - Publish this as a short **pricing promise** in the README.
@@ -272,10 +301,10 @@ These are proposed targets. Validate them on reference devices during A0–A2.
 | # | Decision | Recommendation |
 |---|---|---|
 | X1 | Repo layout | **Decided:** one repository. The app goes in `app/`, the showcase stays in `trailhead/`, both follow `spec/`. A GitHub Action deploys only the showcase files to the Space. |
-| X2 | App licence | MIT for maximum reuse and contributions, or AGPL/GPL to keep forks and hosted variants open. Decide before the first external contribution. |
+| X2 | App licence | MIT for now, like the rest of the repository. AGPL/GPL would keep forks and hosted variants open. Confirm before the first external contribution. |
 | X3 | Beachhead | Multi-day hut-to-hut trekking in Trentino/Dolomites (§2) |
-| X4 | Android baseline | Choose a minimum SDK and two reference phones (one low-end with 3–4 GB RAM, one mid-range). These drive the map-performance spike, battery targets and AI model size. |
-| X5 | Routing engine | BRouter vs GraphHopper vs Valhalla, decided by the A0 spike (Android offline maturity, hiking profiles, data size) |
+| X4 | Android baseline | The minimum is Android 8 (SDK 26). Still to choose: two reference phones (one low-end with 3–4 GB RAM, one mid-range). These drive the map-performance spike, battery targets and AI model size. |
+| X5 | Routing engine | **Recommended:** BRouter, from desk research (§6.3). Confirm with a prototype at the start of A3. |
 | X6 | Reports backend | Defer to A4. A self-hostable Postgres/PostGIS service; the app must work fully without it. |
 | X7 | First-aid content | Find openly licensed, professionally reviewed wilderness first-aid material, or a qualified reviewer, before A6. Until then, ship the manual with a disclaimer and no generative answers. |
 | X8 | Distribution | F-Droid and GitHub Releases first; Play Store once background location and the store declaration are ready. |

@@ -19,6 +19,9 @@ export const notice = signal<{ readonly kind: 'info' | 'error'; readonly text: s
   null,
 );
 
+/** Kept here because an import goes on when its screen is left. */
+export const importing = signal(false);
+
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
@@ -79,6 +82,7 @@ export const loadTrek = async (id: string) => (await store).load(id);
 
 /** Returns the trek to open, or null after telling the user what is wrong with the file. */
 export async function importFile(file: File): Promise<string | null> {
+  importing.value = true;
   try {
     if (file.size > MAX_GPX_BYTES) {
       throw new RouteError(`file is larger than the ${MAX_GPX_BYTES / 1024 ** 2} MB limit`);
@@ -94,6 +98,8 @@ export async function importFile(file: File): Promise<string | null> {
     if (!(error instanceof RouteError)) console.error(error);
     notice.value = { kind: 'error', text: `Could not import ${file.name}: ${messageOf(error)}.` };
     return null;
+  } finally {
+    importing.value = false;
   }
 }
 

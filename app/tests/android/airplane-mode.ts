@@ -32,12 +32,14 @@ const slow = { timeout: 60_000 };
 try {
   await shell(device, `pm clear ${APP}`);
   await shell(device, 'cmd connectivity airplane-mode enable');
-  assert.equal(await shell(device, 'settings get global airplane_mode_on'), '1');
+  // The WebView cannot tell: without a permission the app does not need, it always says "online".
+  await expect
+    .poll(() => shell(device, 'dumpsys connectivity | grep "Active default network"'), slow)
+    .toBe('Active default network: none');
 
   let page = await launch(device);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  assert.equal(await page.evaluate(() => navigator.onLine), false, 'the phone is offline');
 
   await page.getByRole('link', { name: /Trento loop/ }).click(slow);
   await expect(page.locator('.stats')).toContainText('3.5 km', slow);
@@ -46,7 +48,8 @@ try {
   await page.waitForTimeout(5000);
   writeFileSync('test-results/android-trek.png', await device.screenshot());
 
-  await page.getByRole('link', { name: 'Treks' }).click();
+  await shell(device, 'input keyevent KEYCODE_BACK');
+  await expect(page.getByRole('heading', { name: 'Your treks' })).toBeVisible(slow);
   // The system file picker cannot be driven here, so the file is handed to the same input.
   await page.getByTestId('gpx-input').evaluate((element, text) => {
     const transfer = new DataTransfer();

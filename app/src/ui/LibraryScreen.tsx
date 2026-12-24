@@ -1,21 +1,21 @@
-import { useRef, useState } from 'preact/hooks';
+import { useRef } from 'preact/hooks';
 import type { TrekSummary } from '../data/treks';
 import { isNative } from '../platform/files';
-import { importFile, treks } from '../state';
+import { importFile, importing, treks } from '../state';
 import { day, duration, km, metres } from './format';
 
 function ImportButton() {
   const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
+  const busy = importing.value;
 
   const onChange = async () => {
-    const file = input.current?.files?.[0];
+    const element = input.current;
+    const file = element?.files?.[0];
     if (!file) return;
-    setBusy(true);
     const id = await importFile(file);
-    setBusy(false);
-    input.current!.value = '';
-    if (id) location.hash = `#/trek/${id}`;
+    element.value = '';
+    // Someone who has moved on to another screen stays there; the trek is in the list.
+    if (id && input.current) location.hash = `#/trek/${id}`;
   };
   return (
     <>
