@@ -1,7 +1,7 @@
 # Optional on-device models. The app runs without them and says so in the UI.
 # Prebuilt llama.cpp CPU wheels:
 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-llama-cpp-python>=0.3
+llama-cpp-python>=0.3.38
 huggingface_hub>=1.2,<2
 pywhispercpp>=1.2
 miniaudio>=1.60

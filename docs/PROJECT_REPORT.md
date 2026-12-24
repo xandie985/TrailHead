@@ -11,7 +11,7 @@ State of the code on 2026-12-24, version 0.3.2. For the reasoning and measuremen
 | Navigation: matching, off-route, arrival times, spoken alerts | Works in simulation | Tests and browser test |
 | Navigation with a real phone's GPS | Built, **not tested outdoors** | Browser test with a faked position only |
 | First-aid lookup | Works | Tests and benchmark. **No medical review** |
-| Local language model, speech recognition | Built, optional, **never run with the real models here** | Tests with stand-ins |
+| Local language model, speech recognition | Built, optional. The language model was benchmarked on its own ([results](LOCAL_MODELS.md)); neither has been run inside the app | Tests with stand-ins, benchmark |
 | Offline basemap | Works for the example route (2.9 MB); other areas show the route alone or online tiles | Browser tests |
 | Journal and trek report | Works, for the visitor's session only | Tests and browser test |
 | Hugging Face Space [`sxandie/TrailHead`](https://huggingface.co/spaces/sxandie/TrailHead) | Deployed by hand on 2026-12-24 | Loads with route, height profile and offline map; the other tabs were tested locally only |

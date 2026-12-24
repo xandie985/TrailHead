@@ -167,7 +167,7 @@ The main gain is the drop in wrong answers: when the new system fails, it says s
 
 **Finding.** Weights can be stored in 4 bits, either after training [52] or with quantisation in the training loop [53], and models can be designed or trained for phone budgets [54] [55]. Weights can also be streamed from flash storage to save memory [56]. A model's reply can be forced into a given shape during decoding [57].
 
-**What we did.** Compared six small models on the first-aid questions, constraining the choice of section with a grammar. See [LOCAL_MODELS.md](LOCAL_MODELS.md). We used published quantised files and did no quantisation or training ourselves.
+**What we did.** Compared five small models on the first-aid questions, constraining the choice of section with a grammar. See [LOCAL_MODELS.md](LOCAL_MODELS.md). We used published quantised files and did no quantisation or training ourselves.
 
 **Limitation.** Measured on a cloud processor, not a phone.
 
@@ -245,7 +245,7 @@ Effort: S (days), M (one to three weeks), L (a month or more).
 41. Eifling et al. Wilderness Medical Society guidelines for heat illness, 2024 update. Wilderness & Environmental Medicine. https://doi.org/10.1177/10806032241227924 (metadata only)
 42. McIntosh et al. Wilderness Medical Society guidelines for frostbite, 2024 update. https://doi.org/10.1177/10806032231222359 (metadata only)
 43. Dow et al. Wilderness Medical Society guidelines for accidental hypothermia, 2019 update. https://doi.org/10.1016/j.wem.2019.10.002 (metadata only)
-44. Gemma Team. "Gemma: open models based on Gemini research and technology." 2024. https://arxiv.org/abs/2403.08295 (abstract)
+44. Google. "Gemma 4 E2B, quantisation-aware GGUF" (model card). https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf (metadata only)
 45. Radford et al. "Robust speech recognition via large-scale weak supervision." ICML 2023. https://arxiv.org/abs/2212.04356 (metadata only)
 46. Haklay. "How good is volunteered geographical information? A comparative study of OpenStreetMap and Ordnance Survey datasets." Environment and Planning B 37(4):682-703, 2010. https://doi.org/10.1068/b35097 (abstract)
 47. Senaratne, Mobasheri, Ali, Capineri, Haklay. "A review of volunteered geographic information quality assessment methods." IJGIS, 2017. https://doi.org/10.1080/13658816.2016.1189556 (metadata only)

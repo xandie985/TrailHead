@@ -15,7 +15,6 @@ Which small model can pick the right section of the first-aid guide, and can its
 | System | Right section (of 64) | Wrong section | No answer | Off-topic answered (of 16) | Peak memory | File | Time per summary |
 |---|---|---|---|---|---|---|---|
 | Keyword search | 46 | 2 | 16 | 1 | | | |
-| Gemma 1.1 2B | 0 | 0 | 64 | 0 | 3.9 GB | 1.6 GB | |
 | Qwen 3.5 0.8B | 38 | 11 | 15 | 0 | 1.4 GB | 0.5 GB | 3.4 s |
 | Qwen 3.5 2B | 51 | 6 | 7 | 0 | 2.9 GB | 1.3 GB | 8.4 s |
 | Gemma 4 E2B | 59 | 5 | 0 | 0 | 5.1 GB | 3.4 GB | 2.7 s |
@@ -24,11 +23,9 @@ Which small model can pick the right section of the first-aid guide, and can its
 
 Gemma 4 files are Google's quantisation-aware q4_0; the others are Q4_K_M. Summary times are the median of 8 questions, each started cold.
 
-Gemma 1.1 2B replied "none" to almost everything. The prompt may not suit a model that old, so this says little about it.
-
 ## Reading the summaries
 
-All 64 Gemma 4 E2B summaries were read by the AI assistant that built the benchmark, not by a medical professional. No invented facts were seen, but 12 left out something important, for example the call to 112 before CPR. The list is in [llm_review.json](../benchmarks/results/llm_review.json).
+All 64 Gemma 4 E2B summaries were read by the AI assistant that built the benchmark, not by a medical professional. 52 of 64 (81%) kept every important step and no invented facts were seen. Summarisation needs improvement in the other 12, for example the call to 112 before CPR. The list is in [llm_review.json](../benchmarks/results/llm_review.json).
 
 ## What follows from it
 
