@@ -85,3 +85,27 @@ h1{letter-spacing:-.025em}h2{letter-spacing:-.02em}
 footer{background:#17130e;color:#cfc4b2;border-top:0}footer a{color:#fffdf6}footer .in>span:first-child{margin-right:auto}footer .credit{flex-basis:100%;font-size:13px}
 @media(max-width:1000px){.notes>section{grid-template-columns:minmax(0,1fr)}.notes header{border-right:0;border-bottom:1px solid var(--line);padding-block:32px 24px}.notes .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.notes .grid,.ahead{grid-template-columns:minmax(0,1fr)}.ahead>div+div{border-left:0;border-top:1px solid var(--ink)}.detail{padding-inline:16px}.detail table{font-size:14px}.detail th,.detail td{padding-right:8px}}
+/* Built with */
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:32px;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.logos>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 10px;text-align:center;font-size:15px;font-weight:600;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.logos svg{width:34px;height:34px;fill:currentColor}.logos .word{display:grid;place-items:center;height:34px;font:400 34px "Jersey 15",monospace}.logos small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.built{padding-bottom:0}
+/* Hover and focus take their colours from the hero: sky, ridges, forest and the hiker's shirt. */
+.notes .grid>div,.ahead>div,.logos>div{--hover:#ffd800;--hover-ink:#17130e;transition:background-color .18s,color .18s}
+:is(.notes .grid,.logos)>div:nth-child(9n+2),.detail tbody tr:nth-child(9n+2){--hover:#ffaf00;--hover-ink:#17130e}
+:is(.notes .grid,.logos)>div:nth-child(9n+3),.detail tbody tr:nth-child(9n+3){--hover:#fa500f;--hover-ink:#17130e}
+:is(.notes .grid,.logos)>div:nth-child(9n+4),.detail tbody tr:nth-child(9n+4){--hover:#e10500;--hover-ink:#fff}
+:is(.notes .grid,.logos)>div:nth-child(9n+5),.detail tbody tr:nth-child(9n+5){--hover:#2b59c3;--hover-ink:#fff}
+:is(.notes .grid,.logos)>div:nth-child(9n+6),.detail tbody tr:nth-child(9n+6){--hover:#3f9a5c;--hover-ink:#17130e}
+:is(.notes .grid,.logos)>div:nth-child(9n+7),.detail tbody tr:nth-child(9n+7){--hover:#1f6b45;--hover-ink:#fffdf6}
+:is(.notes .grid,.logos)>div:nth-child(9n+8),.detail tbody tr:nth-child(9n+8){--hover:#7a1410;--hover-ink:#fffdf6}
+:is(.notes .grid,.logos)>div:nth-child(9n),.detail tbody tr:nth-child(9n){--hover:#ffe9a8;--hover-ink:#17130e}
+/* The second band starts further along, so the two rows of facts and parts do not repeat. */
+#build .grid>div:nth-child(1){--hover:#2b59c3;--hover-ink:#fff}#build .grid>div:nth-child(2){--hover:#3f9a5c;--hover-ink:#17130e}#build .grid>div:nth-child(3){--hover:#1f6b45;--hover-ink:#fffdf6}#build .grid>div:nth-child(4){--hover:#7a1410;--hover-ink:#fffdf6}
+#build .grid>div:nth-child(5){--hover:#ffe9a8;--hover-ink:#17130e}#build .grid>div:nth-child(6){--hover:#ffd800;--hover-ink:#17130e}#build .grid>div:nth-child(7){--hover:#fa500f;--hover-ink:#17130e}#build .grid>div:nth-child(8){--hover:#e10500;--hover-ink:#fff}
+.detail tbody tr{--hover:#ffd800;--hover-ink:#17130e}.detail th,.detail td{padding-left:12px}.detail tbody th,.detail tbody td{transition:background-color .18s,color .18s}
+.detail tbody tr:hover>*{background:var(--hover);color:var(--hover-ink)}
+.notes .grid>div:is(:hover,:focus-visible),.logos>div:is(:hover,:focus-visible){background:var(--hover);color:var(--hover-ink)}
+.notes .grid>div:is(:hover,:focus-visible) p{color:var(--hover-ink)}
+.ahead>div:nth-child(1):is(:hover,:focus-visible){background:#3f9a5c}.ahead>div:nth-child(2):is(:hover,:focus-visible){background:#2b59c3;color:#fff}.ahead>div:nth-child(3):is(:hover,:focus-visible){background:#7a1410;color:#fffdf6}
+@media(max-width:860px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:420px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
