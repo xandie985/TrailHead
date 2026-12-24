@@ -23,7 +23,7 @@ A trail computer for hikers. Load a GPX route, split it into days, walk it with 
 
 ![Off-route alert with the direction back to the trail](docs/images/navigate.png)
 
-This repository holds the Python showcase. An offline-first Android and web app built on the same algorithms is in [`app/`](https://github.com/xandie985/TrailHead/tree/main/app), as an early preview. It works without internet on a real phone, and draws its map at 120 frames per second on a Pixel 10 series phone.
+This repository holds the Python showcase. An offline-first Android and web app built on the same algorithms is in [`app/`](https://github.com/xandie985/TrailHead/tree/main/app), as an early preview. It works without internet on a real phone, and draws its map at 120 frames per second on a Pixel 10.
 
 ## What it does
 
